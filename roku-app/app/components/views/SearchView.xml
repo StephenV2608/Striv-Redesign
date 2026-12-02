@@ -15,14 +15,13 @@ sub init()
     m.hint.color = AppConfig().textMuted
     m.keyboard = m.top.findNode("keyboard")
     m.keyboard.observeField("text", "onQuery")
-    ' white keyboard with dark keys and an orange focus, like the site
-    cfg = AppConfig()
-    m.keyboard.keyColor = cfg.text
+    ' dark Striv keyboard with white keys and an orange focus, so it stands out from the light page
+    m.keyboard.keyColor = "0xFFFFFFFF"
     m.keyboard.focusedKeyColor = "0xFFFFFFFF"
-    m.keyboard.keyboardBitmapUri = "pkg:/images/ui/card_r18.9.png"
+    m.keyboard.keyboardBitmapUri = "pkg:/images/ui/keyboard_dark.9.png"
     m.keyboard.focusBitmapUri = "pkg:/images/ui/focus_key.9.png"
-    m.keyboard.textEditBox.textColor = cfg.text
-    m.keyboard.textEditBox.hintTextColor = cfg.textMuted
+    m.keyboard.textEditBox.textColor = "0xFFFFFFFF"
+    m.keyboard.textEditBox.hintTextColor = "0xA7A7AEFF"
     m.keyboard.textEditBox.hintText = "Search schools and videos"
     m.rows = m.top.findNode("rows")
     StyleRowList(m.rows)

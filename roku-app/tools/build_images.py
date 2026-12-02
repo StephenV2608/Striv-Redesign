@@ -77,11 +77,18 @@ def main():
         mask = render(size, size, lambda x, y: 0.0 if rrect_dist(x, y, size, size, r) <= 0 else 1.0)
         nine_patch(f"mask_r{r}", size, mask, r, r + 4)
 
-    # Orange key highlight for the search keyboard (can't be tinted, so it's pre-colored)
-    r = 12
+    # Orange key highlight for the search keyboard (can't be tinted, so it's pre-colored).
+    # A small radius, so single-letter keys read as rounded squares, not circles.
+    r = 6
     size = r * 2 + 4
     key = render(size, size, lambda x, y: 1.0 if rrect_dist(x, y, size, size, r) <= 0 else 0.0, (249, 131, 21))
     nine_patch("focus_key", size, key, r, r + 4)
+
+    # Dark keyboard panel, so the search keyboard stands out from the light page
+    r = 18
+    size = r * 2 + 4
+    kbd = render(size, size, lambda x, y: 1.0 if rrect_dist(x, y, size, size, r) <= 0 else 0.0, (22, 22, 31))
+    nine_patch("keyboard_dark", size, kbd, r, r + 4)
 
     # Focus ring: 5px outline around an 18px-radius card (drawn 5px outside it)
     r, t = 23, 5
