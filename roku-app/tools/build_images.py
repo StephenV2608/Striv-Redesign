@@ -84,7 +84,12 @@ def main():
     key = render(size, size, lambda x, y: 1.0 if rrect_dist(x, y, size, size, r) <= 0 else 0.0, (249, 131, 21))
     nine_patch("focus_key", size, key, r, r + 4)
 
-    # Dark keyboard panel, so the search keyboard stands out from the light page
+    # Fully transparent image for MiniKeyboard.keyboardBitmapUri. Roku draws that bitmap
+    # at its own size in the middle of the keyboard (it isn't stretched), so the visible
+    # panel is a separate Poster behind the keyboard instead (see SearchView.xml).
+    write_png(os.path.join(OUT, "clear.png"), 4, 4, [[0, 0, 0, 0] * 4 for _ in range(4)])
+
+    # Dark keyboard panel (a Poster behind the search keyboard), so it stands out from the light page
     r = 18
     size = r * 2 + 4
     kbd = render(size, size, lambda x, y: 1.0 if rrect_dist(x, y, size, size, r) <= 0 else 0.0, (22, 22, 31))

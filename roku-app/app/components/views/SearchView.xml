@@ -15,11 +15,14 @@ sub init()
     m.hint.color = AppConfig().textMuted
     m.keyboard = m.top.findNode("keyboard")
     m.keyboard.observeField("text", "onQuery")
-    ' dark Striv keyboard with white keys and an orange focus, so it stands out from the light page
+    ' dark Striv keyboard with white keys and an orange focus, so it stands out from the light page.
+    ' Roku draws keyboardBitmapUri at its own size in the middle of the keys (it showed up as a
+    ' stray circle), so that's transparent and the dark panel is the kbdPanel Poster behind it.
     m.keyboard.keyColor = "0xFFFFFFFF"
     m.keyboard.focusedKeyColor = "0xFFFFFFFF"
-    m.keyboard.keyboardBitmapUri = "pkg:/images/ui/keyboard_dark.9.png"
+    m.keyboard.keyboardBitmapUri = "pkg:/images/ui/clear.png"
     m.keyboard.focusBitmapUri = "pkg:/images/ui/focus_key.9.png"
+    sizeKeyboardPanel()
     m.keyboard.textEditBox.textColor = "0xFFFFFFFF"
     m.keyboard.textEditBox.hintTextColor = "0xA7A7AEFF"
     m.keyboard.textEditBox.hintText = "Search schools and videos"
@@ -28,6 +31,22 @@ sub init()
     m.rows.observeField("rowItemSelected", "onItemSelected")
     m.feed = m.global.feed
     onQuery()
+end sub
+
+' Fit the dark panel around the keyboard (24px of padding on every side)
+sub sizeKeyboardPanel()
+    pad = 24
+    r = m.keyboard.boundingRect()
+    w = r.width
+    h = r.height
+    if w < 100 or h < 100     ' not measured yet: the keyboard's size on a 1920x1080 screen
+        w = 560
+        h = 660
+    end if
+    panel = m.top.findNode("kbdPanel")
+    panel.translation = [96 - pad, 300 - pad]
+    panel.width = w + pad * 2
+    panel.height = h + pad * 2
 end sub
 
 sub takeFocus(unused = invalid as Dynamic)
@@ -91,6 +110,7 @@ end function
     <Label text="Search" translation="[96,150]" color="0x16161FFF">
       <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="60" />
     </Label>
+    <Poster id="kbdPanel" uri="pkg:/images/ui/keyboard_dark.9.png" />
     <MiniKeyboard id="keyboard" translation="[96,300]" />
     <Label id="hint" translation="[760,248]" width="1060">
       <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="27" />
