@@ -1,0 +1,1172 @@
+/*----------------------------------------------------------------
+Striv Homepage Stylesheet
+Author:	Josh Southern
+Email: josh@paradigmshiftinteractive.com
+----------------------------------------------------------------*/
+#intro-video {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  background-size: 100% auto;
+  background-position: 0px -35px;
+  background-repeat: no-repeat;
+  margin-top: 0px;
+  aspect-ratio: 1400 / 430;
+}
+#intro-video .container {
+  width: 470px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+#intro-video .container h1 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  text-shadow: 0px 0px 10px #000;
+}
+#intro-video .container h2 {
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 13px 0 25px;
+  margin: 0;
+  text-shadow: 0px 0px 8px #000;
+}
+#intro-video .container .buttons {
+  text-align: center;
+}
+#intro-video .container .buttons #signup-btn {
+  display: inline-block;
+  padding: 0 15px;
+  margin: 0 auto;
+  width: auto;
+  height: 50px;
+  line-height: 50px;
+  background: #d9541e;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-decoration: none;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+#intro-video .container .buttons #signup-btn:hover {
+  background-color: #f98315;
+}
+#intro-video .container .buttons a.text {
+  font-size: 15px;
+  color: #fff;
+  text-decoration: underline;
+  text-shadow: 0px 0px 6px #000;
+}
+#intro-video .container .buttons a.text:hover {
+  color: #f98315;
+}
+#intro-video .screens {
+  display: block;
+  width: 700px;
+  height: 400px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+#intro-video .testimonial {
+  display: table;
+  position: absolute;
+  width: 100%;
+  height: 85px;
+  top: auto;
+  bottom: 0px;
+  left: 0px;
+  background: #002d62;
+}
+#intro-video .testimonial .quote-holder {
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  margin-left: -335px;
+  width: 280px;
+  height: 85px;
+}
+#intro-video .testimonial .quote-container {
+  display: table-row;
+  width: 280px;
+  height: 85px;
+}
+#intro-video .testimonial .quote {
+  display: table-cell;
+  box-sizing: border-box;
+  width: 280px;
+  height: 85px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.3;
+  color: #fff;
+}
+#intro-video .testimonial .credit {
+  display: block;
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  width: 250px;
+  margin-left: -610px;
+  padding-top: 0;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
+  color: #fff;
+}
+#intro-video .testimonial .credit-title {
+  display: block;
+  padding-top: 4px;
+  font-size: 12px;
+  font-style: normal;
+  text-transform: uppercase;
+  font-weight: 400;
+  text-align: right;
+  color: #fff;
+}
+#events-ticker {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/events-ticker-bottom.png) bottom center no-repeat;
+  border-bottom: 0px none;
+}
+#events-ticker .container {
+  position: relative;
+  top: auto;
+  width: 1024px;
+  height: 56px;
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+}
+#events-ticker h3 {
+  position: absolute;
+  top: 30px;
+  left: 0px;
+  width: 135px;
+  height: 53px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font: bold 14px "Orbitron", "Courier New", Courier, monospace;
+  text-transform: uppercase;
+}
+#events-ticker h3 a {
+  color: #575757;
+  text-decoration: none;
+  text-indent: 0px;
+}
+#events-ticker h3 a span {
+  display: block;
+  text-transform: none;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: normal;
+  color: #8d8d8d;
+}
+#events-ticker h3 a:hover,
+#events-ticker h3 a:hover span {
+  color: #d9541e;
+}
+#events-ticker a#prevevents,
+#events-ticker a#nextevents {
+  display: block;
+  position: absolute;
+  top: 19px;
+  width: 18px;
+  height: 50px;
+  color: transparent;
+  overflow: hidden;
+  text-decoration: none;
+  text-indent: -9000px;
+  left: 140px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/events-pager-left.png) top left no-repeat;
+}
+#events-ticker a#prevevents:hover,
+#events-ticker a#nextevents:hover {
+  cursor: pointer;
+  top: 20px;
+}
+#events-ticker a#nextevents {
+  left: auto;
+  right: 10px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/events-pager-right.png) top left no-repeat;
+}
+#events-ticker .inner {
+  display: block;
+  position: absolute;
+  top: 18px;
+  left: 160px;
+  width: 830px;
+  height: 50px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid #c0c0c0;
+  border-radius: 8px;
+}
+#events-ticker #events-slider {
+  width: 1000px;
+  height: 42px;
+  padding-top: 8px;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+}
+#events-ticker #events-slider .event-detail {
+  display: block;
+  position: relative;
+  float: left;
+  background: transparent;
+  padding: 0px 10px;
+  margin: 0;
+  width: 120px;
+  height: 34px;
+  color: #999;
+  text-decoration: none;
+  font-size: 12px;
+  border-right: 1px solid #c0c0c0;
+}
+#events-ticker #events-slider .event-detail:hover {
+  background: transparent;
+}
+#events-ticker #events-slider .event-detail:hover .datetime {
+  color: #d9541e;
+  text-decoration: underline;
+}
+#events-ticker #events-slider .event-detail .school1,
+#events-ticker #events-slider .event-detail .school2 {
+  display: block;
+  padding: 0 0 2px 0;
+  font-weight: bold;
+  font-size: 13px;
+}
+#events-ticker #events-slider .event-detail .school2 {
+  padding-top: 4px;
+}
+#events-ticker #events-slider .event-detail .datetime {
+  display: block;
+  position: absolute;
+  top: 1px;
+  right: 10px;
+  text-align: right;
+}
+#events-ticker #events-slider .event-detail .gender {
+  display: block;
+  position: absolute;
+  bottom: 2px;
+  right: 29px;
+  text-align: right;
+}
+#events-ticker #events-slider .event-detail .eventtype {
+  display: block;
+  position: absolute;
+  bottom: 0px;
+  right: 10px;
+}
+#channel-search {
+  width: 100%;
+  height: 40px;
+  padding-top: 15px;
+  position: relative;
+  overflow: visible;
+  background: transparent;
+  z-index: 10;
+}
+#channel-search .genericon {
+  display: block;
+  position: absolute;
+  left: 50%;
+  margin-left: -140px;
+  top: 23px;
+  color: #575757;
+  font-size: 28px;
+}
+#channel-search input {
+  display: block;
+  position: relative;
+  top: 8px;
+  left: 10px;
+  width: 210px;
+  height: 18px;
+  padding: 3px 13px 4px 13px;
+  margin: 0px auto;
+  background: #f1f1f1;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+  -moz-border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -khtml-border-radius: 6px;
+  border-radius: 6px;
+  border: 1px solid #8d8d8d;
+  color: #575757;
+  font-family: "Open Sans", "Lucida Grande", "Lucida Sans Unicode", Helvetica, Arial, Verdana, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+#channel-search #channels-list {
+  display: block;
+  position: relative;
+  top: 9px;
+  left: 10px;
+  width: 200px;
+  height: auto;
+  margin: 0px auto;
+  padding: 8px 15px;
+  border: 1px solid #8d8d8d;
+  border-top: 0px none;
+  -moz-border-radius: 0px 0px 6px 6px;
+  -webkit-border-radius: 0px 0px 6px 6px;
+  -khtml-border-radius: 0px 0px 6px 6px;
+  border-radius: 0px 0px 6px 6px;
+  background: #fff;
+}
+#channel-search #channels-list a {
+  display: block;
+  padding: 0;
+  margin: 5px 0;
+  line-height: 1.4;
+  color: #575757;
+}
+#channel-search #channels-list a:hover {
+  color: #d9541e;
+}
+#channels-grid-container {
+  float: left;
+  width: 100%;
+  background: transparent;
+  position: relative;
+  top: -6px;
+}
+#channels-grid-container h3 {
+  max-width: 800px;
+  padding: 25px 0 10px 0;
+  margin: 0 auto;
+  font-weight: 400;
+  color: #575757;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.4;
+}
+#channels-grid-container #channels-grid-bottom {
+  width: 100%;
+  height: 32px;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  background: #f1f1f1;
+}
+#channels-grid-container #channels-grid {
+  width: 1140px;
+  margin: -10px auto 0px auto;
+  height: 400px;
+  overflow: hidden;
+  padding-left: 20px;
+}
+#channels-grid-container #channels-grid.expanded {
+  height: auto;
+  padding-bottom: 50px;
+}
+#channels-grid-container #channels-grid .channel {
+  display: block;
+  position: relative;
+  float: left;
+  width: 140px;
+  height: 145px;
+  padding: 0;
+  margin: 25px 20px 0 0;
+  background: #ffffff url(https://striv.tv/wp-content/themes/striv/style/img/channel-grid-bg.png) top left repeat-x;
+  border: 1px solid #8d8d8d;
+  -moz-border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -khtml-border-radius: 6px;
+  border-radius: 6px;
+}
+#channels-grid-container #channels-grid .channel a {
+  display: block;
+  text-decoration: none;
+  width: 140px;
+  height: 152px;
+}
+#channels-grid-container #channels-grid .channel a:hover h6 {
+  background: #f98315;
+  border-color: #f98315;
+}
+#channels-grid-container #channels-grid .channel img {
+  display: block;
+  width: 115px;
+  height: auto;
+  margin: 0px auto;
+}
+#channels-grid-container #channels-grid .channel h6 {
+  display: block;
+  background: #696969;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: normal;
+  text-align: center;
+  padding: 5px 2px 6px 2px;
+  width: 134px;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  border: 1px solid #696969;
+  -moz-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -khtml-border-radius: 5px;
+  border-radius: 5px;
+}
+#channels-grid-container a#more-channels,
+#channels-grid-container a#less-channels {
+  display: block;
+  width: 96px;
+  height: 30px;
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  margin-left: -48px;
+  padding-top: 17px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/more-arrow.png?r=3) bottom center no-repeat;
+  color: #888;
+  text-decoration: none;
+  text-align: center;
+  font-weight: bold;
+  font-size: 10px;
+  font-family: "Orbitron", "Arial Black", Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+}
+#channels-grid-container a#more-channels:hover,
+#channels-grid-container a#less-channels:hover {
+  color: #f98315;
+  cursor: pointer;
+}
+#channels-grid-container a#less-channels {
+  top: auto;
+  bottom: 3px;
+  height: 34px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/less-arrow.png?r=3) top center no-repeat;
+}
+#sponsors-grid-container {
+  width: 100%;
+  background: #fff;
+  position: relative;
+  clear: both;
+}
+#sponsors-grid-container #sponsors-grid {
+  width: 1080px;
+  margin: 0px auto;
+  padding-bottom: 20px;
+  overflow: hidden;
+  text-align:center;
+}
+#sponsors-grid-container #sponsors-grid h3 {
+  padding: 25px 0 30px 0;
+  margin: 0;
+  font-style: italic;
+  font-weight: 400;
+  color: #575757;
+  border-bottom: 1px solid #888;
+  text-align: center;
+  font-size: 20px;
+}
+#sponsors-grid-container #sponsors-grid .sponsor-logo {
+  display: inline-block;
+  padding: 20px 30px;
+  width: 210px;
+  height: 210px;
+  text-align: center;
+  position: relative;
+}
+#sponsors-grid-container #sponsors-grid .sponsor-logo a {
+  text-decoration: none;
+  color: transparent;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+}
+#sponsors-grid-container #sponsors-grid .sponsor-logo img {
+  width: 100%;
+  height: auto;
+}
+#education-video {
+  position: relative;
+  width: 100%;
+  min-height: 530px;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+#education-video .container {
+  position: relative;
+  width: 1150px;
+  padding: 0;
+  margin: 0 auto;
+}
+#education-video #bottom-video-player {
+  position: absolute;
+  top: 90px;
+  left: auto;
+  right: 0px;
+  width: 620px;
+  height: 350px;
+  background: #000;
+}
+#education-video .education-content {
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 485px;
+  padding: 0 0 50px;
+  text-align: center;
+  background: transparent;
+}
+#education-video .education-content h2 {
+  display: block;
+  position: relative;
+  height: 225px;
+  text-indent: -9000px;
+/*  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/strivu-badge.png) top center no-repeat; */
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/white_orange_education-300x140.png) center 70px no-repeat;
+  background-size: 240px;
+}
+#education-video .education-content h3 {
+  display: block;
+  padding-top: 0;
+  margin-top: -50px;
+  font: 30px "Open Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+}
+#education-video .education-content p {
+  display: block;
+  padding-top: 10px;
+  font-size: 19px;
+  font-weight: 300;
+  color: #fff;
+  text-align: center;
+}
+#education-video .education-content #learn-more-btn {
+  display: inline-block;
+  padding: 0 50px;
+  margin: 20px auto 0;
+  width: auto;
+  height: 50px;
+  line-height: 50px;
+  background: #d9541e;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-decoration: none;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+#education-video .education-content #learn-more-btn:hover {
+  background-color: #f98315;
+}
+#striv-sports-container {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+#striv-sports-container .container {
+  position: relative;
+  width: 1150px;
+  padding: 0;
+  margin: 0 auto;
+}
+#striv-sports-container #recent-post-content {
+  display: block;
+  position: absolute;
+  top: 100px;
+  right: 0px;
+  width: 625px;
+  padding: 0 0 70px;
+  text-align: left;
+  background: transparent;
+}
+#striv-sports-container #recent-post-content h2 {
+  display: block;
+  position: relative;
+  height: 85px;
+  text-indent: -9000px;
+  background: transparent url(https://striv.tv/wp-content/themes/striv/style/img/striv-sports-logo.png) top left no-repeat;
+  background-size: 125px;
+}
+#striv-sports-container #recent-post-content h3 {
+  display: block;
+  padding-top: 0;
+  margin: 0;
+  font: 30px "Open Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #222;
+  text-align: left;
+}
+#striv-sports-container #recent-post-content h3 a {
+  color: #222;
+}
+#striv-sports-container #recent-post-content h3 a:hover {
+  color: #d9541e;
+}
+#striv-sports-container #recent-post-content p {
+  display: block;
+  padding-top: 10px;
+  font-size: 19px;
+  font-weight: 300;
+  color: #222;
+  text-align: left;
+}
+#striv-sports-container #recent-post-content a#read-more-btn {
+  display: inline-block;
+  padding: 0 50px;
+  margin: 20px 0 0;
+  width: auto;
+  height: 50px;
+  line-height: 50px;
+  background: #d9541e;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-decoration: none;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+#striv-sports-container #recent-post-content a#read-more-btn:hover {
+  background-color: #f98315;
+}
+#striv-sports-container .post-thumb {
+  position: absolute;
+  top: 110px;
+  left: 0px;
+}
+#striv-sports-container .post-thumb img {
+  width: 490px;
+  height: auto;
+}
+#app-teaser {
+  width: 100%;
+  clear: both;
+  min-height: 280px;
+  text-align: center;
+}
+#app-teaser h4 {
+  margin: 0;
+  padding: 90px 0 25px;
+  text-align: center;
+  font: 30px "Open Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #303030;
+}
+#app-teaser .buttons {
+  display: block;
+  width: 550px;
+  margin: 0 auto;
+  padding: 0 0 80px 0;
+  text-align: center;
+}
+#app-teaser .buttons a {
+  display: inline-block;
+  margin: 0 7px;
+  padding: 0;
+  vertical-align: top;
+}
+#app-teaser .buttons a img {
+  max-width: 165px;
+  height: auto;
+}
+#app-teaser a.roku-btn {
+  height: 60px;
+}
+#app-teaser a.roku-btn img {
+  padding: 6px 0;
+}
+#call-to-action {
+  width: 100%;
+  clear: both;
+  min-height: 280px;
+  background: #fff;
+  text-align: center;
+}
+#call-to-action h4 {
+  margin: 0;
+  padding: 90px 0 13px;
+  text-align: center;
+  font: 30px "Open Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #303030;
+}
+#call-to-action p {
+  margin: 0;
+  padding: 0 0 25px;
+  text-align: center;
+  font: 16px "Open Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: #303030;
+  text-transform: uppercase;
+}
+#call-to-action .buttons {
+  display: block;
+  width: 330px;
+  margin: 0 auto;
+  padding: 0 0 80px 0;
+  text-align: center;
+}
+#call-to-action .buttons #signup-btn {
+  display: inline-block;
+  padding: 0 15px;
+  margin: 0 auto;
+  width: auto;
+  height: 50px;
+  line-height: 50px;
+  background: #d9541e;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-decoration: none;
+  vertical-align: middle;
+  border-radius: 6px;
+}
+#call-to-action .buttons #signup-btn:hover {
+  background-color: #f98315;
+}
+#call-to-action .buttons a.text {
+  font-size: 15px;
+  color: #303030;
+  text-decoration: underline;
+}
+#call-to-action .buttons a.text:hover {
+  color: #d9541e;
+}
+@media only screen and (max-width: 1199px) and (min-width: 1024px) {
+  #intro-video,
+  #education-video,
+  #striv-sports-container {
+    background-size: cover;
+  }
+  #intro-video .screens {
+    bottom: 45px;
+  }
+  #intro-video .testimonial .quote-holder {
+    left: 270px;
+    margin-left: 0;
+  }
+  #intro-video .testimonial .credit {
+    left: 0px;
+    margin-left: 0px;
+  }
+  #channels-grid-container #channels-grid {
+    width: 973px;
+  }
+  #education-video .container {
+    width: auto;
+  }
+  #education-video #bottom-video-player {
+    width: 50%;
+    height: 300px;
+    right: 15px;
+  }
+  #education-video #bottom-video-player iframe {
+    width: 100% !important;
+    height: 300px !important;
+  }
+  #striv-sports-container .container {
+    width: 100%;
+  }
+  #striv-sports-container .post-thumb {
+    left: 15px;
+  }
+  #striv-sports-container .post-thumb img {
+    width: 45%;
+  }
+  #striv-sports-container #recent-post-content {
+    width: 52%;
+    right: 0px;
+  }
+}
+@media only screen and (max-width: 1023px) and (min-width: 750px) {
+  #intro-video,
+  #education-video,
+  #striv-sports-container {
+    background-size: cover;
+  }
+  #intro-video,
+  #intro-video.active {
+    min-height: 440px;
+  }
+  #intro-video .container,
+  #intro-video.active .container {
+    width: 470px;
+    top: 100px;
+    margin-left: 0px;
+  }
+  #intro-video .testimonial,
+  #intro-video.active .testimonial {
+    left: 0;
+    width: 100%;
+  }
+  #intro-video .testimonial .quote-holder,
+  #intro-video.active .testimonial .quote-holder {
+    left: 270px;
+    margin-left: 0;
+  }
+  #intro-video .testimonial .credit,
+  #intro-video.active .testimonial .credit {
+    left: 0px;
+    margin-left: 0px;
+  }
+  #intro-video .screens,
+  #intro-video.active .screens {
+    width: 400px;
+    height: 230px;
+    bottom: 65px;
+    right: 0px;
+  }
+  #intro-video .screens img,
+  #intro-video.active .screens img {
+    width: 100%;
+    height: auto;
+  }
+  #events-ticker .container {
+    width: 100%;
+  }
+  #events-ticker .container h3 {
+    height: 53px;
+    left: 0;
+    top: 30px;
+  }
+  #events-ticker .container .inner {
+    left: 160px;
+    width: 75%;
+  }
+  #channels-grid-container #channels-grid {
+    width: 650px;
+    height: 570px;
+  }
+  #sponsors-grid-container #sponsors-grid {
+    width: 95%;
+  }
+  #sponsors-grid-container #sponsors-grid .logos-wrapper {
+    width: 700px;
+    margin: 0px auto;
+  }
+  #sponsors-grid-container #sponsors-grid .sponsor-logo {
+    width: 25%;
+    height: 100px;
+    padding: 20px 0;
+    text-align: center;
+  }
+  #sponsors-grid-container #sponsors-grid .sponsor-logo img {
+    width: auto;
+    max-width: 95%;
+    height: auto;
+  }
+  #education-video {
+    overflow: hidden;
+    min-height: 450px;
+  }
+  #education-video .container {
+    width: 100%;
+  }
+  #education-video .container #bottom-video-player {
+    width: 400px;
+    height: 225px;
+    left: auto;
+    right: 10px;
+  }
+  #education-video .container #bottom-video-player iframe {
+    width: 400px !important;
+    height: 225px !important;
+  }
+  #education-video .container .education-content {
+    top: -40px;
+    right: auto;
+    width: 44%;
+    left: 10px;
+    background-position: bottom center;
+  }
+  #education-video .container .education-content h3 {
+    font-size: 26px;
+  }
+  #education-video .container .education-content p {
+    font-size: 17px;
+  }
+  #education-video .container .education-content #learn-more-btn {
+    width: auto;
+    height: 50px;
+    background-size: 120px 36px;
+    left: auto;
+    margin-left: auto;
+    bottom: auto;
+  }
+  #striv-sports-container {
+    min-height: 580px;
+  }
+  #striv-sports-container .container {
+    width: 100%;
+  }
+  #striv-sports-container .post-thumb {
+    left: 15px;
+  }
+  #striv-sports-container .post-thumb img {
+    width: 45%;
+  }
+  #striv-sports-container #recent-post-content {
+    width: 52%;
+    right: 0px;
+    top: 50px;
+  }
+  #striv-sports-container #recent-post-content h3 {
+    font-size: 26px;
+  }
+  #striv-sports-container #recent-post-content p {
+    font-size: 17px;
+  }
+}
+@media only screen and (max-width: 749px) {
+  #intro-video,
+  #education-video,
+  #striv-sports-container {
+    background-size: cover;
+  }
+  #intro-video {
+    display: none;
+  }
+  #events-ticker {
+    height: 54px;
+  }
+  #events-ticker .container {
+    width: 100%;
+  }
+  #events-ticker .container h3,
+  #events-ticker .container a#prevevents,
+  #events-ticker .container a#nextevents {
+    display: none;
+  }
+  #events-ticker .container .inner {
+    overflow-x: scroll;
+    width: 100%;
+    left: -1px;
+    border-radius: 0px;
+    top: 0px;
+  }
+  #channels-grid-container #channel-search input {
+    font-size: 16px;
+    height: 22px;
+    width: 220px;
+  }
+  #channels-grid-container #channel-search .genericon {
+    margin-left: -145px;
+  }
+  #channels-grid-container #channels-grid {
+    width: auto;
+    height: 560px;
+    padding: 10px 10px 0;
+    margin-top: 0;
+  }
+  #channels-grid-container #channels-grid .channel {
+    float: none;
+    width: auto;
+    height: 40px;
+    margin: 10px 0;
+    background-image: url(https://striv.tv/wp-content/themes/striv/style/img/channel-bg-mobile.jpg);
+  }
+  #channels-grid-container #channels-grid .channel a {
+    width: auto;
+    height: 40px;
+    padding-left: 47px;
+    margin: 0;
+    position: relative;
+  }
+  #channels-grid-container #channels-grid .channel a img {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    margin: 0 3px;
+  }
+  #channels-grid-container #channels-grid .channel a h6 {
+    border: 0px none;
+    color: #333;
+    background: transparent;
+    font-size: 17px;
+    line-height: 24px;
+    width: auto;
+    height: auto;
+    position: relative;
+    padding: 8px 0;
+    text-align: left;
+  }
+  #channels-grid-container #channels-grid .channel a h6:hover {
+    color: #d9541e;
+    background: transparent;
+  }
+  #channels-grid-container #channels-grid .channel a:hover h6 {
+    color: #d9541e;
+    background: transparent;
+  }
+  #sponsors-grid-container #sponsors-grid {
+    width: 96%;
+  }
+  #sponsors-grid-container #sponsors-grid h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    padding: 25px 15px;
+  }
+  #sponsors-grid-container #sponsors-grid .sponsor-logo {
+    float: none;
+    margin: 0px auto;
+    width: 220px;
+    height: 110px;
+    padding: 10px 0;
+  }
+  #sponsors-grid-container #sponsors-grid .sponsor-logo img {
+    width: 220px;
+  }
+  #education-video {
+    overflow: hidden;
+    min-height: 450px;
+  }
+  #education-video .container {
+    width: 100%;
+  }
+  #education-video .container #bottom-video-player {
+    position: relative;
+    width: 95%;
+    height: 200px;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 20px auto;
+  }
+  #education-video .container #bottom-video-player iframe {
+    width: 100% !important;
+    height: 200px !important;
+  }
+  #education-video .container .education-content {
+    position: relative;
+    margin-top: -50px;
+    top: auto;
+    right: auto;
+    width: auto;
+    left: auto;
+    padding: 0 15px;
+  }
+  #education-video .container .education-content h3 {
+    font-size: 20px;
+  }
+  #education-video .container .education-content p {
+    font-size: 16px;
+  }
+  #education-video .container .education-content #learn-more-btn {
+    width: auto;
+    height: 50px;
+    background-size: 120px 36px;
+    left: auto;
+    margin-left: auto;
+    bottom: auto;
+  }
+  #striv-sports-container {
+    min-height: 420px;
+  }
+  #striv-sports-container .container {
+    width: 100%;
+  }
+  #striv-sports-container #recent-post-content {
+    position: relative;
+    width: auto;
+    right: auto;
+    top: auto;
+    padding: 15px;
+    text-align: center;
+  }
+  #striv-sports-container #recent-post-content h2 {
+    background-position: top center;
+    height: 67px;
+  }
+  #striv-sports-container #recent-post-content h3 {
+    font-size: 20px;
+    text-align: center;
+  }
+  #striv-sports-container #recent-post-content p {
+    font-size: 16px;
+    text-align: center;
+  }
+  #striv-sports-container .post-thumb {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 96%;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+  #striv-sports-container .post-thumb img {
+    width: 100%;
+  }
+  #app-teaser {
+    min-height: 0px;
+  }
+  #app-teaser h4 {
+    font-size: 24px;
+    padding: 25px 15px 15px;
+  }
+  #app-teaser .buttons {
+    width: 100%;
+    padding-bottom: 25px;
+  }
+  #app-teaser .buttons a {
+    display: block;
+    margin: 7px;
+    padding: 0;
+  }
+  #app-teaser .buttons a img {
+    max-width: 165px;
+    height: auto;
+  }
+  #call-to-action {
+    min-height: 0px;
+  }
+  #call-to-action h4 {
+    font-size: 24px;
+    padding-top: 25px;
+  }
+  #call-to-action .buttons {
+    width: 100%;
+    padding-bottom: 25px;
+  }
+  #call-to-action .buttons #signup-btn {
+    margin: 0 0 15px 0;
+  }
+  #call-to-action .buttons a.text {
+    display: block;
+    text-align: center;
+  }
+}

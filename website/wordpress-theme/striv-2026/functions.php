@@ -93,6 +93,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	$is_channel = is_singular( S26_CHANNEL_TYPE );
 	$is_dash    = is_page( S26_DASHBOARD_PAGE );
 	$is_schools = is_page( 'schools' );         // the Schools page (/schools/)
+	$is_about   = is_page( 'our-team' );        // About (/our-team/)
+	$is_contact = is_page( 'contact' );         // Contact (/contact/)
+	$is_legal   = is_page( array( 'privacy-policy', 'terms-of-service' ) );   // the two policies
 	$signed_in  = is_user_logged_in();
 
 	// Font + shared site styles (every page). Channel styles load first so the shared ones win.
@@ -103,6 +106,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 's26-site', s26_asset( 'striv-site.css' ), array( 's26-font' ), S26_VERSION );
 	if ( $is_home ) {
 		wp_enqueue_style( 's26-home', s26_asset( 'striv-home.css' ), array( 's26-site' ), S26_VERSION );
+	}
+	if ( $is_contact ) {
+		wp_enqueue_style( 's26-contact', s26_asset( 'striv-contact.css' ), array( 's26-site' ), S26_VERSION );
+	}
+	if ( $is_legal ) {
+		wp_enqueue_style( 's26-legal', s26_asset( 'striv-legal.css' ), array( 's26-site' ), S26_VERSION );
 	}
 	if ( $is_about ) {
 		wp_enqueue_style( 's26-about', s26_asset( 'striv-about.css' ), array( 's26-site' ), S26_VERSION );
@@ -126,6 +135,12 @@ add_action( 'wp_enqueue_scripts', function () {
 				'schedule' => home_url( '/upcoming-events/' ),
 			),
 		) );
+	}
+	if ( $is_contact ) {
+		wp_enqueue_script( 's26-contact', s26_asset( 'striv-contact.js' ), array(), S26_VERSION, true );
+	}
+	if ( $is_legal ) {
+		wp_enqueue_script( 's26-legal', s26_asset( 'striv-legal.js' ), array(), S26_VERSION, true );
 	}
 	if ( $is_about ) {
 		wp_enqueue_script( 's26-about', s26_asset( 'striv-about.js' ), array(), S26_VERSION, true );

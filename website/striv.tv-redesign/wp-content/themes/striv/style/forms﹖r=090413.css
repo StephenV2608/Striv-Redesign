@@ -1,0 +1,60 @@
+/* GravityForms Style Customizations */
+#content .gform_wrapper span.gform_description {
+  	display: block;
+  	padding: 3px 0 10px 0;
+	line-height: 1.6;
+	font-size: 13px;
+	margin: 0;
+	color: #666;
+}
+
+#content .gform_body {
+	padding-left: 0px;
+}
+
+#content .gform_wrapper .gfield_required {
+	color: #666;	
+}
+
+#content .gform_wrapper .gform_footer input.button, .gform_wrapper .gform_footer input[type="submit"] {
+	width: auto;
+	padding: 10px 15px;
+	background: #d9531e;
+	color: #fff;
+	border: 0px none;
+	margin: 5px 3px 5px 0;
+	text-decoration: none;
+	cursor: pointer;
+	font-size: 15px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	-khtml-border-radius: 3px;
+	border-radius: 3px;
+}
+#content .gform_wrapper .gform_footer input.button:hover, .gform_wrapper .gform_footer input[type="submit"]:hover {
+	background: #a4a510;
+}
+#content .gform_wrapper .validation_error {
+	color: #d9531e;
+	font-size: 13px;
+}
+#content .gform_wrapper li.gfield.gfield_error, #content .gform_wrapper li.gfield.gfield_error.gfield_contains_required.gfield_creditcard_warning {
+    background-color: #ede5dd;
+    border: 1px solid #d9531e;
+    margin-bottom: 6px !important;
+    padding: 6px 6px 4px !important;
+}
+#content .gform_wrapper .gfield_error .gfield_label, #content .gform_wrapper .gfield_error .gfield_required, #content .gform_wrapper li.gfield.gfield_error .gfield_description {
+	color: #d17128;
+}
+#content #gforms_confirmation_message {
+    background-color: #fff;
+    border: 0px none;
+    color: #666;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0;
+    padding: 0;
+    text-align: left;
+    width: auto;
+}

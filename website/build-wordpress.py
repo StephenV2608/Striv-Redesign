@@ -25,6 +25,14 @@ SOURCES = {
     design / "striv-channel.css": "striv-channel.css",
     design / "striv-channel.js": "striv-channel.js",
     design / "school-colors.js": "school-colors.js",
+    design / "striv-schools.css": "striv-schools.css",
+    design / "striv-schools.js": "striv-schools.js",
+    design / "striv-about.css": "striv-about.css",
+    design / "striv-about.js": "striv-about.js",
+    design / "striv-contact.css": "striv-contact.css",
+    design / "striv-contact.js": "striv-contact.js",
+    design / "striv-legal.css": "striv-legal.css",
+    design / "striv-legal.js": "striv-legal.js",
     root / "bookmarklet" / "dashboard-reskin.css": "dashboard-reskin.css",
 }
 # assets/dashboard-reskin.js is package-only (BroadcastOps button + classic link); it isn't overwritten.

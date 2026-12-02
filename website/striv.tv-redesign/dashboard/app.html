@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Striv Dashboard</title>
+<!-- BASE URL: makes /wp-content/... image paths load from striv.tv -->
+<base href="https://striv.tv/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ====================================================================== */
+/* THEME COLORS                                                           */
+/* ====================================================================== */
+:root {
+  --bg: #eef0f4;                          /* light white-grey background */
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-hover: rgba(20, 20, 40, 0.05);
+  --border: rgba(20, 20, 40, 0.09);
+  --text: #16161f;
+  --muted: #6b6b7d;
+  --orange: #f98315;      /* Striv orange */
+  --orange-2: #ffad5c;
+  --pink: #ff3d6e;
+  --purple: #7b4dff;
+  --green: #2fd68a;
+  --red: #ff5a6a;
+  --radius: 18px;
+  --sidebar-w: 248px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Inter", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* ====================================================================== */
+/* BACKGROUND: soft color glow + faint grid                               */
+/* Fast version: the glow is drawn once with gradients (no blur filter,   */
+/* no animation), which is what was making the page lag.                 */
+/* ====================================================================== */
+.bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(45vw 45vw at 15% 0%, rgba(249,131,21,0.13), transparent 70%),
+    radial-gradient(50vw 50vw at 100% 100%, rgba(123,77,255,0.11), transparent 70%);
+}
+.blob { display: none; }                          /* old animated blobs, no longer used */
+.grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(20,20,40,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,20,40,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ====================================================================== */
+/* LAYOUT: top bar + sidebar + main content                               */
+/* ====================================================================== */
+.app {
+  position: relative; z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: 64px 1fr;
+}
+
+/* Glass panel style used everywhere */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  /* no backdrop blur: it re-blurs the whole background on every scroll and was a big cause of lag */
+  box-shadow: 0 1px 2px rgba(20,20,40,0.04), 0 6px 18px rgba(20,20,40,0.05);
+}
+
+/* ====================================================================== */
+/* TOP BAR                                                                */
+/* ====================================================================== */
+.topbar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 22px;
+  border-width: 0 0 1px 0;
+}
+.topbar .logo { height: 30px; }
+.topbar h1 { font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
+.topbar h1 b { color: var(--text); font-weight: 700; }
+.live-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 99px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: #fff; background: rgba(255, 61, 110, 0.15);
+  border: 1px solid rgba(255, 61, 110, 0.45);
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--pink);
+  box-shadow: 0 0 0 0 rgba(255,61,110,0.7);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255,61,110,0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(255,61,110,0); }
+}
+.topbar .spacer { flex: 1; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  width: 280px; padding: 9px 14px; border-radius: 12px;
+  color: var(--muted); font-size: 14px;
+}
+.search input { all: unset; flex: 1; color: var(--text); }
+.icon-btn {
+  position: relative;
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.icon-btn:hover { background: var(--panel-hover); box-shadow: 0 0 18px rgba(249,131,21,0.35); }
+.icon-btn img { height: 18px; }
+.icon-btn .badge {
+  position: absolute; top: 6px; right: 6px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 8px var(--orange);
+}
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff center / contain no-repeat content-box;   /* the whole logo, never cropped */
+  padding: 5px; box-sizing: border-box;
+  border: 2px solid rgba(249,131,21,0.6);
+  box-shadow: 0 0 14px rgba(249,131,21,0.45);
+  cursor: pointer;
+}
+.avatar:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.logo-link { display: flex; align-items: center; }
+/* Account menu (click the avatar) */
+.acct { position: relative; }
+.acct-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; min-width: 210px;
+  padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(20,20,40,0.16);
+}
+.acct-menu[hidden] { display: none; }
+.acct-menu .acct-name { padding: 10px 12px 8px; font-weight: 700; font-size: 14px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.acct-menu a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--text); text-decoration: none; cursor: pointer; }
+.acct-menu a:hover { background: rgba(249,131,21,0.08); }
+.acct-menu a.signout { color: #b3261e; font-weight: 600; }
+
+/* ====================================================================== */
+/* SIDEBAR                                                                */
+/* ====================================================================== */
+.sidebar {
+  display: flex; flex-direction: column;
+  padding: 18px 14px;
+  border-width: 0 1px 0 0;
+  overflow-y: auto;
+}
+.nav-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--muted); padding: 14px 12px 8px;
+}
+.nav a, .nav .group-toggle {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; margin-bottom: 4px;
+  border-radius: 12px;
+  font-size: 14px; font-weight: 500; color: #3c3c4e;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.nav a:hover, .nav .group-toggle:hover { background: var(--panel-hover); color: var(--text); }
+.nav a.active {
+  color: var(--text);
+  background: linear-gradient(90deg, rgba(249,131,21,0.22), rgba(249,131,21,0.02));
+  box-shadow: inset 0 0 0 1px rgba(249,131,21,0.35), 0 0 22px rgba(249,131,21,0.18);
+}
+.nav a.active::before {           /* glowing bar on the active item */
+  content: ""; position: absolute; left: -14px; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--orange); box-shadow: 0 0 12px var(--orange);
+}
+.nav-ico {
+  width: 30px; height: 30px; flex-shrink: 0;
+  border-radius: 9px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--border);
+}
+.nav-ico img { width: 18px; height: 18px; object-fit: contain; }
+.nav-ico svg { width: 17px; height: 17px; }
+.chev { margin-left: auto; transition: transform 0.25s; opacity: 0.6; }
+.group.open .chev { transform: rotate(90deg); }
+.sub {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.group.open .sub { grid-template-rows: 1fr; }
+.sub > div { overflow: hidden; }
+.sub a { padding: 9px 12px 9px 54px; font-size: 13px; color: var(--muted); }
+
+/* BroadcastOps button at the very bottom of the sidebar */
+.bops-btn {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, var(--orange-2), var(--pink) 50%, var(--purple));
+  background-size: 200% 100%;
+  border: 2px solid #9a9a9a;
+  color: #fff; font-weight: 700; font-size: 15px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  box-shadow: 0 6px 24px rgba(123,77,255,0.35);
+  transition: background-position 0.6s ease, transform 0.2s, box-shadow 0.2s;
+}
+.bops-btn:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,61,110,0.45);
+}
+.bops-btn img {
+  width: 34px; height: 34px; border-radius: 50%;
+  object-fit: cover; background: #fff; border: 2px solid #fff;
+}
+.bops-btn span { flex: 1; text-align: center; white-space: nowrap; }
+
+/* ====================================================================== */
+/* MAIN CONTENT                                                           */
+/* ====================================================================== */
+.main { overflow-y: auto; padding: 30px 34px 60px; }
+.panel { display: none; }
+.panel.show { display: block; }
+
+.hello h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+.hello h2 .grad {                                 /* static gradient, no shimmer */
+  background: linear-gradient(90deg, var(--orange-2), var(--orange));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hello p { color: var(--muted); margin-top: 6px; }
+
+/* Entrance animation: things rise and fade in one after another */
+.rise { opacity: 0; transform: translateY(14px); animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Stat row ---------- */
+.stats {
+  display: grid; gap: 18px; margin-top: 26px;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+}
+.stat {
+  border-radius: var(--radius); padding: 20px;
+  position: relative; overflow: hidden;
+}
+.stat .label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat .value { font-size: 34px; font-weight: 800; margin-top: 8px; letter-spacing: -1px; }
+.stat .delta { font-size: 13px; font-weight: 700; margin-left: 8px; }
+.up { color: var(--green); } .down { color: var(--red); }
+.spark { width: 100%; height: 46px; margin-top: 10px; }
+.spark path.line { fill: none; stroke-width: 2.2; stroke-linecap: round;
+  stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s ease forwards 0.4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Striv Score gauge card */
+.score-card { display: flex; align-items: center; gap: 18px; }
+.gauge { width: 132px; height: 132px; flex-shrink: 0; }
+.gauge .track { stroke: rgba(20,20,40,0.08); }
+.gauge .meter {
+  stroke: url(#gaugeGrad); stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(249,131,21,0.45));
+  transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.gauge text { fill: var(--text); font-weight: 800; font-size: 26px; }
+.gauge text.sub { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.score-card .rank { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.score-card .rank b { color: var(--orange); }
+
+/* ---------- Section heading ---------- */
+.section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 38px 0 14px;
+}
+.section-title h3 { font-size: 18px; font-weight: 700; }
+.section-title span { font-size: 13px; color: var(--muted); }
+
+/* ---------- Shortcut cards (glow follows the mouse) ---------- */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card {
+  --x: 50%; --y: 50%;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px; border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+}
+.card::before {                       /* mouse-follow glow */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(220px circle at var(--x) var(--y), rgba(249,131,21,0.10), transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover { transform: translateY(-2px); border-color: rgba(249,131,21,0.3);
+  box-shadow: 0 10px 26px rgba(20,20,40,0.10); }
+.card:hover::before { opacity: 1; }
+.card .c-ico {
+  position: relative; width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 14px; display: grid; place-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.25s;
+}
+.card:hover .c-ico { box-shadow: 0 0 12px rgba(249,131,21,0.3); }
+.card .c-ico img { width: 28px; height: 28px; object-fit: contain; }
+.card .c-txt { position: relative; min-width: 0; }
+.card .c-title { font-weight: 700; font-size: 15px; }
+.card .c-call { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.35; }
+.card .arrow {
+  position: relative; margin-left: auto; opacity: 0; transform: translateX(-6px);
+  transition: opacity 0.25s, transform 0.25s; color: var(--orange);
+}
+.card:hover .arrow { opacity: 1; transform: none; }
+.card.ext .arrow { opacity: 0.5; transform: none; }
+
+/* ---------- Upcoming events list ---------- */
+.two-col { display: grid; gap: 18px; grid-template-columns: 1.4fr 1fr; margin-top: 18px; }
+.box { border-radius: var(--radius); padding: 20px; }
+.box h4 { font-size: 15px; margin-bottom: 14px; }
+.event {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px; border-radius: 12px; transition: background 0.2s;
+}
+.event:hover { background: var(--panel-hover); }
+.event .date {
+  width: 52px; text-align: center; border-radius: 10px; padding: 6px 0;
+  background: rgba(249,131,21,0.12); border: 1px solid rgba(249,131,21,0.35);
+}
+.event .date b { display: block; font-size: 18px; }
+.event .date small { font-size: 10px; letter-spacing: 1px; color: var(--orange); font-weight: 700; }
+.event .e-name { font-weight: 600; font-size: 14px; }
+.event .e-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tag {
+  margin-left: auto; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+  background: rgba(123,77,255,0.15); border: 1px solid rgba(123,77,255,0.4); color: #5a33d6;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  background: linear-gradient(90deg, var(--orange), #ff6a3d);
+  box-shadow: 0 0 0 0 rgba(249,131,21,0.5), 0 6px 20px rgba(249,131,21,0.35);
+  transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: 0; color: #fff;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(249,131,21,0.18), 0 10px 28px rgba(249,131,21,0.45); }
+.btn.ghost { background: var(--panel); border: 1px solid var(--border); box-shadow: none; color: var(--text); }
+
+/* Leaderboard */
+.leader { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.leader:last-child { border-bottom: 0; }
+.leader .pos { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; background: rgba(20,20,40,0.06); }
+.leader:nth-child(1) .pos { background: linear-gradient(135deg, #ffd36b, #f98315); color: #1b1000; box-shadow: 0 0 12px rgba(249,131,21,0.6); }
+.leader:nth-child(2) .pos { background: #d9d9e3; color: #111; }
+.leader:nth-child(3) .pos { background: #c98b5a; color: #111; }
+.leader .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leader .pts { font-weight: 700; color: var(--orange); }
+.leader.me { background: rgba(249,131,21,0.08); border-radius: 10px; padding-left: 8px; }
+.leader .logo-sm { width: 22px; height: 22px; object-fit: contain; border-radius: 4px; background: #fff; }
+
+/* Live data status + score breakdown bars */
+.live-note { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.live-note .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.live-note.err .dot { background: var(--red); box-shadow: none; }
+.metric { margin-bottom: 14px; }
+.metric .m-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.metric .m-top span:last-child { color: var(--muted); }
+.metric .bar { height: 8px; border-radius: 99px; background: rgba(20,20,40,0.08); overflow: hidden; }
+.metric .bar i { display: block; height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--orange-2), var(--orange));
+  transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* Placeholder panel for the other sections */
+.placeholder { border-radius: var(--radius); padding: 40px; max-width: 720px; }
+.placeholder h2 { font-size: 26px; font-weight: 800; }
+.placeholder p { color: var(--muted); margin: 10px 0 22px; line-height: 1.5; }
+
+/* ====================================================================== */
+/* RESPONSIVE                                                             */
+/* ====================================================================== */
+@media (max-width: 1150px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 60px 1fr; height: auto; }
+  /* Top bar: menu button, logo, school, then the icons, all on one line */
+  .topbar { position: sticky; top: 0; z-index: 40; gap: 8px; padding: 0 12px; background: rgba(255,255,255,.96); }
+  .topbar .logo { height: 24px; }
+  #schoolPick { max-width: 40vw; min-width: 0; }
+  .icon-btn { width: 36px; height: 36px; }
+  .menu-btn { display: grid !important; }
+  /* The side menu opens as a panel under the top bar */
+  .sidebar { display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 39;
+    max-height: calc(100vh - 60px); padding: 12px 14px 18px; background: #fff;
+    border-width: 0 0 1px 0; box-shadow: 0 18px 30px rgba(20,20,40,.14); }
+  body.nav-open .sidebar { display: flex; }
+  .search, .topbar h1 { display: none; }
+  .stats { grid-template-columns: 1fr; }
+  .main { min-width: 0; padding: 20px 16px 60px; overflow: visible; }
+  .hello h2 { font-size: 24px; line-height: 1.2; }
+}
+.menu-btn { display: none; place-items: center; border: 0; cursor: pointer; color: var(--text); background: transparent; }
+
+
+/* ---------- Fixes: switches and drop zones ---------- */
+/* ".field label" made the switch labels block-level, which collapsed the switch to a dot */
+.field label.check, label.check { display: flex; align-items: center; gap: 12px; margin: 4px 0 0; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; }
+.switch { display: inline-block; }
+.switch i { box-shadow: inset 0 0 0 1px rgba(20,20,40,0.06); }
+.check:hover .switch i { background: rgba(20,20,40,0.22); }
+.check:hover .switch input:checked + i { background: var(--orange); }
+.switch input:focus-visible + i { outline: 3px solid rgba(249,131,21,0.4); outline-offset: 2px; }
+.field .seg label { margin-bottom: 0; }
+/* the drop zone is a <label>, which is inline by default: one box, one outline */
+.dropzone { display: block; width: 100%; box-sizing: border-box; }
+.dropzone .big { line-height: 1; }
+.dropzone .note { display: block; }
+.dropzone.small { padding: 22px 16px; margin-top: 14px; }
+.dropzone.small b { font-size: 15px; margin: 0 0 4px; }
+/* bulk upload preview */
+.bulk-sum { margin: 14px 0 8px; font-size: 14px; font-weight: 700; }
+.bulk-list { max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.bulk-row { display: grid; grid-template-columns: 82px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.bulk-row:last-child { border-bottom: 0; }
+.bulk-row .bd { color: var(--muted); font-weight: 600; }
+.bulk-row .bt { font-weight: 600; }
+.bulk-row .bt small { display: block; color: var(--muted); font-weight: 500; margin-top: 2px; }
+.bulk-row .bx { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(20,20,40,0.06); white-space: nowrap; }
+.bulk-row.bad { background: #fff4f4; }
+.bulk-row.bad .bx { background: #ffe1e1; color: #b42318; }
+.bulk-row.dup .bx { background: #fff1e3; color: #c45f00; }
+.bulk-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+
+
+/* ---------- Your events: Edit and Delete ---------- */
+.ev-acts { margin-left: auto; display: flex; gap: 6px; flex-shrink: 0; }
+.ev-btn { font: 700 12px/1 inherit; padding: 7px 12px; border-radius: 99px; cursor: pointer; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+.ev-edit { background: #fff; border-color: var(--border); color: var(--text); }
+.ev-edit:hover { border-color: rgba(249,131,21,0.55); color: #c45f00; }
+.ev-del { background: #fdecec; border-color: #f6c7c7; color: #c0262d; }
+.ev-del:hover { background: #fbd5d5; border-color: #ef9a9a; }
+.event.editing { background: #fff7ef; border-radius: 12px; box-shadow: inset 0 0 0 2px rgba(249,131,21,0.5); }
+#evCancel { margin-left: 4px; }
+
+/* Respect "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rise { opacity: 1; transform: none; }
+  .spark path.line { stroke-dashoffset: 0; }
+}
+
+/* ====================================================================== */
+/* SECTION PAGES (Events, Videos, Analytics, Settings, ...)               */
+/* ====================================================================== */
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.page-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.4px; }
+.page-head p { color: var(--muted); margin-top: 4px; font-size: 14px; }
+.crumbs { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.crumbs a { cursor: pointer; } .crumbs a:hover { color: var(--orange); }
+.head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.grid-2 { display: grid; gap: 18px; grid-template-columns: 1.5fr 1fr; align-items: start; }
+.grid-3 { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+.stack > * + * { margin-top: 18px; }
+@media (max-width: 1100px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.form .full { grid-column: 1 / -1; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.field .hint { display: block; font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.field input[type=text], .field input[type=email], .field input[type=url], .field input[type=date],
+.field input[type=time], .field input[type=number], .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  font: inherit; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: rgba(249,131,21,0.6); box-shadow: 0 0 0 4px rgba(249,131,21,0.12);
+}
+.form-actions { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 760px) { .form { grid-template-columns: 1fr; } }
+
+/* Checkbox / toggle row */
+.check { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch i { position: absolute; inset: 0; border-radius: 99px; background: rgba(20,20,40,0.15); transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.switch input:checked + i { background: var(--orange); }
+.switch input:checked + i::after { transform: translateX(18px); }
+
+/* Segmented buttons (Win / Loss / Tie) */
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+.seg label { padding: 9px 16px; font-size: 14px; cursor: pointer; border-right: 1px solid var(--border); }
+.seg label:last-child { border-right: 0; }
+.seg input { display: none; }
+.seg input:checked + span { color: var(--orange); font-weight: 700; }
+
+/* Opponent search */
+.combo { position: relative; }
+.combo-list {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px);
+  max-height: 240px; overflow-y: auto; background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: 0 12px 30px rgba(20,20,40,0.12); display: none;
+}
+.combo-list.open { display: block; }
+.combo-list div { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+.combo-list div:hover, .combo-list div.hi { background: rgba(249,131,21,0.08); }
+.combo-list img { width: 22px; height: 22px; object-fit: contain; }
+.combo-list small { margin-left: auto; color: var(--muted); }
+.chosen { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; border-radius: 99px;
+  background: rgba(249,131,21,0.1); border: 1px solid rgba(249,131,21,0.35); font-size: 13px; font-weight: 600; }
+.chosen img { width: 20px; height: 20px; object-fit: contain; }
+.chosen button { all: unset; cursor: pointer; color: var(--muted); padding-left: 4px; }
+
+/* ---------- Empty states ---------- */
+.empty { text-align: center; padding: 34px 20px; color: var(--muted); }
+.empty .e-ico { width: 54px; height: 54px; margin: 0 auto 12px; border-radius: 16px; display: grid; place-items: center;
+  background: rgba(249,131,21,0.1); color: var(--orange); font-size: 24px; }
+.empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+/* ---------- Upload drop zone ---------- */
+.dropzone {
+  border: 2px dashed rgba(249,131,21,0.45); border-radius: var(--radius); padding: 42px 20px; text-align: center;
+  background: rgba(249,131,21,0.04); cursor: pointer; transition: background .2s, border-color .2s;
+}
+.dropzone.over { background: rgba(249,131,21,0.10); border-color: var(--orange); }
+.dropzone .big { font-size: 40px; color: var(--orange); }
+.dropzone b { display: block; font-size: 16px; margin: 8px 0 4px; }
+.file-row { display: none; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: #fff; margin-top: 14px; }
+.file-row.show { display: flex; }
+.file-row .fname { font-weight: 600; } .file-row .fsize { color: var(--muted); font-size: 13px; }
+.warn { color: var(--red); font-size: 13px; font-weight: 600; }
+
+/* ---------- Video grid ---------- */
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar input, .toolbar select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font: inherit; font-size: 14px; }
+.toolbar input { flex: 1; min-width: 200px; }
+.videos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.vcard { border-radius: var(--radius); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.vcard:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20,20,40,0.10); }
+.vthumb { position: relative; aspect-ratio: 16/9; background: #222 center / cover no-repeat; }
+.vthumb .dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.7); }
+.vbody { padding: 12px 14px 14px; }
+.vbody .vt { font-weight: 700; font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vbody .vm { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.vbody .va { display: flex; gap: 8px; margin-top: 10px; }
+.chip-btn { padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: #fff; cursor: pointer; color: var(--text); }
+.chip-btn:hover { border-color: rgba(249,131,21,0.5); color: var(--orange); }
+
+/* ---------- Analytics page ---------- */
+.an-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.an-controls .field { min-width: 160px; }
+.an-total { font-size: 40px; font-weight: 800; letter-spacing: -1px; }
+.chart { width: 100%; height: 300px; margin-top: 10px; }
+.chart .gridline { stroke: rgba(20,20,40,0.07); }
+.chart .axis { fill: var(--muted); font-size: 11px; }
+.chart .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dotpt { opacity: 0; transition: opacity .15s; }
+.chart g.pt:hover .dotpt { opacity: 1; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+table.data td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+table.data td.num, table.data th.num { text-align: right; }
+table.data tr:hover td { background: rgba(249,131,21,0.04); }
+.pager { display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+/* ---------- Code boxes / key-value lists ---------- */
+.code { position: relative; }
+.code pre { white-space: pre-wrap; word-break: break-all; font: 12.5px/1.5 ui-monospace, Menlo, monospace;
+  padding: 14px; border-radius: 12px; background: #1b1b24; color: #f2f2f6; }
+.code .copy { position: absolute; top: 8px; right: 8px; }
+.kv { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid var(--border); }
+.kv > div { padding: 12px 4px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.kv > div:nth-child(odd) { color: var(--muted); font-weight: 600; }
+@media (max-width: 760px) { .kv { grid-template-columns: 1fr; } .kv > div:nth-child(odd) { border-bottom: 0; padding-bottom: 0; } }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+  background: rgba(249,131,21,0.12); color: #c45f00; }
+.secret { font-family: ui-monospace, Menlo, monospace; letter-spacing: 1px; }
+
+/* Link tiles (Wirecast, Graphics, EDU) */
+.tile { display: block; border-radius: var(--radius); padding: 20px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.tile:hover { transform: translateY(-2px); border-color: rgba(249,131,21,0.35); box-shadow: 0 10px 26px rgba(20,20,40,0.10); }
+.tile h4 { font-size: 16px; margin: 10px 0 4px; }
+.tile p { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.tile .t-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px;
+  background: rgba(249,131,21,0.1); color: var(--orange); }
+.tile .go { display: inline-block; margin-top: 12px; color: var(--orange); font-weight: 700; font-size: 13px; }
+.tile img.banner { width: 100%; border-radius: 10px; margin-bottom: 6px; }
+
+.frame { width: 100%; border: 0; border-radius: var(--radius); background: #fff; }
+.note { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.note.box-note { padding: 12px 14px; border-radius: 12px; background: rgba(123,77,255,0.06); border: 1px solid rgba(123,77,255,0.18); color: #4a3a8a; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; z-index: 100;
+  display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px;
+  background: #1b1b24; color: #fff; font-size: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  transition: opacity .25s, transform .25s; pointer-events: none; max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: var(--orange-2); font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+
+<body>
+<!-- ANIMATED BACKGROUND -->
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid"></div>
+</div>
+
+<div class="app">
+
+  <!-- ==================================================================== -->
+  <!-- TOP BAR                                                              -->
+  <!-- ==================================================================== -->
+  <header class="topbar glass">
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="logo-link" id="homeLink" href="https://striv.tv/" title="Go to the Striv home page"><img class="logo" src="/wp-content/themes/striv/style/img/logo.png" alt="Striv home" /></a>
+    <h1><b>{{name}}</b> Dashboard</h1>
+    <select id="schoolPick" class="glass" title="Switch school" aria-label="Switch school" style="display:none;padding:8px 10px;border-radius:10px;font:inherit;font-size:13px"></select>
+    <div class="spacer"></div>
+    <label class="search glass">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search events, videos..." />
+    </label>
+    <div class="icon-btn glass" title="Upload Video" data-go="upload-widget"><img src="/wp-content/themes/striv/style/img/dash-icons/upload_video-03.png" alt=""></div>
+    <div class="icon-btn glass" title="Notifications"><img src="/wp-content/themes/striv/style/img/dash-icons/notification-bell-fill-inverted.png" alt="" style="filter: invert(1) brightness(0.3)"><span class="badge"></span></div>
+    <div class="acct">
+      <div class="avatar" id="avatarBtn" role="button" tabindex="0" title="Your account" aria-haspopup="menu" aria-expanded="false"></div>
+      <div class="acct-menu glass" id="acctMenu" role="menu" hidden>
+        <div class="acct-name">{{name}}</div>
+        <a role="menuitem" data-go="account-details">Account details</a>
+        <a role="menuitem" data-go="customize-channel">Customize channel</a>
+        <a role="menuitem" class="signout" id="signOut" href="https://striv.tv/dashboard/?logout=true">Sign out</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- SIDEBAR                                                              -->
+  <!-- ==================================================================== -->
+  <aside class="sidebar glass">
+    <nav class="nav">
+      <div class="nav-label">MAIN</div>
+      <a class="active" data-go="page-home"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+      <a data-go="support-form"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/support-03.png" alt=""></span>Support</a>
+
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/events-03.png" alt=""></span>Events
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="manage-events">Add/Manage Events</a>
+          <a data-go="scores-form">Post Score</a>
+        </div></div>
+      </div>
+
+      <a data-go="scoreboard-form"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/scoreboard-03.png" alt=""></span>Scoreboard</a>
+
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/videos-03.png" alt=""></span>Videos
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="upload-widget">Upload</a>
+          <a data-go="manage-videos">Manage</a>
+          <a data-go="dc-analytics">Analytics</a>
+        </div></div>
+      </div>
+
+      <a data-go="education"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/fre-logo.png" alt=""></span>Education</a>
+
+      <div class="nav-label">ACCOUNT</div>
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Settings
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="customize-channel">Customize Channel</a>
+          <a data-go="upcoming-widget">Upcoming Widget</a>
+          <a data-go="stream-config">Stream Config</a>
+          <a data-go="account-details">Account Details</a>
+          <a data-go="wirecast">Wirecast</a>
+          <a data-go="striv-edu-courses">Striv EDU Courses</a>
+        </div></div>
+      </div>
+    </nav>
+
+    <!-- BROADCASTOPS BUTTON (bottom of sidebar) -->
+    <a class="bops-btn" href="https://www.broadcast-ops.com/" target="_blank" rel="noopener">
+      <img src="https://broadcast-ops.com/favicon.ico" alt="" /><span>BroadcastOps</span>
+    </a>
+  </aside>
+
+  <!-- ==================================================================== -->
+  <!-- MAIN CONTENT                                                         -->
+  <!-- ==================================================================== -->
+  <main class="main">
+
+    <!-- HOME PANEL -->
+    <section class="panel show" id="page-home">
+      <div class="hello rise">
+        <h2>Welcome back, <span class="grad">{{name}}</span></h2>
+        <p>Here's how your channel is doing this week.</p>
+        <p class="live-note" id="liveNote"><span class="dot"></span><span id="liveText">Loading live stats…</span></p>
+      </div>
+
+      <!-- STAT ROW: Striv Score + 3 analytics -->
+      <div class="stats">
+        <div class="stat glass score-card rise" style="animation-delay:.08s" data-go="dc-analytics">
+          <svg class="gauge" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffad5c"/><stop offset=".5" stop-color="#f98315"/><stop offset="1" stop-color="#ff3d6e"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="70" cy="70" r="58" fill="none" stroke-width="12"/>
+            <circle class="meter" id="gaugeMeter" cx="70" cy="70" r="58" fill="none" stroke-width="12"
+                    transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+            <text x="70" y="72" text-anchor="middle" id="gaugeNum">–</text>
+            <text x="70" y="92" text-anchor="middle" class="sub">OUT OF 8</text>
+          </svg>
+          <div>
+            <div class="label">Striv Score · 30 days</div>
+            <div class="rank" id="rankLine">Loading…</div>
+            <div class="rank" id="boostLine"></div>
+          </div>
+        </div>
+
+        <!-- LIVE ANALYTICS: last 7 days vs the 7 days before -->
+        <div class="stat glass rise" style="animation-delay:.16s" id="stat-users">
+          <div class="label">Web &amp; Mobile Users <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#f98315" d=""/></svg>
+        </div>
+        <div class="stat glass rise" style="animation-delay:.24s" id="stat-plays">
+          <div class="label">Web &amp; Mobile Plays <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#ff3d6e" d=""/></svg>
+        </div>
+        <div class="stat glass rise" style="animation-delay:.32s" id="stat-ott">
+          <div class="label">OTT (Roku + Fire) <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#7b4dff" d=""/></svg>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="section-title rise" style="animation-delay:.36s"><h3>Quick actions</h3><span>Everything you need for game day</span></div>
+      <div class="cards" id="cards"></div>
+
+      <!-- UPCOMING EVENTS + LEADERBOARD -->
+      <div class="two-col">
+        <div class="box glass rise" style="animation-delay:.5s">
+          <!-- LIVE SCORE BREAKDOWN: points earned per metric this month -->
+          <h4>Score breakdown <span class="muted">· this month</span></h4>
+          <div id="breakdown"><p class="muted">Loading…</p></div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <a class="btn" data-go="manage-events">+ Add event</a>
+            <a class="btn ghost" data-go="scoreboard-form">Open scoreboard</a>
+          </div>
+        </div>
+        <div class="box glass rise" style="animation-delay:.58s">
+          <!-- LIVE LEADERBOARD: top 5 + your school -->
+          <h4>Leaderboard</h4>
+          <div id="leaderboard"><p class="muted">Loading…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER PANEL: shown for every other section -->
+    <section class="panel" id="placeholder">
+      <div class="placeholder glass rise">
+        <h2 id="ph-title">Section</h2>
+        <p>This redesign is a front-end preview. The real tools for this section live on the current Striv dashboard.</p>
+        <a class="btn" id="ph-link" target="_blank" rel="noopener">Open on striv.tv →</a>
+        <a class="btn ghost" data-go="page-home" style="margin-left:8px">Back to Home</a>
+      </div>
+    </section>
+
+
+    <!-- ================================================================== -->
+    <!-- SECTION PAGES                                                       -->
+    <!-- Forms here don't save by themselves: saving needs you signed in on  -->
+    <!-- striv.tv, so "Save" buttons send you to that section on striv.tv.   -->
+    <!-- ================================================================== -->
+
+    <!-- PAGE: Add/Manage Events -->
+    <section class="panel" id="manage-events">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Events</div>
+          <h2>Add / Manage Events</h2><p>Schedule games so fans across web, mobile and OTT know when you're live.</p></div>
+        <div class="head-actions"><a class="btn ghost" data-go="scores-form">Post a score</a></div>
+      </div>
+      <div class="grid-2">
+        <div class="box glass rise" style="animation-delay:.05s">
+          <h4>Add a new event</h4>
+          <form class="form to-striv" data-section="manage-events" autocomplete="off">
+            <div class="field full"><label>Event title <span class="hint">For internal reference only</span></label><input type="text" required placeholder="e.g. Varsity Boys Basketball vs York"></div>
+            <div class="field"><label>Gender</label><select><option>Both</option><option>Boys</option><option>Girls</option></select></div>
+            <div class="field"><label>Activity</label><select id="activity"></select></div>
+            <div class="field"><label>Event level</label><select><option>Varsity</option><option>JV</option><option>Junior High</option><option>Elementary</option><option>High School</option><option>Reserve/9th</option><option>None / N/A</option></select></div>
+            <div class="field"><label>Home team <span class="hint">Default: your channel</span></label>
+              <div class="combo" data-default="{{name}}|{{abbr}}"><input type="text" placeholder="Search schools…"><div class="combo-list"></div><div class="combo-pick"></div></div></div>
+            <div class="field full"><label>Opponent <span class="hint">Start typing, then pick the school</span></label>
+              <div class="combo"><input type="text" placeholder="Search 440 schools…"><div class="combo-list"></div><div class="combo-pick"></div></div></div>
+            <div class="field"><label>Event date</label><input type="date" required></div>
+            <div class="field"><label>Start time</label><input type="time" value="19:00" step="900"></div>
+            <div class="field"><label class="check"><span class="switch"><input type="checkbox" checked><i></i></span>Stream on your Striv channel</label></div>
+            <div class="field"><label class="check"><span class="switch"><input type="checkbox" checked><i></i></span>Home game</label></div>
+            <div class="form-actions"><button class="btn" type="submit">Create event</button><span class="note">Saves on striv.tv</span></div>
+          </form>
+        </div>
+        <div class="stack">
+          <div class="box glass rise" style="animation-delay:.1s">
+            <h4>Upcoming events</h4>
+            <div id="eventsList"></div>
+          </div>
+          <div class="box glass rise" id="bulkBox" style="animation-delay:.15s">
+            <h4>Bulk event upload</h4>
+            <p class="note">Add a whole season at once with a spreadsheet.</p>
+            <ol class="note" style="padding-left:18px;margin:10px 0 14px;line-height:1.8">
+              <li>Download a template</li><li>Fill in your events</li><li>Export as CSV</li><li>Upload it on striv.tv</li></ol>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="chip-btn" href="/wp-content/uploads/bulkevent-templates/strivtemplate.xlsx">Excel template</a>
+              <a class="chip-btn" href="/wp-content/uploads/bulkevent-templates/strivMacTemplate.numbers">Numbers template</a>
+              <a class="chip-btn" href="https://striv.tv/dashboard/#manage-events" target="_blank" rel="noopener">Upload CSV ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Post a Score -->
+    <section class="panel" id="scores-form">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Events › Post a Score</div>
+          <h2>Post a Score</h2><p>Final scores show on your channel page.</p></div>
+      </div>
+      <div class="box glass rise" style="max-width:640px;animation-delay:.05s">
+        <form class="form to-striv" data-section="scores-form">
+          <div class="field full"><label>Event</label><select id="scoreEvents"></select></div>
+          <div class="field full"><label>Result</label>
+            <div class="seg"><label><input type="radio" name="wl" checked><span>Win</span></label><label><input type="radio" name="wl"><span>Loss</span></label><label><input type="radio" name="wl"><span>Tie</span></label></div></div>
+          <div class="field"><label>Our score</label><input type="number" min="0" placeholder="0"></div>
+          <div class="field"><label>Opponent score</label><input type="number" min="0" placeholder="0"></div>
+          <div class="form-actions"><button class="btn" type="submit">Post score</button><a class="btn ghost" data-go="manage-events">Add an event</a></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE: Scoreboard App + RCS -->
+    <section class="panel" id="scoreboard-form">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Scoreboard</div>
+          <h2>Scoreboard App + RCS</h2><p>Create a scoreboard overlay for Wirecast and control it from your phone.</p></div>
+        <div class="head-actions">
+          <a class="btn" id="sbOpen" href="https://striv.tv/dashboard/#scoreboard-form" target="_blank" rel="noopener">Create scoreboard ↗</a>
+          <a class="btn ghost" href="https://knowledge.striv.education/knowledge/dashboard-help#scoreboard" target="_blank" rel="noopener">Scoreboard help</a>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="tile glass rise" style="animation-delay:.05s"><div class="t-ico">🖥️</div><h4>1. Create</h4><p>Pick the sport and teams. Your scoreboard gets its own overlay link.</p></div>
+        <div class="tile glass rise" style="animation-delay:.1s"><div class="t-ico">🎬</div><h4>2. Add to Wirecast</h4><p>Add the overlay link in Wirecast as a Web Page source on top of your camera.</p></div>
+        <div class="tile glass rise" id="sbStep3" style="animation-delay:.15s"><div class="t-ico">📱</div><h4>3. Run it with RCS</h4><p>Scan the QR code to control the score and clock from any phone.</p></div>
+      </div>
+      <div class="box glass rise" style="margin-top:18px;animation-delay:.2s">
+        <h4>ScoreFeed tickers <span class="muted">· copy a link into Wirecast</span></h4>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="chip-btn copy-btn" data-copy="https://ticker.scorefeed.net/ticker/4638251987/NE/GBB/gamebygame-oneline">Copy Girls Basketball</button>
+          <button class="chip-btn copy-btn" data-copy="https://ticker.scorefeed.net/ticker/4638251987/NE/BBB/gamebygame-oneline">Copy Boys Basketball</button>
+        </div>
+        <p class="note" style="margin-top:14px">If your opponent isn't listed in the scoreboard settings, contact Striv support to add them.</p>
+      </div>
+    </section>
+
+    <!-- PAGE: Upload a Video -->
+    <section class="panel" id="upload-widget">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Videos › Upload</div>
+          <h2>Upload a Video</h2><p>Add a video to your channel's On-Demand feed. Files must be 5 GB or less.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="box glass rise" style="animation-delay:.05s">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="video/*" hidden>
+            <div class="big">⬆</div><b>Drag and drop a video here</b><span class="note">or click to choose a file</span>
+          </label>
+          <div class="file-row" id="fileRow"><div style="font-size:26px">🎞️</div><div><div class="fname" id="fname"></div><div class="fsize" id="fsize"></div></div><div class="warn" id="fwarn" style="margin-left:auto"></div></div>
+          <form class="form to-striv" data-section="upload-widget" style="margin-top:18px">
+            <div class="field full"><label>Title</label><input type="text" maxlength="50" placeholder="Title"></div>
+            <div class="field full"><label>Description</label><textarea placeholder="Description"></textarea></div>
+            <div class="field full"><label class="check"><span class="switch"><input type="checkbox" id="delayPub"><i></i></span>Delay publish</label></div>
+            <div class="field" id="pubWhen" style="display:none"><label>Publish date</label><input type="date"></div>
+            <div class="field" id="pubTime" style="display:none"><label>Publish time (Central)</label><input type="time" value="19:00" step="900"></div>
+            <div class="form-actions"><button class="btn" type="submit">Upload on striv.tv</button></div>
+          </form>
+        </div>
+        <div class="box glass rise" style="animation-delay:.1s">
+          <h4>Before you upload</h4>
+          <ul class="note" style="padding-left:18px;line-height:1.8">
+            <li>Keep the browser tab open until the upload finishes.</li>
+            <li>Videos can take up to an hour to process before they appear.</li>
+            <li>Max file size is 5 GB. For bigger files, contact support.</li>
+            <li>Live streams are recorded automatically and kept for 7 days in <a data-go="archived-videos" style="color:var(--orange);cursor:pointer">Archived Videos</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Video Manager (live list of your videos) -->
+    <section class="panel" id="manage-videos">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Videos › Manage</div>
+          <h2>Video Manager <span class="pill" id="vidCount">…</span></h2><p>Your On-Demand videos, newest first.</p></div>
+        <div class="head-actions">
+          <a class="btn ghost" data-go="archived-videos">Archived recordings</a>
+          <a class="btn ghost" data-go="email-notifications">Notifications</a>
+          <a class="btn" data-go="upload-widget">+ Upload</a>
+        </div>
+      </div>
+      <div class="toolbar rise" style="animation-delay:.05s">
+        <input type="text" id="vidSearch" placeholder="Search videos…">
+        <select id="vidSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="long">Longest first</option></select>
+      </div>
+      <div class="videos" id="videoGrid"><p class="muted">Loading your videos…</p></div>
+    </section>
+
+    <!-- PAGE: Archived Videos (live) -->
+    <section class="panel" id="archived-videos">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › <a data-go="manage-videos">Video Manager</a> › Archived</div>
+          <h2>Archived Recordings</h2><p>Live streams are recorded automatically and kept for 7 days.</p></div>
+      </div>
+      <div class="box glass rise" style="animation-delay:.05s" id="archiveList"><p class="muted">Loading…</p></div>
+    </section>
+
+    <!-- PAGE: Email Notifications -->
+    <section class="panel" id="email-notifications">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › <a data-go="manage-videos">Video Manager</a> › Notifications</div>
+          <h2>Email Notifications</h2><p>Automatic emails about your Striv videos.</p></div>
+      </div>
+      <div class="box glass rise" style="max-width:640px;animation-delay:.05s">
+        <form class="to-striv" data-section="email-notifications">
+          <label class="check"><span class="switch"><input type="checkbox"><i></i></span><b>Notify me of pending videos</b></label>
+          <p class="note" style="margin:8px 0 16px 50px">Get an email each Monday if a live recording will be deleted in the following week.</p>
+          <button class="btn" type="submit">Update preferences</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE: Analytics (live, full report) -->
+    <section class="panel" id="dc-analytics">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Videos › Analytics</div>
+          <h2>Analytics</h2><p id="anDesc">Web and Mobile users are unique visitors to your channel page.</p></div>
+        <div class="head-actions"><button class="btn ghost" id="anCsv">Export CSV</button></div>
+      </div>
+      <div class="box glass rise" style="animation-delay:.05s">
+        <div class="an-controls">
+          <div class="field"><label>Metric</label><select id="anMetric">
+            <option value="users">Web &amp; Mobile Users</option><option value="plays">Web &amp; Mobile Plays</option><option value="ott">OTT (Roku + Fire)</option></select></div>
+          <div class="field"><label>From</label><input type="date" id="anStart"></div>
+          <div class="field"><label>To</label><input type="date" id="anEnd"></div>
+          <div class="field"><label>&nbsp;</label><div style="display:flex;gap:6px">
+            <button class="chip-btn an-range" data-days="7">7D</button><button class="chip-btn an-range" data-days="30">30D</button><button class="chip-btn an-range" data-days="90">90D</button></div></div>
+          <button class="btn" id="anLoad">Load</button>
+        </div>
+        <div style="margin-top:18px"><div class="muted" id="anLabel">Total</div><div class="an-total" id="anTotal">–</div></div>
+        <svg class="chart" id="anChart" viewBox="0 0 800 300" preserveAspectRatio="none"></svg>
+        <div class="legend" id="anLegend"></div>
+      </div>
+      <div class="box glass rise" style="margin-top:18px;animation-delay:.1s">
+        <h4>Daily breakdown</h4>
+        <table class="data"><thead><tr><th>Date</th><th class="num" id="anColA">Count</th><th class="num" id="anColB" style="display:none">Fire</th></tr></thead><tbody id="anRows"></tbody></table>
+        <div class="pager"><span>Rows</span><select id="anPer" class="chip-btn"><option>10</option><option>25</option><option>50</option></select>
+          <button class="chip-btn" id="anPrev">‹ Prev</button><span id="anPage">1 / 1</span><button class="chip-btn" id="anNext">Next ›</button></div>
+      </div>
+    </section>
+
+    <!-- PAGE: Education -->
+    <section class="panel" id="education">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Education</div>
+          <h2>Education</h2><p>All Things Broadcasting from Future Ready Educators.</p></div>
+        <div class="head-actions"><a class="btn ghost" href="https://www.futurereadyeducators.com/c/all-things-broadcasting" target="_blank" rel="noopener">Open in new tab ↗</a></div>
+      </div>
+      <iframe class="frame glass rise" data-src="https://www.futurereadyeducators.com/c/all-things-broadcasting?iframe=true" style="height:78vh;animation-delay:.05s" title="Striv Education"></iframe>
+    </section>
+
+    <!-- PAGE: Post Update -->
+    <section class="panel" id="post-update">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Post Update</div>
+          <h2>Post an Update</h2><p>Short updates appear on your channel page and can notify mobile app users.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="box glass rise" style="animation-delay:.05s">
+          <form class="form to-striv" data-section="post-update">
+            <div class="field full"><label>Update <span class="hint" id="updCount">0 / 280</span></label><textarea id="updText" maxlength="280" placeholder="Tonight's game starts at 7:00. Tune in on Striv!"></textarea></div>
+            <div class="field full"><label class="check"><span class="switch"><input type="checkbox" checked><i></i></span>Post to channel</label></div>
+            <div class="field full"><label class="check"><span class="switch"><input type="checkbox" checked><i></i></span>Push notification to the mobile app</label></div>
+            <div class="form-actions"><button class="btn" type="submit">Save update</button></div>
+          </form>
+        </div>
+        <div class="box glass rise" style="animation-delay:.1s">
+          <h4>Preview</h4>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <img id="updLogo" alt="" style="width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--border);object-fit:contain">
+            <div><b>{{name}}</b> <span class="muted">· just now</span><p id="updPreview" style="margin-top:4px;font-size:14px;line-height:1.45;color:var(--muted)">Your update will appear here.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Support (HubSpot form, same one the current dashboard uses) -->
+    <section class="panel" id="support-form">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Support</div>
+          <h2>Request Support</h2><p>Send the Striv team a message. Most requests get a reply the same day.</p></div>
+        <div class="head-actions"><a class="btn ghost" href="https://knowledge.striv.education/knowledge" target="_blank" rel="noopener">Knowledge Base ↗</a></div>
+      </div>
+      <div class="box glass rise" style="max-width:760px;animation-delay:.05s"><div id="hsForm"><p class="muted">Loading form…</p></div></div>
+    </section>
+
+    <!-- PAGE: Broadcast Graphics -->
+    <section class="panel" id="stream-elements">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Broadcast Graphics</div>
+          <h2>Broadcast Graphics</h2><p>Logos, commercials and graphics to upgrade the look of your stream.</p></div>
+      </div>
+      <div class="grid-3">
+        <div id="tierTiles" style="display:contents"></div>
+        <a class="tile glass rise" style="animation-delay:.1s" href="https://www.dropbox.com/sh/0vxvv0y7vltb1sw/AACTYnrPlnihBTKsDhRtojZea?dl=0" target="_blank" rel="noopener"><div class="t-ico">🏫</div><h4>Nebraska High School Logos</h4><p>Team logos for scoreboards and matchup graphics.</p><span class="go">Open folder ↗</span></a>
+        <a class="tile glass rise" style="animation-delay:.15s" href="https://drive.google.com/drive/folders/1pLASio2dEvXxeV2_iAdEOVbqzpBZqHrc?usp=sharing" target="_blank" rel="noopener"><div class="t-ico">📺</div><h4>Commercials</h4><p>Ready-made spots to play during timeouts and breaks.</p><span class="go">Open folder ↗</span></a>
+      </div>
+    </section>
+
+    <!-- PAGE: Customize Channel -->
+    <section class="panel" id="customize-channel">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Customize Channel</div>
+          <h2>Customize Channel</h2><p>Links, social handles, stream names and your cover photo.</p></div>
+        <div class="head-actions"><a class="btn ghost" href="{{channel}}" target="_blank" rel="noopener">View channel ↗</a></div>
+      </div>
+      <div class="grid-2">
+        <div class="box glass rise" style="animation-delay:.05s">
+          <h4>Channel details</h4>
+          <form class="form to-striv" data-section="customize-channel">
+            <div class="field full"><label>External website <span class="hint">Full URL, including https://</span></label><input type="url" value="{{website}}" placeholder="https://"></div>
+            <div class="field"><label>External link URL <span class="hint">e.g. your rosters page</span></label><input type="url" placeholder="https://"></div>
+            <div class="field"><label>External link label</label><input type="text" placeholder="Rosters"></div>
+            <div class="field"><label>Twitter / X handle <span class="hint">Without the @</span></label><input type="text" value="{{twitter}}"></div>
+            <div class="field"><label>YouTube channel ID</label><input type="text" value="{{youtube}}" placeholder="UCADFuqSSLbsCe-YBNEtyXIQ"></div>
+            <div id="streamFields" style="display:contents"></div>
+            <div class="form-actions"><button class="btn" type="submit">Update profile</button></div>
+          </form>
+        </div>
+        <div class="box glass rise" style="animation-delay:.1s">
+          <h4>Cover photo</h4>
+          <img id="coverImg" alt="Current cover photo" style="width:100%;border-radius:12px;border:1px solid var(--border)">
+          <p class="note" style="margin:12px 0">Best size: 1800 × 350 px. Edges get cropped on small screens, so keep the focus near the center.</p>
+          <form class="to-striv" id="coverForm" data-section="customize-channel"><button class="btn ghost" type="submit">Upload new photo on striv.tv</button></form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Upcoming Events Widget -->
+    <section class="panel" id="upcoming-widget">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Upcoming Widget</div>
+          <h2>Upcoming Events Widget</h2><p>Paste this code into your school's website to show your upcoming Striv events.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="box glass rise" style="animation-delay:.05s">
+          <h4>Vertical widget <span class="muted">· needs 500px of height, best for a sidebar</span></h4>
+          <div class="code"><pre>&lt;iframe src="{{channel}}?widget=true" style="height: 500px; width: 100%; overflow: hidden; border: 0px;" scrolling="no"&gt;&lt;/iframe&gt;</pre>
+            <button class="chip-btn copy copy-btn" data-copy='&lt;iframe src="{{channel}}?widget=true" style="height: 500px; width: 100%; overflow: hidden; border: 0px;" scrolling="no"&gt;&lt;/iframe&gt;'>Copy</button></div>
+          <h4 style="margin-top:22px">Horizontal widget <span class="muted">· about 70px tall, best for a header or footer</span></h4>
+          <div class="code"><pre>&lt;iframe src="{{channel}}?ticker=true" style="height: 68px; width: 100%; overflow: hidden; border: 0px;" scrolling="no"&gt;&lt;/iframe&gt;</pre>
+            <button class="chip-btn copy copy-btn" data-copy='&lt;iframe src="{{channel}}?ticker=true" style="height: 68px; width: 100%; overflow: hidden; border: 0px;" scrolling="no"&gt;&lt;/iframe&gt;'>Copy</button></div>
+        </div>
+        <div class="box glass rise" style="animation-delay:.1s">
+          <h4>Live preview</h4>
+          <iframe class="frame" data-src="{{channel}}?ticker=true" style="height:68px;border:1px solid var(--border)" title="Horizontal widget preview"></iframe>
+          <iframe class="frame" data-src="{{channel}}?widget=true" style="height:500px;margin-top:14px;border:1px solid var(--border)" title="Vertical widget preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: Stream Config -->
+    <section class="panel" id="stream-config">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Stream Config</div>
+          <h2>Stream Configuration</h2><p>Use these settings to point Wirecast at your Striv streams.</p></div>
+        <div class="head-actions"><a class="btn" href="https://striv.tv/dashboard/#stream-config" target="_blank" rel="noopener">Show stream keys ↗</a></div>
+      </div>
+      <div class="grid-3" id="streamTiles"></div>
+      <p class="note box-note rise" style="margin-top:18px;animation-delay:.2s">Stream keys are private, so this page doesn't store or show them. Open the real Stream Config while signed in to copy them.</p>
+    </section>
+
+    <!-- PAGE: Account Details (live) -->
+    <section class="panel" id="account-details">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Account Details</div>
+          <h2>Account Details</h2><p>Basic stats about your Striv account.</p></div>
+      </div>
+      <div class="box glass rise" style="max-width:860px;animation-delay:.05s"><div class="kv" id="acctList"><div>Loading…</div><div></div></div></div>
+    </section>
+
+    <!-- PAGE: Wirecast -->
+    <section class="panel" id="wirecast">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Wirecast</div>
+          <h2>Wirecast</h2><p>Download Wirecast and set it up to stream to Striv.</p></div>
+      </div>
+      <div class="grid-3">
+        <a class="tile glass rise" style="animation-delay:.05s" href="https://www.telestream.net/wirecast/versions.htm?accordion=new" target="_blank" rel="noopener"><div class="t-ico">⬇</div><h4>Download Wirecast</h4><p>Version history and installers from Telestream.</p><span class="go">Version history ↗</span></a>
+        <a class="tile glass rise" style="animation-delay:.1s" data-go="stream-config"><div class="t-ico">🔑</div><h4>Stream settings</h4><p>Where to find your Striv stream URLs and keys.</p><span class="go">Stream Config →</span></a>
+        <a class="tile glass rise" style="animation-delay:.15s" data-go="account-details"><div class="t-ico">🪪</div><h4>Wirecast license key</h4><p>Your key is listed in Account Details.</p><span class="go">Account Details →</span></a>
+      </div>
+    </section>
+
+    <!-- PAGE: Striv EDU Courses -->
+    <section class="panel" id="striv-edu-courses">
+      <div class="page-head rise">
+        <div><div class="crumbs"><a data-go="page-home">Home</a> › Settings › Striv EDU Courses</div>
+          <h2>Striv EDU Courses</h2><p>Certifications and courses for your broadcast crew.</p></div>
+      </div>
+      <div class="grid-3">
+        <a class="tile glass rise" style="animation-delay:.05s" href="https://certifications.striv.education/courses/" target="_blank" rel="noopener"><img class="banner" src="/wp-content/uploads/2022/11/Striv-TV-Courses-3-300x169.png" alt=""><h4>All courses</h4><p>Browse every Striv EDU course and certification.</p><span class="go">View courses ↗</span></a>
+        <a class="tile glass rise" style="animation-delay:.1s" href="https://certifications.striv.education/courses/striv-tv-student-engagement-plan-course/" target="_blank" rel="noopener"><div class="t-ico">🎓</div><h4>Student Engagement Plan</h4><p>Engage more students to build a better broadcast crew.</p><span class="go">Start course ↗</span></a>
+        <a class="tile glass rise" style="animation-delay:.15s" href="https://www.futurereadyeducators.com/" target="_blank" rel="noopener"><div class="t-ico">🤝</div><h4>Education Community</h4><p>Join other schools in the Future Ready Educators community.</p><span class="go">Join ↗</span></a>
+      </div>
+    </section>
+
+    <!-- TOAST: short messages at the bottom of the screen -->
+    <div class="toast" id="toast"><span id="toastText"></span><a id="toastLink" target="_blank" rel="noopener"></a></div>
+
+  </main>
+</div>
+
+<script>
+/* ======================================================================
+   Striv school colors: { ABBREVIATION: [color1, color2] } (hex, no #).
+   From striv.tv's schoolColors list. Used for the school-color accents
+   (channel page logo ring + glow, dashboard welcome name).
+   Use StrivColors.accent(abbr) to get a color that reads well on the
+   light page background, or null if the school has no real colors.
+   ====================================================================== */
+window.STRIV_SCHOOL_COLORS = {
+"AC":["ff0000","0000ff"],"ADI":["ff0000","1c1c1c"],"AHIA":["0000ff","ff0000"],"AIN":["ff0000","ffffff"],
+"AKIA":["ff0000","ffffff"],"ACS":["0000ff","ffbf00"],"ALL":["0000ff","ffffff"],"ALMA":["ff0000","ffffff"],
+"AMH":["960000","808080"],"AM":["ff0000","ffffff"],"ANLI":["ffbf00","1c1c1c"],"AQC":["ffbf00","1c1c1c"],
+"ARAP":["0000ff","ffffff"],"ALC":["ff0000","1c1c1c"],"ARC":["1d416e","d7a02a"],"ARCH":["008021","ffbf00"],
+"AR":["660000","ffffff"],"ACPS":["0000ff","ff0000"],"AGPS":["0000ff","ffffff"],"ATIA":["ffbf00","808080"],
+"AUB":["ff0000","ffffff"],"AUR":["ff0000","ffffff"],"AX":["9500ff","ffffff"],"BBIA":["001166","ff0000"],
+"BR":["001166","ffffff"],"BCPS":["80bfff","ffffff"],"BAT":["9500ff","ffbf00"],"BAY":["ff5e00","1c1c1c"],
+"BEAT":["ff5e00","1c1c1c"],"BE":["9500ff","808080"],"BW":["9500ff","ffbf00"],"BNCO":["9500ff","ffbf00"],
+"BEN":["0000ff","ffffff"],"BERT":["0000ff","ffffff"],"bhia":["023873","978540"],"BNHS":["960000","ffbf00"],
+"bwma":["670100","d6d6d6"],"BCS":["9500ff","ffffff"],"BFCS":["0000ff","ffffff"],"BHCS":["0000ff","ffffff"],
+"BRSB":["0000ff","1c1c1c"],"BF":["013399","ffffff"],"BC":["ff0000","ffffff"],"BCNE":["001166","808080"],
+"BOYS":["0000ff","ffffff"],"BPS":["ff0000","1c1c1c"],"BRID":["9500ff","ffbf00"],"BBPS":["ff0000","ffffff"],
+"BDPS":["660000","808080"],"BDS":["660000","808080"],"BRCO":["660000","ffbf00"],"BV":["660000","000000"],
+"BUR":["9500ff","ffffff"],"CDL":["000000","000000"],"CAM":["ff5e00","1c1c1c"],"CKIA":["ff0000","ffbf00"],
+"CASS":["ffff00","1c1c1c"],"ALHS":["ff0000","001166"],"CCV":["960000","001166"],"CBPS":["80bfff","ff0000"],
+"CENT":["0000ff","ffffff"],"CC":["008021","ffbf00"],"CVPS":["001166","808080"],"CEN":["660000","ffffff"],
+"CHAD":["960000","1c1c1c"],"CWC":["ff5e00","ffffff"],"CWCE":["ff5e00","ffffff"],"CCS":["ff5e00","1c1c1c"],
+"CLT":["000000","000000"],"CHKS":["808080","000000"],"CHIP":["178da3","f72222"],"CLAR":["660000","1c1c1c"],
+"CL":["ff0000","0000ff"],"CLNE":["ff0000","000000"],"CK":["ff5e00","1c1c1c"],"CVA":["0000ff","ffffff"],
+"CMSD":["025e2f","ffbf00"],"COL":["660000","ffffff"],"COLV":["0000ff","808080"],"CS":["008021","ffffff"],
+"CPS":["660000","ffbf00"],"CORN":["0000ff","808080"],"CSBS":["890619","2a2390"],"CSTB":["0433ff","ffffff"],
+"COZ":["ff0000","1c1c1c"],"CRAW":["ff5e00","1c1c1c"],"CREE":["025e2f","ffffff"],"CB":["ff0000","1c1c1c"],
+"CREI":["0000ff","ffffff"],"CRIA":["ff0000","1c1c1c"],"CRET":["ff0000","0000ff"],"CROF":["660000","ffffff"],
+"CCC":["001166","808080"],"DCGM":["ff0000","808080"],"DC":["ff0000","1c1c1c"],"DNIA":["9500ff","ffbf00"],
+"DESH":["9500ff","ffbf00"],"DO":["ff5e00","1c1c1c"],"DT":["ff0000","1c1c1c"],"DOR":["ff5e00","1c1c1c"],
+"DCW":["ff0000","1c1c1c"],"DGWY":["001166","ff0000"],"DRCP":["d01f31","fcfdff"],"DCS":["660000","ffbf00"],
+"EB":["660000","ffbf00"],"EMIA":["025e2f","808080"],"EDGE":["000000","ff5e00"],"ELBA":["9500ff","ffbf00"],
+"EPPJ":["ff0000","1c1c1c"],"ELK":["ff0000","ffffff"],"ELKN":["80bfff","1c1c1c"],"ELKS":["001166","b1a87c"],
+"EVS":["008021","ffffff"],"ELM":["0000ff","ffbf00"],"ELM-M":["808080","1c1c1c"],"ELW":["660000","ffffff"],
+"EH":["9500ff","ffbf00"],"EF":["1c1c1c","ffffff"],"EWIN":["ff5e00","1c1c1c"],"EM":["0000ff","ffffff"],
+"EMF":["1c1c1c","808080"],"FPS":["960000","ffbf00"],"FCPS":["ff5e00","1c1c1c"],"FCSH":["008021","ffffff"],
+"FEMF":["9500ff","808080"],"FC":["9500ff","808080"],"FCCS":["ff5e00","1c1c1c"],"FMOR":["660000","1c1c1c"],
+"FRAN":["ff0000","ffffff"],"FRCO":["001166","ffff00"],"FREE":["001166","80bfff"],"FREM":["ffbf00","1c1c1c"],
+"FRML":["ffbf00","000000"],"FRI":["ff0000","ffffff"],"FULL":["660000","ffffff"],"FUS":["000000","00823a"],
+"GARD":["9500ff","808080"],"GER":["0000ff","ffbf00"],"GIBB":["0000ff","ffffff"],"GILT":["ff5e00","1c1c1c"],
+"GLEN":["b1a87c","1c1c1c"],"GMC":["000000","000000"],"GDLD":["1c1c1c","ffff00"],"GR":["0000ff","ff5e00"],
+"GOTH":["660000","ffffff"],"GICC":["80bfff","001166"],"GIPS":["9500ff","ffbf00"],"GILH":["001166","ffbf00"],
+"GINW":["b1a87c","1c1c1c"],"GRTE":["ffbf00","1c1c1c"],"GRET":["008021","ffbf00"],"GRIS":["ff5e00","000000"],
+"GACC":["0000ff","ffffff"],"HHNE":["000000","808080"],"HAC":["9500ff","ff0000"],"HALS":["002366","ffffff"],
+"HAMP":["9500ff","ffbf00"],"HCIA":["ff0000","000000"],"HN":["ff0000","ffffff"],"HCC":["ff0000","ffffff"],
+"HCU":["ff0000","ffffff"],"HSC":["0000ff","ffffff"],"HPS":["ff5e00","1c1c1c"],"HAYS":["ff0000","ffffff"],
+"HSPS":["008021","ffbf00"],"HC":["001166","ffff00"],"HCS":["660000","ffffff"],"HLHS":["ff0000","001166"],
+"HEM":["ff0000","ffffff"],"HER":["0000ff","ffffff"],"HESS":["000000","000000"],"HHC":["1c1c1c","646464"],
+"HILI":["ff0000","000000"],"HPC":["0000ff","ff0000"],"H91C":["9500ff","9500ff"],"HWY":["9500ff","808080"],
+"HILL":["000000","000000"],"HCF":["9500ff","808080"],"HOLD":["9500ff","b1a87c"],"HOM":["ff0000","1c1c1c"],
+"HD":["025e2f","ffffff"],"HTRS":["001166","808080"],"HLHF":["ff0000","ffffff"],"HSF":["0000ff","ffffff"],
+"HPTN":["669bc7","e9a51e"],"HYAN":["0000ff","ffffff"],"hyu":["000000","000000"],"IKMM":["025e2f","ffffff"],
+"ICSD":["9500ff","ffbf00"],"JB":["ff0000","ffffff"],"JCC":["ff0000","b1a87c"],"KCHS":["008021","ffbf00"],
+"KHS":["0000ff","ffbf00"],"KEN":["0000ff","ffffff"],"KIM":["ff0000","ffffff"],"KLTX":["0000ff","ffff00"],
+"LARN":["000000","000000"],"LCCS":["ff5e00","1c1c1c"],"LN":["1c1c1c","ffffff"],"LEES":["002965","a5a5a5"],
+"LMIA":["ff0000","ffffff"],"LCT":["001166","ffffff"],"LEW":["660000","ffffff"],"LEX":["ff5e00","1c1c1c"],
+"LEY":["960000","ffbf00"],"LC":["0000ff","ffffff"],"LE":["0000ff","ffffff"],"LH":["ff0000","1c1c1c"],
+"LL":["0000ff","ffbf00"],"LNE":["1c1c1c","ffffff"],"LNS":["001166","960000"],"LNW":["9500ff","808080"],
+"PIUS":["008021","ffbf00"],"LSE":["ffbf00","1c1c1c"],"LSW":["025e2f","808080"],"LOIA":["9500ff","ffff00"],
+"LVPS":["0000ff","ffbf00"],"LOOM":["008021","ffffff"],"LOU":["9500ff","ffbf00"],"LOUP":["ff0000","1c1c1c"],
+"LOUR":["0000ff","ffffff"],"llcfa":["dd0032","ffffff"],"LHN":["0000ff","1c1c1c"],"LDNE":["660000","ffbf00"],
+"MAD":["ff0000","808080"],"MALC":["0000ff","ffffff"],"MAX":["ff5e00","1c1c1c"],"MHC":["008021","1c1c1c"],
+"MCK":["ff0000","ffffff"],"MCJ":["ffff00","1c1c1c"],"MPCS":["ff0000","1c1c1c"],"MEAD":["ff0000","ffffff"],
+"MV":["ff0000","0000ff"],"MPS":["ff0000","ffffff"],"MDLD":["fce94f","000000"],"MIL":["9500ff","ffffff"],
+"MN":["0000ff","808080"],"MS":["ff0000","ffffff"],"MW":["025e2f","1c1c1c"],"MIN":["ff0000","1c1c1c"],
+"MIND":["9500ff","ffffff"],"MIT":["ff5e00","1c1c1c"],"MORR":["0000ff","ffbf00"],"MMB":["ff0000","ffffff"],
+"MZP":["001166","80bfff"],"MULL":["ffff00","1c1c1c"],"NC":["001166","80bfff"],"NCPS":["9500ff","ffbf00"],
+"NL":["0000ff","ffff00"],"NO":["660000","ffffff"],"NEN":["1c1c1c","ffffff"],"NG":["0000ff","ffffff"],
+"NGSE":["0a045d","7d161a"],"NICK":["000000","000000"],"NV":["0000ff","808080"],"NCK":["ff0000","ffffff"],
+"NOR":["800000","ffffff"],"NSD":["ff0000","0000ff"],"NBC":["ff5e00","1c1c1c"],"NCEN":["0000ff","1c1c1c"],
+"NVKS":["278615","d1d2d4"],"NPPS":["0000ff","ffbf00"],"NPSP":["008021","ffbf00"],"NORT":["0000ff","ffff00"],
+"NWIA":["9500ff","ffffff"],"OCK":["ff5e00","ffffff"],"OGA":["ff5e00","1c1c1c"],"ONKS":["960000","001166"],
+"OSKS":["0000ff","ffffff"],"OB":["008021","ffffff"],"OBT":["001166","ffbf00"],"OBHS":["025e2f","b1a87c"],
+"BURK":["b1a87c","1c1c1c"],"OC":["9500ff","ffffff"],"OCA":["001166","b1a87c"],"CON":["001166","ffffff"],
+"ODA":["ff0000","1c1c1c"],"OGC":["ff5e00","0000ff"],"OM":["0000ff","ffffff"],"MERC":["0000ff","ffbf00"],
+"ON":["0000ff","ffbf00"],"ONW":["960000","ffbf00"],"ORC":["960000","ffbf00"],"SKUT":["008021","808080"],
+"OS":["ff0000","ffffff"],"OWS":["ff0000","1c1c1c"],"ONE":["0000ff","ffffff"],"ORD":["ff0000","ffffff"],
+"OHPS":["3853a4","f15a27"],"OSC":["ff5e00","1c1c1c"],"OCS":["1c1c1c","ff5e00"],"OVR":["0000ff","ffffff"],
+"PPS":["ff5e00","1c1c1c"],"PAL":["ff0000","0000ff"],"PLV":["660000","ffbf00"],"PLVS":["0000ff","808080"],
+"PCS":["960000","0000ff"],"PAW":["ff0000","1c1c1c"],"PAX":["001166","ffbf00"],"phmo":["22199a","d70f0f"],
+"PEND":["ff0000","ffffff"],"PERK":["ff0000","1c1c1c"],"PIER":["0000ff","ffffff"],"PBWY":["9500ff","ffbf00"],
+"PVPS":["ff0000","ffffff"],"PLAT":["ff0000","ffffff"],"PMCS":["0000ff","ffffff"],"PLEA":["ff0000","ffffff"],
+"PC":["960000","1c1c1c"],"PON":["0000ff","ffffff"],"PD":["960000","808080"],"RAL":["ff0000","80bfff"],
+"RAND":["ff0000","ffffff"],"RAV":["0000ff","ffffff"],"RMC":["001166","ffbf00"],"rsl":["243874","e6b723"],
+"RCCS":["ff0000","ffbf00"],"ROT":["ff5e00","1c1c1c"],"RRCO":["140b45","7baed5"],"RC":["0000ff","ffbf00"],
+"RSIA":["1c1c1c","ffbf00"],"SH":["001166","b1a87c"],"STAL":["ffbf00","008021"],"SA":["ffbf00","008021"],
+"ST":["025e2f","ffffff"],"SHVY":["660000","1c1c1c"],"SCPS":["ff0000","ffffff"],"SANT":["0000ff","ffbf00"],
+"SW":["008021","ffffff"],"SCOT":["ff0000","ffffff"],"SS":["ff0000","1c1c1c"],"SEDG":["9500ff","808080"],
+"SBL":["ff5e00","1c1c1c"],"SEW":["0000ff","ffff00"],"SRC":["1c1c1c","ffff00"],"SHEL":["0000ff","ffffff"],
+"SHIA":["660000","ffffff"],"SID":["ff0000","ffffff"],"SILV":["660000","808080"],"SCN":["ff0000","001166"],
+"SCW":["325838","fefefe"],"SCS":["9500ff","ffbf00"],"SMKY":["000000","000000"],"SOS":["942192","000000"],
+"SCWY":["0000ff","ffffff"],"SSD":["ff0000","ffffff"],"SV":["9500ff","808080"],"SLPS":["0000ff","808080"],
+"so":["f07828","000000"],"SPPS":["0000ff","ffffff"],"SSC":["ff0000","ffffff"],"SWPS":["001166","80bfff"],
+"SPAL":["008021","ffbf00"],"SEHS":["660000","ffffff"],"SFKS":["008021","ffff00"],"STJN":["000000","000000"],
+"SMS":["ff0000","ffffff"],"PAUL":["0000ff","ffbf00"],"STB":["293d46","53a9d4"],"STIA":["9500ff","808080"],
+"STAN":["ff5e00","1c1c1c"],"STAP":["ff0000","ffffff"],"STR":["ff5e00","1c1c1c"],"STER":["660000","ffbf00"],
+"STU":["660000","ffffff"],"SUML":["89cff0","000000"],"SEM":["9500ff","ffbf00"],"SCA":["921a17","0a0b06"],
+"SUP":["ff0000","ffffff"],"SUTH":["ff0000","ffffff"],"SUTT":["ff0000","ffffff"],"SDA":["008021","ffffff"],
+"TCTH":["100c67","c70504"],"TH":["9500ff","ffbf00"],"TC":["1c1c1c","ffbf00"],"TJ":["ff5e00","1c1c1c"],
+"TRKS":["063176","a0a9bb"],"TCSD":["0000ff","ffbf00"],"TORR":["ffbf00","660000"],"TOUR":["000000","000000"],
+"TREY":["660000","ffffff"],"TRI":["000000","000000"],"TCIA":["ffbf00","1c1c1c"],"TCNE":["80bfff","808080"],
+"TCPS":["0000ff","ffbf00"],"TL":["660000","1c1c1c"],"TLP":["660000","1c1c1c"],"TRT":["0000ff","808080"],
+"UMO":["ff0000","ffbf00"],"UNWD":["0000ff","ffffff"],"UBIA":["001166","ff0000"],"UBC":["001bb7","ffffff"],
+"VAL":["ff0000","ffffff"],"WACO":["80bfff","ffffff"],"WAH":["0000ff","ffff00"],"WAKE":["660000","ffffff"],
+"WALL":["0000ff","ffffff"],"WALT":["0000ff","ff5e00"],"WA":["000000","f4930b"],"W-P":["ff0000","ffffff"],
+"WAUS":["9500ff","ffbf00"],"WAVE":["660000","ffffff"],"WAY":["0000ff","ffffff"],"WEEP":["ff0000","ffffff"],
+"WBPS":["001166","808080"],"WHPS":["0000ff","ffbf00"],"WMSP":["025e2f","ffffff"],"WP-B":["ff0000","ffffff"],
+"WSVW":["ad3e00","00c7fc"],"WWIA":["0000ff","ffbf00"],"WHWY":["0000ff","ffbf00"],"W-C":["008021","ffffff"],
+"WH":["1c1c1c","80bfff"],"WINN":["0000ff","ffffff"],"WNSD":["9500ff","ffbf00"],"WSPS":["ff0000","ffffff"],
+"WCSD":["000000","ffff00"],"WISP":["008021","ffffff"],"WBIA":["ffbf00","ffffff"],"WCIA":["0000ff","ffffff"],
+"WOOD":["9500ff","ffffff"],"WRCO":["9500ff","808080"],"YNOT":["0000ff","ffffff"],"YORK":["001166","b1a87c"],
+"YUMA":["ef2929","ffffff"],"UTME":["ff0000","1c1c1c"],"UTAN":["ff0000","ffffff"]
+};
+
+/* Channel page address -> school abbreviation, for schools whose page name
+   doesn't match the school list exactly. Others are matched automatically. */
+window.STRIV_CHANNEL_ABBR = {
+  "alma": "ALMA", "arlington": "AR", "bergan": "ARCH", "broken-bow": "BBPS", "columbus": "COL",
+  "crete": "CRET", "elmwood-murdock": "ELM-M", "emf": "EMF", "freeman": "FREE", "gibbon": "GIBB",
+  "heartland": "HCS", "jcc": "JCC", "kearney": "KHS", "lakeview": "COLV", "lincoln-christian": "LC",
+  "mccool-junction": "MCJ", "milford": "MIL", "northwest": "GINW", "omaha-central": "OC",
+  "omaha-north": "ON", "osceola": "OSC", "silver-lake": "SILV", "sutton": "SUTT", "waverly": "WAVE"
+};
+
+window.StrivColors = {
+  /* Returns the school's accent colors, or null (use Striv orange) if it has no real colors:
+       ring / ringRgb: the school color as-is (for logo rings and glows)
+       text:           the same color, darkened only if needed to read on a white page */
+  accent: function (abbr) {
+    var pair = abbr && window.STRIV_SCHOOL_COLORS[abbr];
+    if (!pair) return null;
+    if (pair[0] === "000000" && pair[1] === "000000") return null;   // placeholder entries
+    function rgb(h) { return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
+    function lum(c) { return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255; }
+    function hex(c) { return "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); }
+    // Color 1, unless it's basically white; then color 2
+    var ring = rgb(pair[0]);
+    if (lum(ring) > 0.9) ring = rgb(pair[1]);
+    if (lum(ring) > 0.9) return null;
+    // Text version: darken bright colors (yellow, gold, light blue) so they read on white
+    var text = ring.slice(), L = lum(text);
+    if (L > 0.55) { var k = 0.55 / L; text = text.map(function (v) { return Math.round(v * k); }); }
+    return { ring: hex(ring), ringRgb: ring.join(","), text: hex(text) };
+  }
+};
+</script>
+<script>
+
+/* ====================================================================== */
+/* SCHOOL SETTINGS                                                        */
+/* Everything school-specific lives here. On striv.tv, WordPress writes   */
+/* this block for whichever school is signed in (one school only).        */
+/* For local previews it holds several schools; pick one with the menu    */
+/* in the top bar or with ?school=milford in the address.                 */
+/* ====================================================================== */
+var SCHOOL_SETTINGS = window.STRIV_SCHOOLS || {
+  "striv-sports": {
+    name: "Striv Sports", abbr: "STRV", postId: "6068", slug: "striv-sports",
+    avatar: "/wp-content/uploads/2020/06/Striv-Sports-Black-orange-260x260-1.png",
+    cover: "/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+    website: "", twitter: "strivsports", youtube: "",
+    packageId: "271169", dacastChannel: "436708",
+    streams: [
+      { id: "18b9ee5c-127a-8f65-b26b-05eb3394c989", name: "Striv Sports 1" },
+      { id: "f735caa5-d656-023a-17cc-30327496bd32", name: "Striv Sports 2" },
+      { id: "7d256b27-1c85-4f4c-724d-e32f8d11f7d5", name: "Striv Sports 3" }
+    ],
+    events: [],
+    graphics: [
+      { name: "Silver Graphics", icon: "✨", url: "https://www.dropbox.com/sh/qqge81g5l4lewa1/AAD6ADGimw3FiOLGN5_kJlgNa?dl=0" }
+    ]
+  },
+  "milford": {
+    name: "Milford Eagles", abbr: "MIL", postId: "3132", slug: "milford",
+    avatar: "/wp-content/uploads/2015/08/fd4b80a6-ab12-4c5f-aac9-b657508fb6f1-TICKET.hs_file_upload-Milford-Eagles-New-Logo.png",
+    cover: "/wp-content/uploads/2025/10/Latest-1-1800x350.png",
+    website: "http://www.milfordpublicschools.org", twitter: "MilfordEagles", youtube: "UCUF3iCIenyGhhs8Caq48IBA",
+    packageId: "262125", dacastChannel: "441215",
+    streams: [
+      { id: "2affd446-0db6-1ae7-5a32-fc36362ee4e2", name: "LIVE FROM THE NEST" },
+      { id: "15dc358a-ce72-c832-258d-fdf83f169178", name: "" }
+    ],
+    events: [
+      { title: "s", date: "2026-11-10", time: "6:30 PM", meta: "Drama · Elementary · Home · Streaming", upcoming: true },
+      { title: "MILFORD FOOTBALL V. LINCOLN LUTHERAN" },
+      { title: "EAGLE VOLLEYBALL V. WAHOO" }
+    ],
+    graphics: [
+      { name: "Gold Graphics", icon: "🏆", url: "https://www.dropbox.com/scl/fo/o09cf6stpzc23nzoo0by6/h?rlkey=y3mm8mlnps3xaov5oipn3kmd1&dl=0" }
+    ]
+  },
+  "york": {
+    name: "York Dukes", abbr: "YORK", postId: "15", slug: "york",
+    // Dashboard locked: shows the York logo and this message instead of the dashboard.
+    // Delete this "locked" block to unlock it.
+    locked: {
+      title: "Your Striv payment has ended",
+      message: "Please contact one of the people below if you believe this is a mistake.",
+      contacts: [
+        { name: "Nathan Ladehoff", email: "nathan@striv.education" },
+        { name: "Taylor Siebert", email: "taylor@striv.education" }
+      ]
+    },
+    // York's dashboard links its channel by ID; striv.tv/channel/york/ wasn't found
+    channelUrl: "https://striv.tv/?post_type=channels&p=15",
+    avatar: "/wp-content/uploads/2013/06/York-Dukes_260x260.png",
+    cover: "/wp-content/uploads/2020/10/Sportmanship-Background-1152x350.png",
+    website: "http://www.yorkpublic.org/", twitter: "YorkDukesLIVE", youtube: "UCEEPFfHRzeRiBJzjHIX4KMQ",
+    packageId: "262157", dacastChannel: "441248",
+    streams: [
+      { id: "9d2c3cca-7d8e-8229-c9dd-0c53674c6f4e", name: "YORK DUKES LIVE" }
+    ],
+    events: [],
+    graphics: [
+      { name: "Silver Graphics", icon: "✨", url: "https://www.dropbox.com/sh/qqge81g5l4lewa1/AAD6ADGimw3FiOLGN5_kJlgNa?dl=0" },
+      { name: "Gold Graphics", icon: "🏆", url: "https://www.dropbox.com/scl/fo/s9homg5qbql3p3wndagvs/h?rlkey=forv81tsrsjl1eqp2qc4i0rcb&dl=0" }
+    ]
+  }
+};
+// Schools added in WordPress (Striv 2026 Demo theme -> Schools) are added to the list
+if (window.STRIV_SCHOOLS_EXTRA) Object.keys(STRIV_SCHOOLS_EXTRA).forEach(function (k) {
+  // WordPress details win; empty ones keep what's above (e.g. Milford's video package)
+  var base = SCHOOL_SETTINGS[k] || {}, add = STRIV_SCHOOLS_EXTRA[k], merged = {};
+  Object.keys(base).forEach(function (f) { merged[f] = base[f]; });
+  Object.keys(add).forEach(function (f) {
+    var v = add[f];
+    if (v === "" || v == null || (f !== "events" && Array.isArray(v) && !v.length && (base[f] || []).length)) return;
+    merged[f] = v;
+  });
+  SCHOOL_SETTINGS[k] = merged;
+});
+// A school's own signed-in user sees only their school(s); with several, the school menu switches between them
+var ONLY = window.STRIV_ONLY_SCHOOLS || (window.STRIV_ONLY_SCHOOL ? [window.STRIV_ONLY_SCHOOL] : null);
+if (ONLY) {
+  var only = {};
+  ONLY.forEach(function (k) { if (SCHOOL_SETTINGS[k]) only[k] = SCHOOL_SETTINGS[k]; });
+  if (Object.keys(only).length) SCHOOL_SETTINGS = only;
+}
+var SCHOOL_KEYS = Object.keys(SCHOOL_SETTINGS);
+var SCHOOL_KEY = new URLSearchParams(location.search).get("school");
+if (!SCHOOL_SETTINGS[SCHOOL_KEY]) SCHOOL_KEY = SCHOOL_KEYS[0];
+var SCHOOL = SCHOOL_SETTINGS[SCHOOL_KEY];
+// Locks set in WordPress (Striv 2026 Demo theme -> Striv Demo -> Schools) replace the ones above
+if (window.STRIV_LOCKS) SCHOOL.locked = window.STRIV_LOCKS[SCHOOL_KEY] || false;
+// A school's own colors (set in WordPress) for the welcome name and lock screen ring
+if (SCHOOL.colors && window.STRIV_SCHOOL_COLORS) STRIV_SCHOOL_COLORS[SCHOOL.abbr] = SCHOOL.colors;
+
+/* ---------- Fill the page in with this school's details ---------- */
+(function fillSchool() {
+  // Channel page address: the school's own (channelUrl) or striv.tv/channel/<slug>/
+  var CHANNEL = SCHOOL.channelUrl || ("https://striv.tv/channel/" + SCHOOL.slug + "/");
+  var T = { name: SCHOOL.name, abbr: SCHOOL.abbr, slug: SCHOOL.slug, channel: CHANNEL,
+            website: SCHOOL.website || "", twitter: SCHOOL.twitter || "", youtube: SCHOOL.youtube || "" };
+  var fill = function (str) { return str.replace(/\{\{(\w+)\}\}/g, function (m, k) { return k in T ? T[k] : m; }); };
+  document.title = SCHOOL.name + " · Striv Dashboard";
+
+  // School color on the welcome name ("Welcome back, Milford Eagles"); Striv orange if none
+  var sc = window.StrivColors && StrivColors.accent(SCHOOL.abbr);
+  if (sc) {
+    var g = document.querySelector(".hello .grad");
+    g.style.background = "none";
+    g.style.webkitBackgroundClip = "border-box";
+    g.style.backgroundClip = "border-box";
+    g.style.color = sc.text;
+    g.style.textShadow = "0 0 18px rgba(" + sc.ringRgb + ", .25)";
+  }
+
+  // Replace {{tokens}} in text and attributes
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (var n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.indexOf("{{") !== -1) n.nodeValue = fill(n.nodeValue);
+  document.querySelectorAll("*").forEach(function (el) {
+    for (var i = 0; i < el.attributes.length; i++) {
+      var a = el.attributes[i];
+      if (a.value.indexOf("{{") !== -1) el.setAttribute(a.name, fill(a.value));
+    }
+  });
+
+  var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  document.querySelector(".avatar").style.backgroundImage = "url('" + SCHOOL.avatar + "')";
+  document.getElementById("updLogo").src = SCHOOL.colors && SCHOOL.avatar ? SCHOOL.avatar : "/wp-content/uploads/school-logos/Logo-" + SCHOOL.abbr + ".png";
+  document.getElementById("coverImg").src = SCHOOL.cover;
+
+  // Stream titles (Customize Channel) and stream tiles (Stream Config)
+  var circled = ["①", "②", "③", "④", "⑤"];
+  document.getElementById("streamFields").innerHTML = SCHOOL.streams.map(function (st, i) {
+    return '<div class="field"><label>Stream ' + (i + 1) + ' title</label><input type="text" value="' + e(st.name) + '" placeholder="Not named yet"></div>';
+  }).join("");
+  document.getElementById("streamTiles").innerHTML = SCHOOL.streams.map(function (st, i) {
+    return '<div class="tile glass rise" style="animation-delay:' + (0.05 * (i + 1)) + 's"><div class="t-ico">' + (circled[i] || i + 1) + '</div><h4>' +
+      (st.name ? e(st.name) : 'Stream ' + (i + 1) + ' <span class="muted">(not named yet)</span>') +
+      '</h4><p>Stream URL, name, username and password are shown on striv.tv while you\'re signed in.</p></div>';
+  }).join("");
+
+  // Events: upcoming list + Post a Score picker
+  var upcoming = SCHOOL.events.filter(function (ev) { return ev.upcoming; });
+  document.getElementById("eventsList").innerHTML = upcoming.length ? upcoming.map(function (ev) {
+    var d = new Date(ev.date + "T00:00:00Z");
+    return '<div class="event"><div class="date"><small>' + d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase() +
+      '</small><b>' + d.getUTCDate() + '</b></div><div><div class="e-name">' + e(ev.title) + '</div><div class="e-meta">' + e(ev.time) + ' · ' + e(ev.meta) +
+      '</div></div><a class="tag" href="https://striv.tv/dashboard/#manage-events" target="_blank" rel="noopener" style="text-decoration:none">Edit ↗</a></div>';
+  }).join("") : '<div class="empty"><div class="e-ico">📅</div><b>No upcoming events</b>Events you add will show here and on your channel page.</div>';
+  var se = document.getElementById("scoreEvents");
+  if (SCHOOL.events.length) se.innerHTML = SCHOOL.events.map(function (ev) { return "<option>" + e(ev.title) + "</option>"; }).join("");
+  else { se.innerHTML = "<option>No events yet: add one first</option>"; se.disabled = true; }
+
+  // Graphics packages this school has (Silver, Gold, ...)
+  document.getElementById("tierTiles").innerHTML = SCHOOL.graphics.map(function (g) {
+    return '<a class="tile glass rise" href="' + e(g.url) + '" target="_blank" rel="noopener"><div class="t-ico">' + g.icon + '</div><h4>' +
+      e(g.name) + '</h4><p>Download your ' + e(g.name) + ' package.</p><span class="go">Download ↗</span></a>';
+  }).join("");
+
+  // School picker (local previews only: hidden when there's just one school)
+  var pick = document.getElementById("schoolPick");
+  if (SCHOOL_KEYS.length > 1) {
+    pick.innerHTML = SCHOOL_KEYS.map(function (k) { return '<option value="' + e(k) + '"' + (k === SCHOOL_KEY ? " selected" : "") + ">" + e(SCHOOL_SETTINGS[k].name) + "</option>"; }).join("");
+    pick.style.display = "";
+    pick.onchange = function () { var q = new URLSearchParams(location.search); q.set("school", pick.value); location.search = "?" + q.toString(); };
+  }
+})();
+/* ====================================================================== */
+/* HOME CARDS (same shortcuts as the original dashboard)                  */
+/* ====================================================================== */
+var ICON = "/wp-content/themes/striv/style/img/dash-icons/";
+var CARDS = [
+  { t: "Events",            c: "View or schedule an event",               i: ICON + "events-03.png",       go: "manage-events" },
+  { t: "Manage Videos",     c: "View and edit videos on your channel",    i: ICON + "videos-03.png",       go: "manage-videos" },
+  { t: "Upload Video",      c: "Upload a video to your channel page",     i: ICON + "upload_video-03.png", go: "upload-widget" },
+  { t: "Analytics",         c: "Run reports on video or channel analytics", i: ICON + "analytics.png",     go: "dc-analytics" },
+  { t: "Post Update",       c: "Post an update to your channel",          i: ICON + "post_update-03.png",  go: "post-update" },
+  { t: "Scoreboard + RCS",  c: "Create a scoreboard to use RCS",          i: ICON + "scoreboard-03.png",   go: "scoreboard-form" },
+  { t: "Support",           c: "Contact support through this form",       i: ICON + "support-03.png",      go: "support-form" },
+  { t: "Broadcast Graphics", c: "Upgrade the look of your next stream",   i: ICON + "web-design.png",      go: "stream-elements" },
+  { t: "Customize Channel", c: "Edit stream names, social handles, and more", i: ICON + "icon-channel.png", go: "customize-channel" },
+  { t: "Striv Education Community", c: "Access our community & curriculum", i: ICON + "fre-logo.png", href: "https://www.futurereadyeducators.com/" },
+  { t: "Striv Channel",     c: "Go to your Striv channel page",           i: SCHOOL.colors && SCHOOL.avatar ? SCHOOL.avatar : "/wp-content/uploads/school-logos/Logo-" + SCHOOL.abbr + ".png", href: SCHOOL.channelUrl || ("https://striv.tv/channel/" + SCHOOL.slug + "/") },
+  { t: "Equipment",         c: "View our list of suggested equipment",    i: "/wp-content/themes/striv/style/img/strivavthumb.png", href: "https://strivav.com/strivschools/" },
+  { t: "Knowledge Base",    c: "Quick how-tos and refreshers",            i: ICON + "knowledge-base.png",  href: "https://knowledge.striv.education/knowledge" },
+  { t: "Student Engagement Plan", c: "Build a better broadcast crew",     i: ICON + "sep.png",             href: "https://certifications.striv.education/courses/striv-tv-student-engagement-plan-course/" },
+  { t: "BroadcastOps",      c: "Run student-led broadcasts without the chaos", i: "https://broadcast-ops.com/favicon.ico", href: "https://www.broadcast-ops.com/" }
+];
+
+var wrap = document.getElementById("cards");
+CARDS.forEach(function (c, n) {
+  var el = document.createElement(c.href ? "a" : "div");
+  el.className = "card glass rise" + (c.href ? " ext" : "");
+  el.style.animationDelay = (0.4 + n * 0.04) + "s";
+  if (c.href) { el.href = c.href; el.target = "_blank"; el.rel = "noopener"; }
+  else el.setAttribute("data-go", c.go);
+  el.innerHTML =
+    '<div class="c-ico"><img src="' + c.i + '" alt=""></div>' +
+    '<div class="c-txt"><div class="c-title">' + c.t + '</div><div class="c-call">' + c.c + '</div></div>' +
+    '<span class="arrow">' + (c.href ? "↗" : "→") + '</span>';
+  wrap.appendChild(el);
+});
+
+/* Mouse-follow glow on cards: updates at most once per frame */
+var glowQueued = false, lastMove = null;
+document.addEventListener("pointermove", function (e) {
+  lastMove = e;
+  if (glowQueued) return;
+  glowQueued = true;
+  requestAnimationFrame(function () {
+    glowQueued = false;
+    var card = lastMove.target.closest && lastMove.target.closest(".card");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--x", (lastMove.clientX - r.left) + "px");
+    card.style.setProperty("--y", (lastMove.clientY - r.top) + "px");
+  });
+}, { passive: true });
+
+/* ====================================================================== */
+/* NAVIGATION: sidebar groups + switching panels                          */
+/* ====================================================================== */
+var NAMES = {
+  "support-form": "Support", "manage-events": "Add/Manage Events", "scores-form": "Post a Score",
+  "scoreboard-form": "Scoreboard App + RCS", "upload-widget": "Upload a Video", "manage-videos": "Video Manager",
+  "dc-analytics": "Analytics", "education": "Education", "customize-channel": "Customize Channel",
+  "upcoming-widget": "Upcoming Widget", "stream-config": "Stream Config", "account-details": "Account Details",
+  "wirecast": "Wirecast", "striv-edu-courses": "Striv EDU Courses", "post-update": "Post Update",
+  "stream-elements": "Broadcast Graphics"
+};
+
+document.querySelectorAll(".group-toggle").forEach(function (t) {
+  t.addEventListener("click", function () { t.parentElement.classList.toggle("open"); });
+});
+
+function go(id) {
+  document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("show"); });
+  if (id === "page-home") {
+    document.getElementById("page-home").classList.add("show");
+  } else {
+    document.getElementById("ph-title").textContent = NAMES[id] || "Section";
+    document.getElementById("ph-link").href = "https://striv.tv/dashboard/#" + id;
+    var ph = document.getElementById("placeholder");
+    ph.classList.add("show");
+    var box = ph.querySelector(".rise");          /* replay entrance animation */
+    box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
+  }
+  document.querySelectorAll(".nav a[data-go]").forEach(function (a) {
+    a.classList.toggle("active", a.getAttribute("data-go") === id);
+  });
+  document.querySelector(".main").scrollTop = 0;
+}
+
+document.addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest("[data-go]");
+  if (!t) return;
+  e.preventDefault();
+  go(t.getAttribute("data-go"));
+});
+
+/* ====================================================================== */
+/* ANIMATED NUMBERS: Striv Score gauge + stat counters                    */
+/* ====================================================================== */
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el, to, decimals, ms) {
+  if (reduce) { el.textContent = to.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); return; }
+  var start = performance.now();
+  (function step(now) {
+    var p = Math.min(1, (now - start) / ms);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (to * eased).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+/* ====================================================================== */
+/* LIVE DATA from Striv (public endpoints that allow this page to read)   */
+/* ====================================================================== */
+var POST_ID = SCHOOL.postId;                       /* your channel's ID on striv.tv */
+var MAX = 8, CIRC = 364.4;
+var SCORE_URL = "https://ws.striv.tv/points/build-threshold-report.php";
+var THRESH_URL = "https://ws.striv.tv/points/get-threshold-report.php";
+var ANALYTICS_URL = "https://striv.tv/wp-content/themes/striv/apis/analytics/get-analytics.php";
+
+function getJSON(url) {
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                   .then(function (t) { return JSON.parse(t); });
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function ymd(d) { return d.toISOString().split("T")[0]; }
+
+/* --- Striv Score gauge, rank, breakdown, leaderboard --- */
+function loadScore() {
+  return Promise.all([getJSON(SCORE_URL + "?pid=" + POST_ID), getJSON(SCORE_URL), getJSON(THRESH_URL)])
+  .then(function (res) {
+    var me = res[0], board = res[1], thresholds = (res[2] && res[2].thresholds) || [];
+    var score = +me.SCOREover30 || 0;
+
+    // Gauge + rank
+    document.getElementById("gaugeMeter").style.strokeDashoffset = CIRC * (1 - Math.min(score, MAX) / MAX);
+    countUp(document.getElementById("gaugeNum"), score, 2, 1600);
+    document.getElementById("rankLine").innerHTML = "Rank <b>#" + esc(me.rank) + "</b> of " + board.length + " schools";
+
+    // Breakdown bars (metric IDs match the original dashboard)
+    var FIELDS = { 1: "LIVESCORE", 2: "OVERLAYSCORE", 3: "VIEWERSCORE", 4: "LOGINSCORE", 5: "EVENTSCORE", 6: "RCSSCORE" };
+    var rows = [], best = null;
+    thresholds.forEach(function (t) {
+      var f = FIELDS[t.ID]; if (!f) return;
+      var max = +t.DefaultValue || 1, got = +me[f] || 0, pct = Math.min(100, got / max * 100);
+      rows.push('<div class="metric"><div class="m-top"><span>' + esc(t.Name) + '</span><span>' +
+        got.toFixed(2) + ' / ' + max.toFixed(2) + '</span></div><div class="bar"><i data-w="' + pct + '"></i></div></div>');
+      var gap = max - got;
+      if (!best || gap > best.gap) best = { gap: gap, name: t.Name };
+    });
+    var bd = document.getElementById("breakdown");
+    bd.innerHTML = rows.join("") || '<p class="muted">No breakdown available.</p>';
+    setTimeout(function () { bd.querySelectorAll(".bar i").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); }, 100);
+    if (best && best.gap > 0.01) document.getElementById("boostLine").innerHTML = "Biggest boost: <b>" + esc(best.name) + "</b>";
+
+    // Leaderboard: top 5, plus your school if you're not in it
+    var top = board.slice(0, 5);
+    var inTop = top.some(function (s) { return s.PostID == me.PostID; });
+    var lb = top.map(function (s, n) { return leaderRow(n + 1, s, s.PostID == me.PostID); });
+    if (!inTop) lb.push(leaderRow(me.rank, me, true));
+    document.getElementById("leaderboard").innerHTML = lb.join("");
+  });
+}
+function leaderRow(pos, s, isMe) {
+  return '<div class="leader' + (isMe ? ' me' : '') + '"><span class="pos">' + esc(pos) + '</span>' +
+    '<img class="logo-sm" src="/wp-content/uploads/school-logos/Logo-' + esc(s.Abbreviation) + '.png" alt="" onerror="this.style.visibility=\'hidden\'">' +
+    '<span class="nm">' + esc(s.SchoolName) + '</span><span class="pts">' + (+s.SCOREover30 || 0).toFixed(2) + '</span></div>';
+}
+
+/* --- Analytics: last 14 days, this week vs last week --- */
+function loadMetric(metric, extra) {
+  var end = new Date(), start = new Date(end.getTime() - 13 * 864e5);
+  var q = "?metric=" + encodeURIComponent(metric) + "&post_id=" + POST_ID +
+          "&start_date=" + ymd(start) + "&end_date=" + ymd(end) + (extra || "");
+  return getJSON(ANALYTICS_URL + q).then(function (rows) {
+    var byDay = {};
+    (rows || []).forEach(function (r) { byDay[r.date] = (byDay[r.date] || 0) + (+r.value || 0); });
+    var days = [];
+    for (var i = 13; i >= 0; i--) days.push(byDay[ymd(new Date(end.getTime() - i * 864e5))] || 0);
+    return days;                              // 14 numbers, oldest first
+  });
+}
+function showStat(id, days) {
+  var box = document.getElementById(id);
+  var last = days.slice(0, 7), now = days.slice(7);
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+  var a = sum(last), b = sum(now);
+  countUp(box.querySelector(".count"), b, 0, 1200);
+
+  var delta = box.querySelector(".delta");
+  if (a > 0) {
+    var pct = Math.round((b - a) / a * 100);
+    delta.className = "delta " + (pct >= 0 ? "up" : "down");
+    delta.textContent = (pct >= 0 ? "▲ " : "▼ ") + Math.abs(pct) + "%";
+  } else { delta.textContent = ""; }
+
+  // Sparkline of the last 7 days
+  var max = Math.max.apply(null, now.concat([1]));
+  var d = now.map(function (v, i) { return (i ? "L" : "M") + (i * 200 / 6).toFixed(1) + " " + (42 - v / max * 36).toFixed(1); }).join(" ");
+  var path = box.querySelector("path.line");
+  path.setAttribute("d", d);
+  path.style.animation = "none"; path.getBoundingClientRect(); path.style.animation = "";
+}
+function failStat(id) { document.getElementById(id).querySelector(".count").textContent = "–"; }
+
+function loadAnalytics() {
+  var jobs = [
+    loadMetric("ga4:impressions")
+      .then(function (d) { showStat("stat-users", d); }, function () { failStat("stat-users"); }),
+    loadMetric("dacast:visitorsperperiod")
+      .then(function (d) { showStat("stat-plays", d); }, function () { failStat("stat-plays"); }),
+    Promise.all([loadMetric("roku:visitorsperperiod"), loadMetric("fire:visitorsperperiod")])
+      .then(function (r) { showStat("stat-ott", r[0].map(function (v, i) { return v + r[1][i]; })); }, function () { failStat("stat-ott"); })
+  ];
+  return Promise.all(jobs);
+}
+
+/* --- Load everything, then refresh every 5 minutes --- */
+function refresh() {
+  var note = document.getElementById("liveNote"), text = document.getElementById("liveText");
+  if (!POST_ID) {   // a school added in WordPress that isn't on striv.tv yet
+    text.textContent = "Live stats appear once this school is on striv.tv.";
+    ["stat-users", "stat-plays", "stat-ott"].forEach(failStat);
+    document.getElementById("rankLine").textContent = "Not on the leaderboard yet";
+    return;
+  }
+  Promise.all([loadScore(), loadAnalytics()]).then(function () {
+    note.classList.remove("err");
+    text.textContent = "Live · updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }).catch(function () {
+    note.classList.add("err");
+    text.textContent = "Couldn't reach Striv. Check your internet connection.";
+  });
+}
+refresh();
+setInterval(refresh, 5 * 60 * 1000);
+
+/* ====================================================================== */
+/* SECTION PAGES: navigation, forms, live data                            */
+/* ====================================================================== */
+var SCHOOLS = [["Adams Central Patriots","AC"],["ADM Tigers","ADI"],["AHSTW Vikings","AHIA"],["Ainsworth Bulldogs","AIN"],["Akron-Westfield Westerners","AKIA"],["Allen Consolidated Eagles","ACS"],["Alliance Bulldogs","ALL"],["Alma Cardinals","ALMA"],["Amherst Broncos","AMH"],["Anselmo-Merna Coyotes","AM"],["Ansley/Litchfield Spartans","ANLI"],["Aquinas Catholic Monarchs","AQC"],["Arapahoe Warriors","ARAP"],["Arcadia/Loup City Rebels","ALC"],["Archangels Defenders","ARC"],["Archbishop Bergan Catholic Knights","ARCH"],["Arlington Eagles","AR"],["Arthur County Wolves","ACPS"],["Ashland-Greenwood Bluejays","AGPS"],["Atlantic Trojans","ATIA"],["Auburn Bulldogs","AUB"],["Aurora Huskies","AUR"],["Axtell Wildcats","AX"],["Ballard Bombers","BBIA"],["Bancroft-Rosalie Panthers","BR"],["Banner County Wildcats","BCPS"],["Battle Creek Braves","BAT"],["Battle Creek Bravettes","BAT"],["Bayard Tigers","BAY"],["Beatrice Orangemen","BEAT"],["Beatrice Lady Orange","BEAT"],["Bellevue East Chieftains","BE"],["Bellevue West Thunderbirds","BW"],["Bennett County Warriors","BNCO"],["Bennington Badgers","BEN"],["Bertrand Vikings","BERT"],["Bishop Heelan Crusaders","bhia"],["Bishop Neumann Cavaliers","BNHS"],["Bishop Walsh Spartans","bwma"],["Blair Bears","BCS"],["Bloomfield Bees","BFCS"],["Blue Hill Bobcats","BHCS"],["Blue River Panthers","BRSB"],["Bondurant-Farrar Bluejays","BF"],["Boone Central Cardinals","BC"],["Boyd County Spartans","BCNE"],["Boys Town Cowboys","BOYS"],["Brady Eagles","BPS"],["Bridgeport Bulldogs","BRID"],["Broken Bow Indians","BBPS"],["Bruning-Davenport Storm","BDPS"],["BDS Eagles","BDS"],["Brush Beetdiggers","BRCO"],["Buena Vista Bison","BV"],["Burwell Longhorns","BUR"],["Cadillac All-Stars","CDL"],["Cambridge Trojans","CAM"],["Carroll Kuemper Knights","CKIA"],["Cass Wildcats","CASS"],["CB Abraham Lincoln Lynxes","ALHS"],["CCV Diamonds","CCV"],["Cedar Bluffs Wildcats","CBPS"],["Centennial Broncos","CENT"],["Central City Bison","CC"],["Central Valley Cougars","CVPS"],["Centura Centurions","CEN"],["Chadron Cardinals","CHAD"],["Chambers/Wheeler Central Renegades","CWC"],["Chambers/Wheeler Central/Ewing Renegades","CWCE"],["Chase County Longhorns","CCS"],["Chevrolet All-Stars","CLT"],["Cheylin Cougars","CHKS"],["Chicago Prep Freeze","CHIP"],["Clarinda Cardinals","CLAR"],["Clarkson-Leigh Patriots","CL"],["Clarkson Coyotes","CLNE"],["Cody-Kilgore Unified Cowboys","CK"],["College View Academy Eagles","CVA"],["Colome Cowboys","CMSD"],["Columbus Discoverers","COL"],["Columbus Lakeview Vikings","COLV"],["Scotus Central Catholic Shamrocks","CS"],["Conestoga Cougars","CPS"],["Cornerstone Christian Cougars","CORN"],["Cornerstone Sharks","CSBS"],["Cornerstone Kings","CSTB"],["Cozad Haymakers","COZ"],["Crawford Rams","CRAW"],["Creek Valley Storm","CREE"],["Creighton Bulldogs","CB"],["Creighton Prep Junior Jays","CREI"],["Creston Panthers","CRIA"],["Crete Cardinals","CRET"],["Crofton Warriors","CROF"],["Cross County Cougars","CCC"],["Dallas Center-Grimes Mustangs","DCGM"],["David City Scouts","DC"],["Denison Monarchs","DNIA"],["Deshler Dragons","DESH"],["Diller-Odell Griffins","DO"],["Doniphan-Trumbull Cardinals","DT"],["Dorchester Longhorns","DOR"],["Douglas County West Falcons","DCW"],["Douglas Bearcats","DGWY"],["Duchesne Roncalli Cardinal Pride","DRCP"],["Dundy County Stratton Tigers","DCS"],["East Butler Tigers","EB"],["East Mills Wolverines","EMIA"],["Edgemont Moguls","EDGE"],["Elba Bluejays","ELBA"],["EPPJ Wolfpack","EPPJ"],["Elkhorn Antlers","ELK"],["Elkhorn North Wolves","ELKN"],["Elkhorn South Storm","ELKS"],["Elkhorn Valley Falcons","EVS"],["Elm Creek Buffaloes","ELM"],["Elmwood-Murdock Knights","ELM-M"],["Elwood Pirates","ELW"],["Emerson-Hubbard Pirates","EH"],["Eustis-Farnam Knights","EF"],["Ewing Tigers","EWIN"],["Exeter-Milligan Timberwolves","EM"],["EMF Bobcats","EMF"],["Fairbury Jeffs","FPS"],["Falls City Tigers","FCPS"],["Falls City Sacred Heart Irish","FCSH"],["FCEMF Panthers","FEMF"],["Fillmore Central Panthers","FC"],["Fort Calhoun Pioneers","FCCS"],["Fort Morgan CO Mustangs","FMOR"],["Franklin Flyers","FRAN"],["Frederick Golden Eagles","FRCO"],["Freeman Falcons","FREE"],["Fremont Tigers","FREM"],["Fremont Mills Knights","FRML"],["Friend Bulldogs","FRI"],["Fullerton Warriors","FULL"],["Fusion Youth FB","FUS"],["Garden County Eagles","GARD"],["Gering Bulldogs","GER"],["Gibbon Buffaloes","GIBB"],["Giltner Hornets","GILT"],["Glenwood Rams","GLEN"],["GMC All-Stars","GMC"],["Goodland Cowboys","GDLD"],["Gordon-Rushville Mustangs","GR"],["Gothenburg Swedes","GOTH"],["GICC Crusaders","GICC"],["Grand Island Islanders","GIPS"],["Lutheran High Lightning","GILH"],["Grand Island Northwest Vikings","GINW"],["Gretna East Griffins","GRTE"],["Gretna Dragons","GRET"],["Griswold Tigers","GRIS"],["Guardian Angels Central Catholic Bluejays","GACC"],["H&H Bearcats","HHNE"],["HAC Liberty Storm","HAC"],["Halstead Dragons","HALS"],["Hampton Hawks","HAMP"],["Harlan Cyclones","HCIA"],["Hartington-Newcastle Wildcats","HN"],["Hartington Cedar Catholic Trojans","HCC"],["Harvard Cardinals","HCU"],["St. Cecilia Bluehawks","HSC"],["St. Cecilia Hawkettes","HSC"],["Hastings Tigers","HPS"],["Hays Center Cardinals","HAYS"],["Hay Springs Hawks","HSPS"],["Heartland Christian Eagles","HC"],["Heartland Huskies","HCS"],["Heartland Lutheran Red Hornets","HLHS"],["Hemingford Bobcats","HEM"],["Hershey Panthers","HER"],["Hesston Swathers","HESS"],["H&H Coyotes","HHC"],["Hi-Line Bulls","HILI"],["High Plains Storm","HPC"],["Highway 91 Cyclones","H91C"],["Highway 91 Cyclones","HWY"],["Hillsboro Trojans","HILL"],["Hitchcock County Falcons","HCF"],["Holdrege Dusters","HOLD"],["Homer Knights","HOM"],["Homer Lady Knights","HOM"],["Howells-Dodge Jaguars","HD"],["HTRS Titans","HTRS"],["Humphrey Bulldogs","HLHF"],["Humphrey St. Francis Flyers","HSF"],["Huntington Prep Irish","HPTN"],["Hyannis Longhorns","HYAN"],["Hyundai All-Stars","hyu"],["IKM-Manning Wolves","IKMM"],["Indianola Indians","ICSD"],["Johnson Brock Eagles","JB"],["Johnson County Central Thunderbirds","JCC"],["Kearney Catholic Stars","KCHS"],["Kearney Bearcats","KHS"],["Kenesaw Blue Devils","KEN"],["Kimball Longhorns","KIM"],["Klein BearKats","KLTX"],["Larned Indians","LARN"],["Laurel-Concord Coleridge Bears","LCCS"],["Lawrence-Nelson Raiders","LN"],["Lee's Summit West Titans","LEES"],["Le Mars Bulldogs","LMIA"],["Lewis Central Titans","LCT"],["Lewiston Consolidated Tigers","LEW"],["Lexington Minutemen","LEX"],["Lexington Minutemaids","LEX"],["Leyton Warriors","LEY"],["Lincoln Christian Crusaders","LC"],["Lincoln East Spartans","LE"],["Lincoln Links","LH"],["Lincoln Lutheran Warriors","LL"],["Lincoln Northeast Rockets","LNE"],["Lincoln North Star Navigators","LNS"],["Lincoln Northwest Falcons","LNW"],["Lincoln Pius X Thunderbolts","PIUS"],["Lincoln Southeast Knights","LSE"],["Lincoln Southwest Silver Hawks","LSW"],["Logan-Magnolia Panthers","LOIA"],["Logan View Raiders","LVPS"],["Loomis Wolves","LOOM"],["Louisville Lions","LOU"],["Loup City Red Raiders","LOUP"],["Lourdes Central Catholic Knights","LOUR"],["Lourdes Central Catholic Lady Knights","LOUR"],["LNK Lutheran Chick-fil-a","llcfa"],["Lutheran Northeast Eagles","LHN"],["Lyons-Decatur Northeast Cougars","LDNE"],["Madison Dragons","MAD"],["Malcolm Clippers","MALC"],["Maxwell Wildcats","MAX"],["Maywood/Hayes Center Wolves","MHC"],["McCook Bison","MCK"],["McCool Junction Mustangs","MCJ"],["McPherson County Longhorns","MPCS"],["Mead Raiders","MEAD"],["Medicine Valley Raiders","MV"],["Meridian Mustangs","MPS"],["Midland IA Eagles","MDLD"],["Milford Eagles","MIL"],["Millard North Mustangs","MN"],["Millard South Patriots","MS"],["Millard West Wildcats","MW"],["Minatare Indians","MIN"],["Minden Whippets","MIND"],["Mitchell Tigers","MIT"],["Morrill Lions","MORR"],["Mount Michael Benedictine Knights","MMB"],["Mt. Zion Prep Warriors","MZP"],["Mullen Broncos","MULL"],["Nebraska Christian Eagles","NC"],["Nebraska City Pioneers","NCPS"],["Nebraska Lutheran Knights","NL"],["Neligh-Oakdale Warriors","NO"],["NEN Vipers","NEN"],["Newman Grove Bluejays","NG"],["Newman Grove/St Edward Panthers","NGSE"],["Nickerson Panthers","NICK"],["Niobrara/Verdigre Cougars","NV"],["Norfolk Catholic Knights","NCK"],["Norfolk Panthers","NOR"],["Norris Titans","NSD"],["North Bend Central Tigers","NBC"],["North Central Knights","NCEN"],["Northern Valley Huskies","NVKS"],["North Platte Bulldogs","NPPS"],["North Platte St. Patrick's Irish","NPSP"],["North Platte St. Patrick's Lady Irish","NPSP"],["Norton Bluejays","NORT"],["Norwalk Warriors","NWIA"],["Oakland-Craig Knights","OCK"],["Ogallala Indians","OGA"],["Olathe North Eagles","ONKS"],["Olathe South Falcons","OSKS"],["Omaha Benson Bunnies","OB"],["Omaha Brownell-Talbot Raiders","OBT"],["Omaha Bryan Bears","OBHS"],["Omaha Burke Bulldogs","BURK"],["Omaha Central Eagles","OC"],["Omaha Christian Eagles","OCA"],["Omaha Concordia Mustangs","CON"],["Omaha Duchesne Cardinals","ODA"],["Omaha Gross Catholic Cougars","OGC"],["Omaha Marian Crusaders","OM"],["Omaha Mercy Monarchs","MERC"],["Omaha North Vikings","ON"],["Omaha Northwest Huskies","ONW"],["Omaha Roncalli Catholic Crimson Pride","ORC"],["Omaha Skutt Catholic SkyHawks","SKUT"],["Omaha South Packers","OS"],["Omaha Westside Warriors","OWS"],["O'Neill Eagles","ONE"],["Ord Chanticleers","ORD"],["Osceola-High Plains Stormdogs","OHPS"],["Osceola Bulldogs","OSC"],["Osmond Tigers","OCS"],["Overton Eagles","OVR"],["Palmer Tigers","PPS"],["Palmyra Panthers","PAL"],["Papillion-LaVista Monarchs","PLV"],["Papillion-LaVista South Titans","PLVS"],["Parkview Christian Patriots","PCS"],["Pawnee City Indians","PAW"],["Paxton Tigers","PAX"],["Pembroke Hill Raiders","phmo"],["Pender Pendragons","PEND"],["Perkins County Plainsmen","PERK"],["Pierce Bluejays","PIER"],["Pierce Lady Bluejays","PIER"],["Pine Bluffs Hornets","PBWY"],["Plainview Pirates","PVPS"],["Platteview Trojans","PLAT"],["Plattsmouth Blue Devils","PMCS"],["Pleasanton Bulldogs","PLEA"],["Polk County Slammers","PC"],["Ponca Indians","PON"],["Potter-Dix Coyotes","PD"],["Ralston Rams","RAL"],["Randolph Cardinals","RAND"],["Ravenna Blue Jays","RAV"],["Raymond Central Mustangs","RMC"],["Real Salt Lake Griffins","rsl"],["Red Cloud Warriors","RCCS"],["Red Oak Tigers","ROT"],["Riverdale Ridge Ravens","RRCO"],["Riverside Chargers","RC"],["Riverside Bulldogs","RSIA"],["Sacred Heart Knights","SH"],["Saint Albert Saintes","STAL"],["St. Albert Falcons","SA"],["Sandhills/Thedford Knights","ST"],["Sandhills Valley Mavericks","SHVY"],["Sandy Creek Cougars","SCPS"],["Santee Warriors","SANT"],["Schuyler Warriors","SW"],["Scottsbluff Bearcats","SCOT"],["Scribner-Snyder Trojans","SS"],["Sedgwick County Cougars","SEDG"],["Sergeant Bluff-Luton","SBL"],["Seward Bluejays","SEW"],["Shelby-Rising City Huskies","SRC"],["Shelton Bulldogs","SHEL"],["Shenandoah Mustangs","SHIA"],["Shickley Longhorns","BDS"],["Sidney Red Raiders","SID"],["Sidney Lady Raiders","SID"],["Silver Lake Mustangs","SILV"],["Sioux City North Stars","SCN"],["Sioux City West Wolverines","SCW"],["Sioux County Warriors","SCS"],["Smoky Valley Vikings","SMKY"],["SOS Rebels","SOS"],["Southeast Cyclones","SCWY"],["Southern Raiders","SSD"],["Southern Valley Eagles","SV"],["South Loup Bobcats","SLPS"],["SO Jordans Studio","so"],["South Platte Blue Knights","SPPS"],["South Sioux City Cardinals","SSC"],["Southwest Roughriders","SWPS"],["Spalding Academy Shamrocks","SPAL"],["St. Edward Beavers","SEHS"],["St. Francis Indians","SFKS"],["St. John Tigers","STJN"],["St. Mary's Cardinals","SMS"],["St. Paul Wildcats","PAUL"],["Standing Bear Grizzlies","STB"],["Stanton Vikings","STIA"],["Stanton Mustangs","STAN"],["Stapleton Broncos","STAP"],["Sterling CO Tigers","STR"],["Sterling Jets","STER"],["Stuart Broncos","STU"],["Summerland Bobcats","SUML"],["Sumner-Eddyville-Miller Mustangs","SEM"],["Sunrise Christian Buffaloes","SCA"],["Superior Wildcats","SUP"],["Sutherland Sailors","SUTH"],["Sutton Mustangs","SUTT"],["Sutton Fillies","SUTT"],["Syracuse Rockets","SDA"],["TC Thunder","TCTH"],["Tekamah-Herman Tigers","TH"],["Thayer Central Titans","TC"],["Thomas Jefferson Yellow Jackets","TJ"],["Thunder Ridge Longhorns","TRKS"],["Todd County Falcons","TCSD"],["Torrington WY Trailblazers","TORR"],["Tournament","TOUR"],["Treynor Cardinals","TREY"],["Triangular","TRI"],["Tri-Center Trojans","TCIA"],["Tri County Northeast Wolfpack","TCNE"],["Tri County Trojans","TCPS"],["Twin Loup Wolves","TL"],["Twin Loup Wolves","TLP"],["Twin River Titans","TRT"],["Umoâ¿hoâ¿ Nation Chiefs","UMO"],["Underwood Eagles","UNWD"],["Urbandale J-Hawks","UBIA"],["UBC Badgers","UBC"],["Valentine Badgers","VAL"],["Waco Warriors","WACO"],["Wahoo Warriors","WAH"],["Wakefield Trojans","WAKE"],["Wallace Wildcats","WALL"],["Walthill Bluejays","WALT"],["Wasatch Academy Tigers","WA"],["Wauneta-Palisade Broncos","W-P"],["Wausa Vikings","WAUS"],["Wausa Lady Vikings","WAUS"],["Waverly Vikings","WAVE"],["Wayne Blue Devils","WAY"],["Weeping Water Indians","WEEP"],["West Boyd Spartans","WBPS"],["West Holt Huskies","WHPS"],["West Monona Spartans","WMSP"],["West Point-Beemer Cadets","WP-B"],["Westview Wolverines","WSVW"],["Westwood Rebels","WWIA"],["Wheatland Bulldogs","WHWY"],["Wilber-Clatonia Wolverines","W-C"],["Wilcox-Hildreth Falcons","WH"],["Winnebago Indians","WINN"],["Winner Warriors","WNSD"],["Winside Wildcats","WSPS"],["Winterset Huskies","WCSD"],["Wisner-Pilger Gators","WISP"],["Wisner-Pilger Lady Gators","WISP"],["Woodbine Tigers","WBIA"],["Woodbury Central Wildcats","WCIA"],["Wood River Eagles","WOOD"],["Wray Eagles","WRCO"],["Wynot Blue Devils","YNOT"],["York Dukes","YORK"],["Yuma Indians","YUMA"],["Yutan/Mead Patriots","UTME"],["Yutan Chieftains","UTAN"]];                      /* [name, abbreviation] from the original dashboard */
+// Schools and Other teams added in WordPress (demo theme): add them to the team picker
+if (window.STRIV_EXTRA_TEAMS) STRIV_EXTRA_TEAMS.forEach(function (t) {
+  var ab = String(t[1]).toUpperCase();
+  var i = -1;
+  SCHOOLS.forEach(function (x, n) { if (String(x[1]).toUpperCase() === ab) i = n; });
+  if (i === -1) SCHOOLS.push([t[0], t[1]]); else SCHOOLS[i] = [t[0], t[1]];
+});
+var CHANNEL_IDS = SCHOOL.streams.map(function (x) { return x.id; });
+var VIDEOS_URL = "https://striv.tv/wp-content/themes/striv/manage_videos2.php?direct-embed=1&params=" +
+  encodeURIComponent(JSON.stringify({ package_id: SCHOOL.packageId, channel_ids: SCHOOL.dacastChannel, post_id: POST_ID, channel: POST_ID, player_id: SCHOOL.packageId }));
+var ARCHIVE_URL = "https://striv.tv/wp-content/themes/striv/apis/video-upload/get-archived-videos.php?channel_ids=";
+var ACCOUNT_URL = "https://striv.tv/wp-content/themes/striv/dashboard/account-stats.php?stats_html=1&beta=0&post_id=" + POST_ID;
+
+/* ---------- Toast ---------- */
+var toastTimer;
+function toast(msg, link, linkText) {
+  var t = document.getElementById("toast"), a = document.getElementById("toastLink");
+  document.getElementById("toastText").textContent = msg;
+  if (link) { a.href = link; a.textContent = linkText; a.style.display = ""; } else a.style.display = "none";
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 5000);
+}
+
+/* ---------- Page switching (replaces the earlier simple version) ---------- */
+var PAGE_INIT = {};
+go = function (id) {
+  var target = document.getElementById(id);
+  if (!target || !target.classList.contains("panel")) {
+    document.getElementById("ph-title").textContent = NAMES[id] || "Section";
+    document.getElementById("ph-link").href = "https://striv.tv/dashboard/#" + id;
+    target = document.getElementById("placeholder");
+  }
+  document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("show"); });
+  target.classList.add("show");
+  target.querySelectorAll(".rise").forEach(function (el) {       /* replay entrance animation */
+    el.style.animation = "none"; el.offsetHeight; el.style.animation = "";
+  });
+  target.querySelectorAll("iframe[data-src]").forEach(function (f) {  /* load embeds on first visit */
+    f.src = f.getAttribute("data-src"); f.removeAttribute("data-src");
+  });
+  if (PAGE_INIT[id]) { PAGE_INIT[id](); delete PAGE_INIT[id]; }
+  document.querySelectorAll(".nav a[data-go]").forEach(function (a) {
+    a.classList.toggle("active", a.getAttribute("data-go") === id);
+  });
+  var open = document.querySelector('.nav a[data-go="' + id + '"]');
+  if (open && open.closest(".group")) open.closest(".group").classList.add("open");
+  document.querySelector(".main").scrollTop = 0;
+  if (history.replaceState) history.replaceState(null, "", "#" + id);
+};
+
+/* ---------- Forms: saving happens on striv.tv ---------- */
+document.querySelectorAll("form.to-striv").forEach(function (f) {
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    toast("This preview can't save. Finish this on striv.tv while signed in.",
+          "https://striv.tv/dashboard/#" + f.getAttribute("data-section"), "Open on striv.tv ↗");
+  });
+});
+
+/* ---------- Copy buttons ---------- */
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".copy-btn");
+  if (!b) return;
+  var text = b.getAttribute("data-copy");
+  var done = function () { toast("Copied to clipboard"); var o = b.textContent; b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = o; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback() {
+    var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); done(); } catch (err) { toast("Couldn't copy. Select the text and copy it yourself."); }
+    ta.remove();
+  }
+});
+
+/* ---------- Events form: activities + school search ---------- */
+["Academic","Baseball","Basketball","Bowling","Concert","Drama","E-Sports","Football","Golf","Graduation","Hockey",
+ "Music","Pep Rally","Robotics","Soccer","Softball","Swimming","Track","Volleyball","Wrestling"].forEach(function (a) {
+  var o = document.createElement("option"); o.textContent = a; if (a === "Basketball") o.selected = true;
+  document.getElementById("activity").appendChild(o);
+});
+
+function logoUrl(abbr) {
+  if (abbr === SCHOOL.abbr && SCHOOL.colors && SCHOOL.avatar) return SCHOOL.avatar;   // a school added in WordPress
+  var own = (window.STRIV_TEAM_LOGOS || {})[String(abbr).toUpperCase()];             // Other teams' own logos
+  if (own) return own;
+  return "/wp-content/uploads/school-logos/Logo-" + encodeURIComponent(abbr) + ".png";
+}
+document.querySelectorAll(".combo").forEach(function (combo) {
+  var input = combo.querySelector("input"), list = combo.querySelector(".combo-list"), pick = combo.querySelector(".combo-pick");
+  function choose(name, abbr) {
+    pick.innerHTML = '<span class="chosen"><img src="' + logoUrl(abbr) + '" alt="" onerror="this.style.display=\'none\'">' +
+      esc(name) + ' <small class="muted">' + esc(abbr) + '</small><button type="button" title="Remove">✕</button></span>';
+    pick.querySelector("button").onclick = function () {
+      pick.innerHTML = ""; input.style.display = ""; input.focus();
+      combo.removeAttribute("data-name"); combo.removeAttribute("data-abbr");
+    };
+    input.value = ""; input.style.display = "none"; list.classList.remove("open");
+    combo.setAttribute("data-name", name); combo.setAttribute("data-abbr", abbr);   // read when the form is saved
+  }
+  var def = combo.getAttribute("data-default");
+  if (def) choose(def.split("|")[0], def.split("|")[1]);
+  // used by Edit (load a saved event into the form) and Cancel
+  combo._choose = choose;
+  combo._clear = function () { pick.innerHTML = ""; input.style.display = ""; input.value = ""; combo.removeAttribute("data-name"); combo.removeAttribute("data-abbr"); };
+  input.addEventListener("input", function () {
+    var q = input.value.trim().toLowerCase();
+    if (!q) { list.classList.remove("open"); return; }
+    var hits = SCHOOLS.filter(function (s) { return s[0].toLowerCase().indexOf(q) !== -1 || s[1].toLowerCase() === q; }).slice(0, 30);
+    list.innerHTML = hits.length ? hits.map(function (s) {
+      return '<div data-n="' + esc(s[0]) + '" data-a="' + esc(s[1]) + '"><img src="' + logoUrl(s[1]) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' + esc(s[0]) + '<small>' + esc(s[1]) + '</small></div>';
+    }).join("") : '<div style="cursor:default;color:var(--muted)">No school found. Ask Striv support to add it.</div>';
+    list.classList.add("open");
+  });
+  list.addEventListener("mousedown", function (e) {
+    var row = e.target.closest("[data-n]"); if (!row) return;
+    e.preventDefault(); choose(row.getAttribute("data-n"), row.getAttribute("data-a"));
+  });
+  input.addEventListener("blur", function () { setTimeout(function () { list.classList.remove("open"); }, 150); });
+});
+
+/* ---------- Upload page ---------- */
+(function () {
+  var dz = document.getElementById("dropzone"), fi = document.getElementById("fileInput");
+  function showFile(f) {
+    if (!f) return;
+    document.getElementById("fileRow").classList.add("show");
+    document.getElementById("fname").textContent = f.name;
+    document.getElementById("fsize").textContent = (f.size / 1e9 >= 1 ? (f.size / 1e9).toFixed(2) + " GB" : (f.size / 1e6).toFixed(1) + " MB");
+    document.getElementById("fwarn").textContent = f.size > 5e9 ? "Over 5 GB: contact support" : "";
+  }
+  fi.addEventListener("change", function () { showFile(fi.files[0]); });
+  ["dragenter", "dragover"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove("over"); }); });
+  dz.addEventListener("drop", function (e) { showFile(e.dataTransfer.files[0]); });
+  document.getElementById("delayPub").addEventListener("change", function () {
+    var on = this.checked;
+    document.getElementById("pubWhen").style.display = on ? "" : "none";
+    document.getElementById("pubTime").style.display = on ? "" : "none";
+  });
+})();
+
+/* ---------- Post Update: counter + preview ---------- */
+document.getElementById("updText").addEventListener("input", function () {
+  document.getElementById("updCount").textContent = this.value.length + " / 280";
+  var p = document.getElementById("updPreview");
+  p.textContent = this.value || "Your update will appear here.";
+  p.style.color = this.value ? "var(--text)" : "var(--muted)";
+});
+
+/* ---------- Video Manager (live) ---------- */
+var VIDEOS = [];
+function fmtBytes(n) { return n >= 1e9 ? (n / 1e9).toFixed(1) + " GB" : (n / 1e6).toFixed(0) + " MB"; }
+function durSecs(d) { return (d || "").split(":").reduce(function (a, b) { return a * 60 + (+b || 0); }, 0); }
+function fmtDate(s) { var d = new Date((s || "").replace(" ", "T")); return isNaN(d) ? s : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); }
+
+PAGE_INIT["manage-videos"] = function () {
+  fetch(VIDEOS_URL).then(function (r) { return r.text(); }).then(function (htmlText) {
+    var doc = new DOMParser().parseFromString(htmlText, "text/html");
+    VIDEOS = Array.prototype.map.call(doc.querySelectorAll(".inmavi"), function (v) {
+      var extra = {}; try { extra = JSON.parse(v.getAttribute("data-extra") || "{}"); } catch (e) {}
+      var thumb = (v.querySelector(".vthumb") || {}).getAttribute ? v.querySelector(".vthumb").getAttribute("style") : "";
+      var m = /url\('([^']+)'\)/.exec(thumb || "");
+      return {
+        id: v.getAttribute("data-video-id"), date: v.getAttribute("data-video-date"),
+        title: (v.querySelector(".vtitle") || {}).textContent || "Untitled",
+        dur: ((v.querySelector(".viddock") || {}).textContent || "").trim(),
+        thumb: m ? m[1] : "", size: extra.size || 0
+      };
+    });
+    document.getElementById("vidCount").textContent = VIDEOS.length;
+    renderVideos();
+  }).catch(function () {
+    document.getElementById("vidCount").textContent = "–";
+    document.getElementById("videoGrid").innerHTML = '<div class="empty glass box"><div class="e-ico">⚠</div><b>Couldn\'t load your videos</b>Check your internet connection and try again.</div>';
+  });
+};
+function renderVideos() {
+  var q = document.getElementById("vidSearch").value.trim().toLowerCase(), sort = document.getElementById("vidSort").value;
+  var list = VIDEOS.filter(function (v) { return !q || v.title.toLowerCase().indexOf(q) !== -1; });
+  list.sort(function (a, b) {
+    if (sort === "long") return durSecs(b.dur) - durSecs(a.dur);
+    return sort === "old" ? (a.date > b.date ? 1 : -1) : (a.date < b.date ? 1 : -1);
+  });
+  var grid = document.getElementById("videoGrid");
+  if (!list.length) { grid.innerHTML = '<div class="empty glass box" style="grid-column:1/-1"><div class="e-ico">🎞️</div><b>No videos found</b>Try a different search.</div>'; return; }
+  grid.innerHTML = list.map(function (v) {
+    return '<div class="vcard glass"><div class="vthumb" style="background-image:url(\'' + esc(v.thumb) + '\')"><span class="dur">' + esc(v.dur) + '</span></div>' +
+      '<div class="vbody"><div class="vt" title="' + esc(v.title) + '">' + esc(v.title) + '</div>' +
+      '<div class="vm">' + esc(fmtDate(v.date)) + (v.size ? " · " + fmtBytes(v.size) : "") + '</div>' +
+      '<div class="va"><a class="chip-btn" href="https://striv.tv/dashboard/#manage-videos" target="_blank" rel="noopener">Edit ↗</a></div></div></div>';
+  }).join("");
+}
+document.getElementById("vidSearch").addEventListener("input", renderVideos);
+document.getElementById("vidSort").addEventListener("change", renderVideos);
+
+/* ---------- Archived recordings (live) ---------- */
+PAGE_INIT["archived-videos"] = function () {
+  var box = document.getElementById("archiveList");
+  getJSON(ARCHIVE_URL + encodeURIComponent(JSON.stringify(CHANNEL_IDS))).then(function (arr) {
+    if (!arr || !arr.length) {
+      box.innerHTML = '<div class="empty"><div class="e-ico">🗂️</div><b>No recordings right now</b>Recordings from your live streams appear here for 7 days.</div>';
+      return;
+    }
+    box.innerHTML = '<table class="data"><thead><tr><th>Recorded</th><th>Length</th><th class="num"></th></tr></thead><tbody>' +
+      arr.map(function (a) {
+        var when = new Date((+String(a.key).split(".")[0].split("_")[0]) * 1000);
+        var len = a.length ? new Date(a.length * 1000).toISOString().substr(11, 8) : "–";
+        return '<tr><td>' + esc(when.toLocaleString()) + '</td><td>' + esc(len) + '</td><td class="num">' +
+          '<a class="chip-btn" href="https://striv-archiving.s3.amazonaws.com/' + encodeURIComponent(a.key) + '" target="_blank" rel="noopener">Download</a> ' +
+          '<a class="chip-btn" href="https://striv.tv/dashboard/#archived-videos" target="_blank" rel="noopener">Publish ↗</a></td></tr>';
+      }).join("") + '</tbody></table>';
+  }).catch(function () { box.innerHTML = '<p class="muted">Couldn\'t load recordings. Check your internet connection.</p>'; });
+};
+
+/* ---------- Account Details (live) ---------- */
+PAGE_INIT["account-details"] = function () {
+  var out = document.getElementById("acctList");
+  // Demo WordPress site: the school's details from WordPress (name, page, plan, people)
+  if (window.STRIV_API && SCHOOL.account) {
+    var a = SCHOOL.account;
+    var people = (a.users || []).length ? a.users.map(function (u) { return esc(u.name) + ' <span class="muted">' + esc(u.email) + "</span>"; }).join("<br>")
+               : '<span class="muted">No one yet. Striv adds people under Schools in WordPress.</span>';
+    out.innerHTML =
+      "<div>Channel Name</div><div>" + esc(a.channel) + "</div>" +
+      '<div>Channel Page</div><div><a href="' + esc(a.address) + '" target="_blank" rel="noopener">' + esc(a.address) + "</a></div>" +
+      "<div>Account Package</div><div>" + (a.plan ? '<span class="pill">' + esc(a.plan) + "</span>" : '<span class="muted">Not set</span>') + "</div>" +
+      "<div>Enabled Users</div><div>" + people + "</div>";
+    return;
+  }
+  fetch(ACCOUNT_URL).then(function (r) { return r.text(); }).then(function (htmlText) {
+    var doc = new DOMParser().parseFromString(htmlText, "text/html");
+    var rows = [];
+    doc.querySelectorAll(".acc-det").forEach(function (d) {
+      var name = (d.querySelector(".name") || {}).textContent || "", val = d.querySelector(".value");
+      if (!val) return;
+      val.querySelectorAll(".userform, .add-btn, script, style").forEach(function (x) { x.remove(); });
+      var cell;
+      if (/key/i.test(name) && val.textContent.trim()) {
+        /* License keys stay hidden until you click Show */
+        cell = '<span class="secret" data-secret="' + esc(val.textContent.trim()) + '">••••••••••••</span> <button class="chip-btn reveal">Show</button>';
+      } else if (val.querySelector(".usercolumn")) {
+        cell = Array.prototype.map.call(val.querySelectorAll(".usercolumn"), function (c) {
+          var title = (c.querySelector("strong") || {}).textContent || "";
+          var people = Array.prototype.filter.call(c.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); })
+                         .map(function (n) { return esc(n.textContent.trim()); });
+          return '<b>' + esc(title.trim()) + '</b><br>' + people.join("<br>");
+        }).join('<div style="height:10px"></div>');
+      } else {
+        var t = val.textContent.trim();
+        cell = t ? esc(t) : '<span class="muted">Not set</span>';
+        if (name === "Account Package" && t) cell = '<span class="pill">' + esc(t) + '</span>';
+      }
+      rows.push("<div>" + esc(name) + "</div><div>" + cell + "</div>");
+    });
+    out.innerHTML = rows.join("") || "<div>No details found.</div><div></div>";
+    out.querySelectorAll(".reveal").forEach(function (b) {
+      b.onclick = function () {
+        var s = b.previousElementSibling, shown = b.textContent === "Hide";
+        s.textContent = shown ? "••••••••••••" : s.getAttribute("data-secret");
+        b.textContent = shown ? "Show" : "Hide";
+      };
+    });
+  }).catch(function () { out.innerHTML = "<div>Couldn't load account details.</div><div>Check your internet connection.</div>"; });
+};
+
+/* ---------- Support form (HubSpot, same form as the current dashboard) ---------- */
+PAGE_INIT["support-form"] = function () {
+  var s = document.createElement("script");
+  s.src = "https://js.hsforms.net/forms/v2.js";
+  s.onload = function () {
+    document.getElementById("hsForm").innerHTML = "";
+    window.hbspt.forms.create({ region: "na1", portalId: "5900561", formId: "1f5d0eb0-62a2-4386-b1c4-48a29dc48ef8", target: "#hsForm" });
+  };
+  s.onerror = function () {
+    document.getElementById("hsForm").innerHTML = '<p class="muted">The support form couldn\'t load. <a href="https://striv.tv/dashboard/#support-form" target="_blank" rel="noopener" style="color:var(--orange)">Open it on striv.tv ↗</a></p>';
+  };
+  document.body.appendChild(s);
+};
+
+/* ---------- Analytics page (live) ---------- */
+var AN = {
+  metrics: {
+    users: { label: "Web & Mobile Users", parts: [["ga4:impressions", "Users", "#f98315"]],
+             desc: "Web and Mobile users are unique visitors to your channel page. Visiting 100 times on the same device still counts as one user." },
+    plays: { label: "Web & Mobile Plays", parts: [["dacast:visitorsperperiod", "Plays", "#ff3d6e"]],
+             desc: "Web and Mobile Plays count each time the play button is pressed. The same person can count more than once." },
+    ott:   { label: "OTT (Roku + Fire)", parts: [["roku:visitorsperperiod", "Roku", "#7b4dff"], ["fire:visitorsperperiod", "Fire TV", "#f98315"]],
+             desc: "OTT is unique users on the Striv Roku and Amazon Fire apps." }
+  },
+  rows: [], page: 0
+};
+function dayList(start, end) {
+  var out = [], d = new Date(start + "T00:00:00Z"), e = new Date(end + "T00:00:00Z");
+  while (d <= e && out.length < 1000) { out.push(d.toISOString().split("T")[0]); d = new Date(d.getTime() + 864e5); }
+  return out;
+}
+function anSetRange(days) {
+  var end = new Date(), start = new Date(end.getTime() - (days - 1) * 864e5);
+  document.getElementById("anStart").value = ymd(start);
+  document.getElementById("anEnd").value = ymd(end);
+}
+function anLoad() {
+  var key = document.getElementById("anMetric").value, m = AN.metrics[key];
+  var start = document.getElementById("anStart").value, end = document.getElementById("anEnd").value;
+  if (!start || !end || start > end) { toast("Pick a start date before the end date."); return; }
+  document.getElementById("anDesc").textContent = m.desc;
+  document.getElementById("anLabel").textContent = m.label + " · total";
+  document.getElementById("anTotal").textContent = "…";
+  Promise.all(m.parts.map(function (p) {
+    var q = "?metric=" + encodeURIComponent(p[0]) + "&post_id=" + POST_ID + "&start_date=" + start + "&end_date=" + end;
+    return getJSON(ANALYTICS_URL + q).then(function (rows) {
+      var map = {}; (rows || []).forEach(function (r) { map[r.date] = (map[r.date] || 0) + (+r.value || 0); }); return map;
+    });
+  })).then(function (maps) {
+    var days = dayList(start, end);
+    AN.rows = days.map(function (d) { return { date: d, v: maps.map(function (mp) { return mp[d] || 0; }) }; });
+    AN.parts = m.parts; AN.page = 0;
+    var total = AN.rows.reduce(function (s, r) { return s + r.v.reduce(function (a, b) { return a + b; }, 0); }, 0);
+    countUp(document.getElementById("anTotal"), total, 0, 900);
+    drawChart(); renderTable();
+  }).catch(function () {
+    document.getElementById("anTotal").textContent = "–";
+    toast("Couldn't load analytics. Check your internet connection.");
+  });
+}
+function drawChart() {
+  var svg = document.getElementById("anChart"), W = 800, H = 300, L = 44, R = 12, T = 12, B = 28;
+  var rows = AN.rows, n = rows.length;
+  var max = 1; rows.forEach(function (r) { r.v.forEach(function (v) { if (v > max) max = v; }); });
+  var step = Math.pow(10, Math.floor(Math.log10(max))), nice = Math.ceil(max / step) * step; if (nice / step <= 2) step /= 2;
+  var x = function (i) { return L + (n <= 1 ? 0 : i * (W - L - R) / (n - 1)); };
+  var y = function (v) { return T + (H - T - B) * (1 - v / nice); };
+  var g = "";
+  for (var t = 0; t <= nice + 1e-9; t += step) {
+    g += '<line class="gridline" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '"/>' +
+         '<text class="axis" x="' + (L - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + Math.round(t) + '</text>';
+  }
+  var every = Math.max(1, Math.ceil(n / 7));
+  rows.forEach(function (r, i) {
+    if (i % every) return;
+    var d = new Date(r.date + "T00:00:00Z");
+    g += '<text class="axis" x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + d.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" }) + '</text>';
+  });
+  AN.parts.forEach(function (p, k) {
+    var pts = rows.map(function (r, i) { return x(i).toFixed(1) + "," + y(r.v[k]).toFixed(1); });
+    if (k === 0) {
+      g += '<defs><linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[2] + '" stop-opacity=".22"/><stop offset="1" stop-color="' + p[2] + '" stop-opacity="0"/></linearGradient></defs>' +
+           '<polygon fill="url(#anFill)" points="' + x(0) + ',' + y(0) + ' ' + pts.join(" ") + ' ' + x(n - 1) + ',' + y(0) + '"/>';
+    }
+    g += '<polyline class="ln" stroke="' + p[2] + '" points="' + pts.join(" ") + '"/>';
+  });
+  rows.forEach(function (r, i) {               /* hover points with tooltips */
+    g += '<g class="pt"><title>' + r.date + ": " + r.v.join(" / ") + '</title><rect x="' + (x(i) - 6) + '" y="' + T + '" width="12" height="' + (H - T - B) + '" fill="transparent"/>' +
+      AN.parts.map(function (p, k) { return '<circle class="dotpt" cx="' + x(i) + '" cy="' + y(r.v[k]) + '" r="4" fill="#fff" stroke="' + p[2] + '" stroke-width="2"/>'; }).join("") + '</g>';
+  });
+  svg.innerHTML = g;
+  document.getElementById("anLegend").innerHTML = AN.parts.map(function (p) { return '<span><i style="background:' + p[2] + '"></i>' + esc(p[1]) + '</span>'; }).join("");
+}
+function renderTable() {
+  var per = +document.getElementById("anPer").value, pages = Math.max(1, Math.ceil(AN.rows.length / per));
+  AN.page = Math.min(Math.max(0, AN.page), pages - 1);
+  var two = AN.parts.length > 1;
+  document.getElementById("anColA").textContent = AN.parts[0][1];
+  document.getElementById("anColB").style.display = two ? "" : "none";
+  if (two) document.getElementById("anColB").textContent = AN.parts[1][1];
+  var newest = AN.rows.slice().reverse().slice(AN.page * per, AN.page * per + per);
+  document.getElementById("anRows").innerHTML = newest.map(function (r) {
+    var d = new Date(r.date + "T00:00:00Z").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return "<tr><td>" + d + '</td><td class="num">' + r.v[0] + "</td>" + (two ? '<td class="num">' + r.v[1] + "</td>" : "") + "</tr>";
+  }).join("");
+  document.getElementById("anPage").textContent = (AN.page + 1) + " / " + pages;
+}
+PAGE_INIT["dc-analytics"] = function () { anSetRange(30); anLoad(); };
+document.getElementById("anLoad").addEventListener("click", anLoad);
+document.getElementById("anMetric").addEventListener("change", anLoad);
+document.querySelectorAll(".an-range").forEach(function (b) {
+  b.addEventListener("click", function () { anSetRange(+b.getAttribute("data-days")); anLoad(); });
+});
+document.getElementById("anPer").addEventListener("change", function () { AN.page = 0; renderTable(); });
+document.getElementById("anPrev").addEventListener("click", function () { AN.page--; renderTable(); });
+document.getElementById("anNext").addEventListener("click", function () { AN.page++; renderTable(); });
+document.getElementById("anCsv").addEventListener("click", function () {
+  if (!AN.rows.length) { toast("Load some data first."); return; }
+  var head = ["date"].concat(AN.parts.map(function (p) { return p[1]; })).join(",");
+  var csv = head + "\n" + AN.rows.map(function (r) { return [r.date].concat(r.v).join(","); }).join("\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = document.getElementById("anMetric").value + "-" + document.getElementById("anStart").value + "-to-" + document.getElementById("anEnd").value + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ---------- Open the page named in the address (e.g. ...#manage-videos) ---------- */
+if (location.hash.length > 1) go(location.hash.slice(1));
+</script>
+<script>
+/* ====================================================================== */
+/* ACCOUNT MENU (click your school logo, top right) and the Striv logo    */
+/* ====================================================================== */
+(function () {
+  var API = window.STRIV_API || null;
+  if (API && API.home) document.getElementById("homeLink").href = API.home;
+  if (API && API.logout) document.getElementById("signOut").href = API.logout;
+
+  var btn = document.getElementById("avatarBtn"), menu = document.getElementById("acctMenu");
+  function setOpen(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(menu.hidden); });
+  btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen(menu.hidden); } });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("[data-go]")) setOpen(false); });
+})();
+
+/* ====================================================================== */
+/* SAVING IN WORDPRESS (Striv 2026 Demo theme: window.STRIV_API is set)   */
+/* Events, scores, channel details and the cover photo save to the demo's */
+/* WordPress. Live streaming and video uploads stay on striv.tv.          */
+/* ====================================================================== */
+(function () {
+  var API = window.STRIV_API;
+  if (!API) return;
+  function e(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function send(op, fields, button) {
+    var fd = new FormData();
+    fd.append("action", "s26d_dash"); fd.append("nonce", API.nonce); fd.append("school", SCHOOL_KEY); fd.append("op", op);
+    Object.keys(fields).forEach(function (k) { fd.append(k, fields[k]); });
+    var label = button ? button.textContent : "";
+    if (button) { button.disabled = true; button.textContent = "Saving…"; }
+    return fetch(API.url, { method: "POST", body: fd, credentials: "same-origin" })
+      .then(function (r) { return r.json().catch(function () { return { success: false, data: { message: "Couldn't save (" + r.status + ")." } }; }); })
+      .then(function (res) {
+        if (button) { button.disabled = false; button.textContent = label; }
+        if (!res.success) { toast((res.data && res.data.message) || "Couldn't save. Try again."); return null; }
+        toast(res.data.message || "Saved.");
+        return res.data;
+      })
+      .catch(function () { if (button) { button.disabled = false; button.textContent = label; } toast("Couldn't reach the site. Check your connection."); return null; });
+  }
+  function reloadTo(section) { setTimeout(function () { location.hash = section; location.reload(); }, 900); }
+
+  /* Notes that said "Saves on striv.tv" */
+  $$(".form-actions .note").forEach(function (n) { if (/striv\.tv/.test(n.textContent)) n.textContent = "Saves to your channel"; });
+
+  /* Events list: every event, with Delete (and the score once posted) */
+  var events = SCHOOL.events || [];
+  var list = document.getElementById("eventsList");
+  list.parentNode.querySelector("h4").textContent = "Your events";
+  list.innerHTML = events.length ? events.map(function (ev) {
+    var d = new Date(ev.date + "T00:00:00Z");
+    var score = ev.score ? ' · <b>' + e(ev.score.result) + " " + e(ev.score.ours) + "–" + e(ev.score.theirs) + "</b>" : "";
+    return '<div class="event"><div class="date"><small>' + d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase() +
+      "</small><b>" + d.getUTCDate() + '</b></div><div><div class="e-name">' + e(ev.title) + '</div><div class="e-meta">' + e(ev.time) + " · " + e(ev.meta) + score +
+      '</div></div><div class="ev-acts"><button type="button" class="ev-btn ev-edit" data-id="' + e(ev.id) + '">Edit</button>' +
+      '<button type="button" class="ev-btn ev-del" data-id="' + e(ev.id) + '">Delete</button></div></div>';
+  }).join("") : '<div class="empty"><div class="e-ico">📅</div><b>No events yet</b>Events you add show here and on your channel page.</div>';
+  /* Edit: load the event into the form above; Save changes updates it */
+  var evForm = document.querySelector('#manage-events form[data-section="manage-events"]');
+  var evHead = evForm && evForm.parentNode.querySelector("h4");
+  var evBtn = evForm && evForm.querySelector("button[type=submit]");
+  function setSelect(sel, val) {
+    if (!val) return;
+    var opt = Array.prototype.filter.call(sel.options, function (o) { return o.value.toLowerCase() === String(val).toLowerCase(); })[0];
+    if (!opt) { opt = document.createElement("option"); opt.textContent = val; sel.appendChild(opt); }
+    sel.value = opt.value;
+  }
+  function endEdit() {
+    if (!evForm) return;
+    evForm.removeAttribute("data-edit-id"); evForm.reset();
+    var combos = $$(".combo", evForm);
+    if (combos[0] && combos[0]._choose) combos[0]._choose(SCHOOL.name, SCHOOL.abbr);
+    if (combos[1] && combos[1]._clear) combos[1]._clear();
+    if (evHead) evHead.textContent = "Add a new event";
+    if (evBtn) evBtn.textContent = "Create event";
+    var c = document.getElementById("evCancel"); if (c) c.remove();
+    $$(".event.editing", list).forEach(function (x) { x.classList.remove("editing"); });
+  }
+  function startEdit(ev, row) {
+    if (!evForm) return;
+    var x = ev.edit || {};
+    evForm.setAttribute("data-edit-id", ev.id);
+    $("input[type=text]", evForm).value = ev.title || "";
+    var sel = $$("select", evForm); setSelect(sel[0], x.gender); setSelect(sel[1], x.activity); setSelect(sel[2], x.level);
+    var combos = $$(".combo", evForm);
+    if (combos[0]) { if (x.home && x.home.name) combos[0]._choose(x.home.name, x.home.abbr || ""); else combos[0]._clear(); }
+    if (combos[1]) { if (x.away && x.away.name) combos[1]._choose(x.away.name, x.away.abbr || ""); else combos[1]._clear(); }
+    $("input[type=date]", evForm).value = ev.date || "";
+    $("input[type=time]", evForm).value = x.time || "19:00";
+    var checks = $$("input[type=checkbox]", evForm);
+    if (checks[0]) checks[0].checked = !!x.stream;
+    if (checks[1]) checks[1].checked = !!x.home_game;
+    if (evHead) evHead.textContent = "Edit event";
+    if (evBtn) evBtn.textContent = "Save changes";
+    if (!document.getElementById("evCancel")) {
+      var c = document.createElement("button"); c.type = "button"; c.id = "evCancel"; c.className = "btn ghost"; c.textContent = "Cancel";
+      c.onclick = endEdit; evBtn.parentNode.insertBefore(c, evBtn.nextSibling);
+    }
+    $$(".event.editing", list).forEach(function (r) { r.classList.remove("editing"); });
+    if (row) row.classList.add("editing");
+    evForm.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+    $("input[type=text]", evForm).focus({ preventScroll: true });
+  }
+  list.addEventListener("click", function (ev) {
+    var ed = ev.target.closest(".ev-edit");
+    if (ed) { var one = events.filter(function (x) { return x.id === ed.getAttribute("data-id"); })[0]; if (one) startEdit(one, ed.closest(".event")); return; }
+    var b = ev.target.closest(".ev-del"); if (!b) return;
+    if (!confirm("Delete this event? Its score is deleted too.")) return;
+    send("event_delete", { id: b.getAttribute("data-id") }, b).then(function (ok) { if (ok) reloadTo("manage-events"); });
+  });
+
+  /* Post a Score: pick from your events */
+  var se = document.getElementById("scoreEvents");
+  if (events.length) {
+    se.disabled = false;
+    se.innerHTML = events.map(function (ev) { return '<option value="' + e(ev.id) + '">' + e(ev.date + " · " + ev.title) + (ev.score ? " (posted)" : "") + "</option>"; }).join("");
+  }
+
+  /* Customize Channel: fill in the extra link from WordPress */
+  if (SCHOOL.link) {
+    var dInputs = $$("#customize-channel form.form input");
+    if (dInputs[1] && SCHOOL.link.url) dInputs[1].value = SCHOOL.link.url;
+    if (dInputs[2] && SCHOOL.link.label) dInputs[2].value = SCHOOL.link.label;
+  }
+
+  /* Scoreboard: this school's own scoreboard and its fixed Wirecast overlay link */
+  if (SCHOOL.scoreboard) {
+    var sbo = document.getElementById("sbOpen");
+    sbo.href = SCHOOL.scoreboard; sbo.textContent = "Open scoreboard ↗";
+    var st3 = document.getElementById("sbStep3");
+    st3.innerHTML = '<div class="t-ico">🔗</div><h4>3. Your overlay link</h4><p>The same link every game. Add it once in Wirecast as a Web Page source.</p>' +
+      '<button type="button" class="chip-btn copy-btn" data-copy="' + e(SCHOOL.overlay) + '">Copy overlay link</button>';
+    var head = document.querySelector("#scoreboard-form .page-head p");
+    if (head) head.textContent = "Run your scoreboard and show it in Wirecast with your overlay link.";
+    var h2 = document.querySelector("#scoreboard-form .page-head h2");
+    if (h2) h2.textContent = "Scoreboard App";
+  }
+
+  /* Cover photo: upload here */
+  var cf = document.getElementById("coverForm");
+  cf.innerHTML = '<input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp" style="display:block;margin-bottom:10px;font:inherit">' +
+                 '<button class="btn ghost" type="submit">Upload new photo</button>';
+
+
+
+  /* ---------- Bulk event upload: drop in the filled Striv template (.xlsx or .csv) ---------- */
+  (function () {
+    var box = document.getElementById("bulkBox");
+    if (!box) return;
+    var steps = $("ol", box);
+    if (steps) steps.innerHTML = "<li>Download a template</li><li>Fill in your events, one per row</li><li>Drop the file below (Excel or CSV)</li><li>Check the list, then add them</li>";
+    var up = $('a[href*="manage-events"]', box); if (up) up.remove();
+    var drop = document.createElement("label");
+    drop.className = "dropzone small"; drop.id = "bulkDrop";
+    drop.innerHTML = '<input type="file" accept=".xlsx,.csv,text/csv" hidden><b>Drop your filled template here</b><span class="note">or click to choose a file (.xlsx or .csv)</span>';
+    box.appendChild(drop);
+    var out = document.createElement("div"); box.appendChild(out);
+    var input = $("input", drop), parsed = [];
+
+    ["dragenter", "dragover"].forEach(function (n) { drop.addEventListener(n, function (ev) { ev.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (n) { drop.addEventListener(n, function (ev) { ev.preventDefault(); drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (ev) { var f = ev.dataTransfer.files[0]; if (f) read(f); });
+    input.addEventListener("change", function () { if (input.files[0]) read(input.files[0]); input.value = ""; });
+
+    // --- reading the file
+    function csvRows(text) {
+      var rows = [], row = [], cell = "", q = false;
+      text = text.replace(/^﻿/, "");
+      for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+        else if (c === '"') q = true;
+        else if (c === ",") { row.push(cell); cell = ""; }
+        else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+        else cell += c;
+      }
+      if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+      return rows;
+    }
+    // .xlsx is a zip of XML files: read the first sheet with the browser's own decompressor
+    function xlsxRows(buf) {
+      var dv = new DataView(buf), end = buf.byteLength - 22;
+      while (end >= 0 && dv.getUint32(end, true) !== 0x06054b50) end--;
+      if (end < 0) return Promise.reject(new Error("not a spreadsheet"));
+      var files = {}, p = dv.getUint32(end + 16, true), n = dv.getUint16(end + 10, true), td = new TextDecoder();
+      for (var i = 0; i < n; i++) {
+        var nl = dv.getUint16(p + 28, true), name = td.decode(new Uint8Array(buf, p + 46, nl)), lho = dv.getUint32(p + 42, true);
+        files[name] = { m: dv.getUint16(p + 10, true), d: new Uint8Array(buf, lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), dv.getUint32(p + 20, true)) };
+        p += 46 + nl + dv.getUint16(p + 30, true) + dv.getUint16(p + 32, true);
+      }
+      function text(name) {
+        var f = files[name]; if (!f) return Promise.resolve(null);
+        if (f.m === 0) return Promise.resolve(td.decode(f.d));
+        return new Response(new Blob([f.d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      }
+      var xml = function (s) { return new DOMParser().parseFromString(s, "application/xml"); };
+      return Promise.all([text("xl/workbook.xml"), text("xl/_rels/workbook.xml.rels"), text("xl/sharedStrings.xml")]).then(function (r) {
+        var sheet = xml(r[0]).getElementsByTagName("sheet")[0], rid = sheet && (sheet.getAttribute("r:id") || sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id"));
+        var target = "worksheets/sheet1.xml";
+        Array.prototype.forEach.call(xml(r[1] || "<x/>").getElementsByTagName("Relationship"), function (rel) { if (rel.getAttribute("Id") === rid) target = rel.getAttribute("Target"); });
+        var shared = r[2] ? Array.prototype.map.call(xml(r[2]).getElementsByTagName("si"), function (si) { return Array.prototype.map.call(si.getElementsByTagName("t"), function (t) { return t.textContent; }).join(""); }) : [];
+        return text("xl/" + target.replace(/^\/?xl\//, "")).then(function (s) {
+          return Array.prototype.map.call(xml(s).getElementsByTagName("row"), function (row) {
+            var cells = [];
+            Array.prototype.forEach.call(row.getElementsByTagName("c"), function (c) {
+              var col = c.getAttribute("r").replace(/\d+/g, ""), k = 0;
+              for (var j = 0; j < col.length; j++) k = k * 26 + col.charCodeAt(j) - 64;
+              var v = c.getElementsByTagName("v")[0], t = c.getAttribute("t"), val = "";
+              if (t === "s" && v) val = shared[+v.textContent] || "";
+              else if (t === "inlineStr") val = Array.prototype.map.call(c.getElementsByTagName("t"), function (x) { return x.textContent; }).join("");
+              else if (v) val = v.textContent;
+              cells[k - 1] = val;
+            });
+            for (var i = 0; i < cells.length; i++) if (cells[i] == null) cells[i] = "";
+            return cells;
+          });
+        });
+      });
+    }
+    function read(file) {
+      out.innerHTML = '<p class="note" style="margin-top:12px">Reading ' + e(file.name) + "…</p>";
+      var isX = /\.xlsx$/i.test(file.name);
+      (isX ? file.arrayBuffer().then(xlsxRows) : file.text().then(csvRows)).then(show, function () {
+        out.innerHTML = '<p class="note" style="margin-top:12px;color:#b42318">Couldn\'t read that file. Use the Striv template, saved as .xlsx or .csv.</p>';
+      });
+    }
+
+    // --- turning rows into events
+    var byName = {};
+    (window.SCHOOLS || []).forEach(function (s) { byName[String(s[0]).toLowerCase()] = s; });
+    function col(head, words) { for (var i = 0; i < head.length; i++) { var h = String(head[i]).toLowerCase(); if (words.some(function (w) { return h.indexOf(w) === 0; })) return i; } return -1; }
+    function show(rows) {
+      var hi = rows.findIndex(function (r) { return r.some(function (c) { return /^title$/i.test(String(c).trim()); }); });
+      if (hi < 0) { out.innerHTML = '<p class="note" style="margin-top:12px;color:#b42318">This file doesn\'t have the template\'s columns (Title, Gender, Activity…). Download the template above and fill that in.</p>'; return; }
+      var h = rows[hi], C = { title: col(h, ["title"]), gender: col(h, ["gender"]), act: col(h, ["activity"]), level: col(h, ["event level"]),
+        opp: col(h, ["opponent"]), stream: col(h, ["streamed"]), home: col(h, ["home game"]), mo: col(h, ["month"]), day: col(h, ["day"]),
+        yr: col(h, ["year"]), hr: col(h, ["hour"]), mi: col(h, ["minute"]), ap: col(h, ["am/pm", "am"]) };
+      var have = {};
+      (SCHOOL.events || []).forEach(function (ev) { have[(ev.date + "|" + ev.title).toLowerCase()] = 1; });
+      parsed = [];
+      rows.slice(hi + 1).forEach(function (r, i) {
+        var g = function (k) { return C[k] < 0 ? "" : String(r[C[k]] == null ? "" : r[C[k]]).trim(); };
+        if (!r.some(function (c) { return String(c).trim(); })) return;            // empty row
+        var mo = parseInt(g("mo"), 10), dy = parseInt(g("day"), 10), yr = parseInt(g("yr"), 10);
+        var hh = parseInt(g("hr"), 10), mm = parseInt(g("mi"), 10) || 0, ap = g("ap").toUpperCase();
+        var oppName = g("opp"), opp = byName[oppName.toLowerCase()];
+        var gender = /^(boys|girls|both)$/i.test(g("gender")) ? g("gender").charAt(0).toUpperCase() + g("gender").slice(1).toLowerCase() : "Both";
+        var homeGame = !/^n/i.test(g("home"));
+        var problems = [];
+        var date = "";
+        if (mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 && yr >= 2000) {
+          var d = new Date(Date.UTC(yr, mo - 1, dy));
+          if (d.getUTCMonth() === mo - 1) date = yr + "-" + String(mo).padStart(2, "0") + "-" + String(dy).padStart(2, "0");
+        }
+        if (!date) problems.push("needs a real date");
+        var time = "19:00";
+        if (hh >= 1 && hh <= 12) { var H = hh % 12 + (ap === "PM" ? 12 : 0); time = String(H).padStart(2, "0") + ":" + String(Math.min(59, Math.max(0, mm))).padStart(2, "0"); }
+        var title = g("title") || [gender === "Both" ? "" : gender, g("act"), oppName ? (homeGame ? "vs. " : "at ") + oppName : ""].join(" ").replace(/\s+/g, " ").trim();
+        if (!title) problems.push("needs a title");
+        var me = { name: SCHOOL.name, abbr: SCHOOL.abbr }, them = { name: opp ? opp[0] : oppName, abbr: opp ? opp[1] : "" };
+        var ev = { row: hi + i + 2, title: title, gender: gender, activity: g("act"), level: g("level"), date: date, time: time,
+          stream: /^n/i.test(g("stream")) ? "" : "1", home_game: homeGame ? "1" : "",
+          home: homeGame || !oppName ? me : them, away: homeGame || !oppName ? them : me,
+          problems: problems, dup: !!have[(date + "|" + title).toLowerCase()], note: oppName && !opp ? "opponent not in the school list" : "" };
+        parsed.push(ev);
+      });
+      var good = parsed.filter(function (x) { return !x.problems.length && !x.dup; });
+      var fmt = function (x) {
+        if (!x.date) return "?";
+        var d = new Date(x.date + "T12:00:00"), t = x.time.split(":"), H = +t[0];
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + "<br>" + ((H % 12) || 12) + ":" + t[1] + (H < 12 ? " AM" : " PM");
+      };
+      out.innerHTML = '<p class="bulk-sum">' + parsed.length + " " + (parsed.length === 1 ? "event" : "events") + " found" +
+        (parsed.length - good.length ? " · " + (parsed.length - good.length) + " skipped" : "") + "</p>" +
+        '<div class="bulk-list">' + parsed.map(function (x) {
+          var tag = x.problems.length ? "Row " + x.row + ": " + x.problems.join(", ") : x.dup ? "Already added" : (x.home_game ? "Home" : "Away") + (x.stream ? " · Streamed" : "");
+          var sub = [x.gender === "Both" ? "" : x.gender, x.activity, x.level, x.note].filter(Boolean).join(" · ");
+          return '<div class="bulk-row' + (x.problems.length ? " bad" : x.dup ? " dup" : "") + '"><div class="bd">' + fmt(x) + '</div><div class="bt">' + e(x.title) +
+            (sub ? "<small>" + e(sub) + "</small>" : "") + '</div><span class="bx">' + e(tag) + "</span></div>";
+        }).join("") + "</div>" +
+        '<div class="bulk-actions">' + (good.length ? '<button type="button" class="btn" id="bulkAdd">Add ' + good.length + " " + (good.length === 1 ? "event" : "events") + " to your schedule</button>" : "") +
+        '<button type="button" class="btn ghost" id="bulkCancel">Cancel</button></div>';
+      var add = $("#bulkAdd", out), cancel = $("#bulkCancel", out);
+      cancel.onclick = function () { out.innerHTML = ""; parsed = []; };
+      if (add) add.onclick = function () {
+        var payload = good.map(function (x) { return { title: x.title, gender: x.gender, activity: x.activity, level: x.level, date: x.date, time: x.time,
+          stream: x.stream, home_game: x.home_game, home_name: x.home.name, home_abbr: x.home.abbr, away_name: x.away.name, away_abbr: x.away.abbr }; });
+        send("events_bulk", { events: JSON.stringify(payload) }, add).then(function (ok) { if (ok) reloadTo("manage-events"); });
+      };
+    }
+  })();
+
+  /* Save these forms in WordPress instead of sending people to striv.tv */
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target, section = f.getAttribute("data-section"), btn = $("button[type=submit]", f);
+    var op = null, fields = {};
+    if (section === "manage-events") {
+      var sel = $$("select", f), combos = $$(".combo", f), checks = $$("input[type=checkbox]", f);
+      var noOpp = /^(concert|drama|graduation|music|pep[ -]?rally|academic|assembly)$/i.test(sel[1].value);
+      if (!noOpp && (!combos[1] || !combos[1].getAttribute("data-name"))) { ev.preventDefault(); ev.stopPropagation(); toast("Pick the opponent from the list."); return; }
+      op = f.getAttribute("data-edit-id") ? "event_update" : "event_add";
+      fields = {
+        title: $("input[type=text]", f).value, gender: sel[0].value, activity: sel[1].value, level: sel[2].value,
+        home_name: combos[0].getAttribute("data-name") || SCHOOL.name, home_abbr: combos[0].getAttribute("data-abbr") || SCHOOL.abbr,
+        away_name: combos[1].getAttribute("data-name"), away_abbr: combos[1].getAttribute("data-abbr"),
+        date: $("input[type=date]", f).value, time: $("input[type=time]", f).value,
+        stream: checks[0] && checks[0].checked ? "1" : "", home_game: checks[1] && checks[1].checked ? "1" : ""
+      };
+      if (op === "event_update") fields.id = f.getAttribute("data-edit-id");
+      fields.away_name = fields.away_name || ""; fields.away_abbr = fields.away_abbr || "";
+    } else if (section === "scores-form") {
+      var wl = $$('input[name="wl"]', f), nums = $$("input[type=number]", f);
+      op = "score";
+      fields = { id: se.value, result: wl[1].checked ? "Loss" : wl[2].checked ? "Tie" : "Win", ours: nums[0].value || "0", theirs: nums[1].value || "0" };
+    } else if (f.id === "coverForm") {
+      var file = document.getElementById("coverFile").files[0];
+      ev.preventDefault(); ev.stopPropagation();
+      if (!file) { toast("Choose a photo first."); return; }
+      send("cover", { cover: file }, btn).then(function (res) {
+        if (res && res.url) { document.getElementById("coverImg").src = res.url; reloadTo("customize-channel"); }
+      });
+      return;
+    } else if (section === "customize-channel") {
+      var ins = $$("input", f), streams = $$("#streamFields input", f);
+      op = "details";
+      fields = { website: ins[0].value, link_url: ins[1].value, link_label: ins[2].value, twitter: ins[3].value, youtube: ins[4].value };
+      streams.forEach(function (s, i) { if (i < 2) fields["stream" + (i + 1)] = s.value; });
+    }
+    if (!op) return;                       // other forms: unchanged (striv.tv)
+    ev.preventDefault(); ev.stopPropagation();
+    send(op, fields, btn).then(function (ok) { if (ok) reloadTo(section); });
+  }, true);
+})();
+</script>
+<!-- ====================================================================== -->
+<!-- LOCK SCREEN                                                             -->
+<!-- When a school's settings have "locked", the whole dashboard is covered  -->
+<!-- by the school logo and a message. Note: this only hides the page; it    -->
+<!-- doesn't stop access on striv.tv itself.                                 -->
+<!-- ====================================================================== -->
+<style>
+#srd-lock { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px; background: #f4f5f8; overflow-y: auto; }
+#srd-lock .box { max-width: 520px; width: 100%; text-align: center; }
+#srd-lock .logo { width: 150px; height: 150px; margin: 0 auto 28px; border-radius: 50%; background: #fff center / 74% no-repeat;
+  box-shadow: 0 0 0 5px var(--lock-ring, #f98315), 0 0 40px rgba(var(--lock-rgb, 249,131,21), .35); }
+#srd-lock h1 { font: 800 28px/1.2 "Inter", system-ui, sans-serif; color: #16161f; margin: 0 0 12px; }
+#srd-lock p { font: 400 16px/1.6 "Inter", system-ui, sans-serif; color: #4a4a5a; margin: 0 0 22px; }
+#srd-lock .contacts { display: grid; gap: 10px; text-align: left; }
+#srd-lock .contact { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 16px; border: 1px solid #e3e4ea; border-radius: 14px; background: #fff; font: 15px/1.4 "Inter", system-ui, sans-serif; }
+#srd-lock .contact strong { color: #16161f; }
+#srd-lock .contact a { color: var(--lock-text, #c25a00); font-weight: 600; text-decoration: none; word-break: break-all; }
+#srd-lock .contact a:hover { text-decoration: underline; }
+#srd-lock .school { margin-top: 26px; font: 600 13px/1 "Inter", system-ui, sans-serif; color: #8a8a99; letter-spacing: .04em; text-transform: uppercase; }
+</style>
+<script>
+(function () {
+  var S = window.SCHOOL;
+  if (!S || !S.locked) return;
+  var L = S.locked === true ? {} : S.locked;
+  var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var contacts = (L.contacts || []).map(function (c) {
+    return '<div class="contact"><strong>' + e(c.name) + '</strong><a href="mailto:' + e(c.email) + '">' + e(c.email) + '</a></div>';
+  }).join("");
+  var box = document.createElement("div");
+  box.id = "srd-lock";
+  box.setAttribute("role", "alertdialog");
+  box.setAttribute("aria-labelledby", "srd-lock-title");
+  box.innerHTML = '<div class="box">' +
+    '<div class="logo" style="background-image:url(\'' + e(S.avatar) + '\')" role="img" aria-label="' + e(S.name) + ' logo"></div>' +
+    '<h1 id="srd-lock-title">' + e(L.title || "Your Striv subscription has ended") + '</h1>' +
+    '<p>' + e(L.message || "Please contact Striv if you believe this is a mistake.") + '</p>' +
+    (contacts ? '<div class="contacts">' + contacts + '</div>' : "") +
+    '<div class="school">' + e(S.name) + '</div></div>';
+  var sc = window.StrivColors && StrivColors.accent(S.abbr);
+  if (sc) {
+    box.style.setProperty("--lock-ring", sc.ring);
+    box.style.setProperty("--lock-rgb", sc.ringRgb);
+    box.style.setProperty("--lock-text", sc.text);
+  }
+  // Make the dashboard behind it unreachable (no scrolling, clicking or tabbing into it)
+  Array.prototype.forEach.call(document.body.children, function (el) { if (el.tagName !== "SCRIPT") el.setAttribute("inert", ""); });
+  document.documentElement.style.overflow = "hidden";
+  document.body.appendChild(box);
+  document.title = S.name + " · Striv";
+})();
+</script>
+<script>
+/* Phones: the menu button opens the side menu; choosing a page closes it */
+(function () {
+  var btn = document.getElementById("menuBtn"), side = document.querySelector(".sidebar");
+  if (!btn || !side) return;
+  function setNav(open) { document.body.classList.toggle("nav-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+  btn.addEventListener("click", function () { setNav(!document.body.classList.contains("nav-open")); });
+  side.addEventListener("click", function (e) { if (e.target.closest("a[data-go], a.bops-btn")) setNav(false); });
+})();
+</script>
+</body>
+</html>

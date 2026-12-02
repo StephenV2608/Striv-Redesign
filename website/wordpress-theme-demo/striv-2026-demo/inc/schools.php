@@ -453,6 +453,8 @@ function s26d_schools_for_dashboard() {
 			'streams'       => $streams,
 			'events'        => s26d_events_for_dashboard( $s ),
 			'link'          => $s['link'],
+			'scoreboard'    => function_exists( 's26d_sb_controller_url' ) ? s26d_sb_controller_url( $s['key'] ) : '',
+			'overlay'       => function_exists( 's26d_sb_viewer_url' ) ? s26d_sb_viewer_url( $s['key'] ) : '',
 			'graphics'      => $graphics,
 			'colors'        => $s['colors'],
 			'account'       => array(

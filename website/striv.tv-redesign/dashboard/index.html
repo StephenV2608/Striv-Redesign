@@ -1,0 +1,3506 @@
+<!DOCTYPE html>	
+<!--[if lt IE 7 ]><html class="ie ie6" dir="ltr" lang="en-US"> <![endif]--> 
+<!--[if IE 7 ]><html class="ie ie7" dir="ltr" lang="en-US" > <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" dir="ltr" lang="en-US" > <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html dir="ltr" lang="en-US"> <!--<![endif]-->
+<head>	
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<script>
+var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
+</script>
+
+    <meta http-equiv="content-language" content="en" />
+    
+    <meta name="google-site-verification" content="BNodIYLmT6cuMqEJpoj4-AsL2thPX7AQqhgnQzBGn9o" />
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <meta name="viewport" content="width=device-width, minimum-scale=0.8, maximum-scale=1.6, user-scalable=yes, initial-scale=1.0" /> 
+    
+    <!-- PHP 8 Staging Server --> 
+    
+    <script>
+		/*! A fix for the iOS orientationchange zoom bug. Script by @scottjehl, rebound by @wilto.MIT / GPLv2 License.*/(function(a){function m(){d.setAttribute("content",g),h=!0}function n(){d.setAttribute("content",f),h=!1}function o(b){l=b.accelerationIncludingGravity,i=Math.abs(l.x),j=Math.abs(l.y),k=Math.abs(l.z),(!a.orientation||a.orientation===180)&&(i>7||(k>6&&j<8||k<8&&j>6)&&i>5)?h&&n():h||m()}var b=navigator.userAgent;if(!(/iPhone|iPad|iPod/.test(navigator.platform)&&/OS [1-5]_[0-9_]* like Mac OS X/i.test(b)&&b.indexOf("AppleWebKit")>-1))return;var c=a.document;if(!c.querySelector)return;var d=c.querySelector("meta[name=viewport]"),e=d&&d.getAttribute("content"),f=e+",maximum-scale=1",g=e+",maximum-scale=10",h=!0,i,j,k,l;if(!d)return;a.addEventListener("orientationchange",m,!1),a.addEventListener("devicemotion",o,!1)})(this); 
+	</script>
+    
+    <link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/genericons%EF%B9%96r=3.3.1.css" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,300,400,600,700" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Orbitron:400,900" />
+          <link rel="stylesheet" id="dashicons-css"  href="https://striv.tv/wp-includes/css/dashicons.min.css" type="text/css" media="all" />
+        
+    <link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/reset.css" />
+	<link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/drop-down-function%EF%B9%96r=0420.css" />
+	<link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/master%EF%B9%96r=2022-05-27-11-11.css" />
+	<link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/forms%EF%B9%96r=090413.css" />
+	<link rel="stylesheet" type="text/css" href="../wp-content/themes/striv/style/responsive%EF%B9%96r=102520.css" />
+		
+	<link rel="alternate" type="application/rss+xml" title="Striv RSS Feed" href="../feed/index.rss" />
+	<link rel="pingback" href="https://striv.tv/xmlrpc.php" />
+		
+	<link rel="shortcut icon" href="../wp-content/themes/striv/favicon%EF%B9%96r=2.ico" type="image/x-icon" /> 
+	<link href="../wp-content/themes/striv/style/img/app-icon/iPhone.png" rel="apple-touch-icon" />
+	<link href="../wp-content/themes/striv/style/img/app-icon/iPad.png" rel="apple-touch-icon" sizes="76x76" />
+	<link href="../wp-content/themes/striv/style/img/app-icon/iPhone-2x.png" rel="apple-touch-icon" sizes="120x120" />
+	<link href="../wp-content/themes/striv/style/img/app-icon/iPad-2x.png" rel="apple-touch-icon" sizes="152x152" />
+	
+	<script type='text/javascript' src='https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js?ver=1.12.4'></script>
+	<script type='text/javascript' src='../wp-includes/js/jquery/jquery-migrate.min%EF%B9%96ver=1.4.1.js'></script>
+	<script>
+		jQuery.noConflict();
+		//Code that uses other library's $ can follow here.
+	</script>
+	
+			<script type="text/javascript" src="https://striv.tv/wp-content/themes/striv/apis/video-upload/s3.fine-uploader.min.js"></script>
+		<script type="text/javascript" src="https://striv.tv/wp-content/themes/striv/style/js/masonry.pkgd.min.js"></script>
+		
+		
+	<script type="text/javascript" src="../wp-content/themes/striv/style/js/custom-functions-jquery-dacast%EF%B9%96r=2022-04-05-12-31.js"></script>
+	
+		
+		
+		
+			<script type="text/javascript">
+		  jQuery(document).ready(function () { 
+			DashboardNav.init();
+			ExpandableEvents.init();
+			RelatedInfo.init();
+			DashNotifier.init();
+			DashSettingsMenu.init();
+			FineUpload.init();
+			BCAnalytics.init();
+		  });
+		</script>
+		
+				
+		
+		
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.2 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Striv - Live Stream High School Sports</title>
+	<meta name="description" content="Striv helps high schools live stream their sports and other events so that all of their fans catch every game live for free. Learn how your high school can connect with fans while empowering students." />
+	<link rel="canonical" href="index.html" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Striv - Live Stream High School Sports" />
+	<meta property="og:description" content="Striv helps high schools live stream their sports and other events so that all of their fans catch every game live for free. Learn how your high school can connect with fans while empowering students." />
+	<meta property="og:url" content="https://striv.tv/dashboard/" />
+	<meta property="og:site_name" content="Striv" />
+	<meta property="article:publisher" content="https://facebook.com/StrivTV" />
+	<meta property="article:modified_time" content="2026-09-17T13:27:10+00:00" />
+	<meta property="og:image" content="https://striv.tv/wp-content/uploads/2022/08/Striv-B_O.png" />
+	<meta property="og:image:width" content="800" />
+	<meta property="og:image:height" content="400" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@StrivTV" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="1 minute" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/striv.tv\/dashboard\/","url":"https:\/\/striv.tv\/dashboard\/","name":"Striv - Live Stream High School Sports","isPartOf":{"@id":"https:\/\/striv.tv\/#website"},"datePublished":"2013-08-07T20:51:52+00:00","dateModified":"2026-09-17T13:27:10+00:00","description":"Striv helps high schools live stream their sports and other events so that all of their fans catch every game live for free. Learn how your high school can connect with fans while empowering students.","breadcrumb":{"@id":"https:\/\/striv.tv\/dashboard\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/striv.tv\/dashboard\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/striv.tv\/dashboard\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/striv.tv\/"},{"@type":"ListItem","position":2,"name":"Dashboard"}]},{"@type":"WebSite","@id":"https:\/\/striv.tv\/#website","url":"https:\/\/striv.tv\/","name":"Striv","description":"Live Stream High School Sports","publisher":{"@id":"https:\/\/striv.tv\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/striv.tv\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/striv.tv\/#organization","name":"Striv","url":"https:\/\/striv.tv\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/striv.tv\/#\/schema\/logo\/image\/","url":"https:\/\/striv.tv\/wp-content\/uploads\/2022\/08\/Striv-B_O.png","contentUrl":"https:\/\/striv.tv\/wp-content\/uploads\/2022\/08\/Striv-B_O.png","width":800,"height":400,"caption":"Striv"},"image":{"@id":"https:\/\/striv.tv\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/facebook.com\/StrivTV","https:\/\/x.com\/StrivTV","https:\/\/instagram.com\/StrivTV"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" type="application/rss+xml" title="Striv &raquo; Dashboard Comments Feed" href="https://striv.tv/dashboard/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://striv.tv/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstriv.tv%2Fdashboard%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://striv.tv/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstriv.tv%2Fdashboard%2F&amp;format=xml" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v11.1.2 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script src="https://www.googletagmanager.com/gtag/js?id=G-9N3S7T74PD"  data-cfasync="false" data-wpfc-render="false" type="text/javascript" async></script>
+			<script data-cfasync="false" data-wpfc-render="false" type="text/javascript">
+				var mi_version = '11.1.2';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/striv.tv\/dashboard\/","page_referrer":"https:\/\/striv.tv\/"};
+								if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
+				} else {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
+				}
+
+								var disableStrs = [
+										'ga-disable-G-9N3S7T74PD',
+									];
+
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+						} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+					if ( MonsterInsightsLocations.page_location ) {
+						__gtagTracker('set', MonsterInsightsLocations);
+					}
+										__gtagTracker('config', 'G-9N3S7T74PD', {"forceSSL":"true"} );
+										window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+									'referrer' : 'page_referrer',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+							<!-- / Google Analytics by MonsterInsights -->
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel='stylesheet' id='gforms_reset_css-css' href='https://striv.tv/wp-content/plugins/gravityforms/legacy/css/formreset.min.css?ver=3.0.2' media='all' />
+<link rel='stylesheet' id='gforms_formsmain_css-css' href='https://striv.tv/wp-content/plugins/gravityforms/legacy/css/formsmain.min.css?ver=3.0.2' media='all' />
+<link rel='stylesheet' id='gforms_ready_class_css-css' href='https://striv.tv/wp-content/plugins/gravityforms/legacy/css/readyclass.min.css?ver=3.0.2' media='all' />
+<link rel='stylesheet' id='gforms_browsers_css-css' href='https://striv.tv/wp-content/plugins/gravityforms/legacy/css/browsers.min.css?ver=3.0.2' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://striv.tv/wp-includes/css/dist/block-library/style.min.css?ver=7.1.5' media='all' />
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-gallery.is-layout-flex){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}:where(.wp-block-gallery.is-layout-grid){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script id="jquery-core-js" src="../wp-includes/js/jquery/jquery.min%EF%B9%96ver=3.7.1.js"></script>
+<script id="jquery-migrate-js" src="../wp-includes/js/jquery/jquery-migrate.min%EF%B9%96ver=3.4.1.js"></script>
+<script id="gform_json-js" defer='defer' src="https://striv.tv/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.0.2"></script>
+<script id="gform_gravityforms-js-extra">
+var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"https://striv.tv/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"5d98c1d8bf0608886c54f7e753024a1e","strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
+var gform_i18n = {"datepicker":{"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
+var gf_legacy_multi = {"7":"1"};
+var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"https://striv.tv/wp-content/plugins/gravityforms/images"}};
+//# sourceURL=gform_gravityforms-js-extra
+</script>
+<script id="gform_gravityforms-js-before">
+
+//# sourceURL=gform_gravityforms-js-before
+</script>
+<script id="gform_gravityforms-js" defer='defer' src="https://striv.tv/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.0.2"></script>
+<script id="gform_gravityforms_utils-js" defer='defer' src="https://striv.tv/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=3f278756f0a3032bed328ff6a9f6c01d"></script>
+<script async data-wp-strategy="async" id="monsterinsights-frontend-script-js" src="../wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min%EF%B9%96ver=11.1.2.js"></script>
+<script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
+var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[]","home_url":"https:\/\/striv.tv","hash_tracking":"false","v4_id":"G-9N3S7T74PD"};/* ]]> */
+</script>
+<link rel="https://api.w.org/" href="../wp-json/index.json" /><link rel="alternate" title="JSON" type="application/json" href="https://striv.tv/wp-json/wp/v2/pages/1854" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://striv.tv/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://striv.tv/?p=1854' />
+
+<!-- This site is using AdRotate v5.6.4 Professional to display their advertisements - https://ajdg.solutions/ -->
+<!-- AdRotate CSS -->
+<style type="text/css" media="screen">
+	.g { margin:0px; padding:0px; overflow:hidden; line-height:1; zoom:1; }
+	.g img { height:auto; }
+	.g-col { position:relative; float:left; }
+	.g-col:first-child { margin-left: 0; }
+	.g-col:last-child { margin-right: 0; }
+	.g-13 { margin:1px 1px 1px 1px; }
+	.g-138 { min-width:1px; max-width:1212px; }
+	.b-138 { margin:1px 1px 1px 1px; }
+	.g-153 { min-width:0px; max-width:1800px; }
+	.b-153 { margin:0px 0px 0px 0px; }
+	.g-192 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-204 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-206 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-208 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-217 { margin:0px 0px 0px 0px; width:100%; max-width:200px; height:100%; max-height:200px; }
+	.g-218 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-221 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	@media only screen and (max-width: 480px) {
+		.g-col, .g-dyn, .g-single { width:100%; margin-left:0; margin-right:0; }
+	}
+</style>
+<!-- /AdRotate CSS -->
+
+
+		<!-- GA Google Analytics @ https://m0n.co/ga -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-1003808-14"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'UA-1003808-14');
+		</script>
+
+	<meta name="generator" content="Elementor 4.2.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="../wp-content/uploads/2021/08/cropped-Untitled-design-8-32x32.png" sizes="32x32" />
+<link rel="icon" href="../wp-content/uploads/2021/08/cropped-Untitled-design-8-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="../wp-content/uploads/2021/08/cropped-Untitled-design-8-180x180.png" />
+<meta name="msapplication-TileImage" content="https://striv.tv/wp-content/uploads/2021/08/cropped-Untitled-design-8-270x270.png" />
+
+<!-- striv-redesign -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../redesign/striv-site.css">
+</head>
+
+<body class="wp-singular page-template-default page page-id-1854 wp-theme-striv elementor-default elementor-kit-5851">
+  <div id="fb-root"></div>
+  <script>(function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=370670939619758";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));</script>
+  
+  <div class="mobile-wrapper">
+        <div id="content">
+    
+
+<style>
+	
+#uploading-videos .template {
+	display: none;
+}
+			
+#uploading-videos .progress-container {
+  width: 100%;
+  background-color: #eee;
+  height: 5px;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes progress-bar {
+  from {
+    left: -100%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+.uploading-videos .scanned {
+  position: absolute;
+  width: 150px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  height: 30px;
+  top: 0;
+  animation-name: progress-bar;
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+}
+
+.uploading-videos .progress-bar {
+  background-color: #ffcc66;
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+#uploading-videos .upload-card {
+  margin: 4px;
+  font-family: sans-serif;
+  position: relative;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+}
+
+#uploading-videos .card-upper {
+  background-color: #eee;
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-bottom: 15px;
+  user-select: none;
+  cursor: pointer;
+  padding-top: 10px;
+}
+
+#uploading-videos .card-upper:hover {
+  background-color: #f2f2f2;
+}
+
+#uploading-videos .card-content {
+  padding-left: 30px;
+  padding-right: 30px;
+  padding-bottom: 10px;
+}
+
+
+
+#uploading-videos .upload-card .open-icon,
+#uploading-videos .upload-card .closed-icon {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  font-size: smaller;
+}
+
+
+
+#uploading-videos .upload-card.open .closed-icon {
+  display: none;
+}
+
+#uploading-videos .upload-card.closed .open-icon {
+  display: none;
+}
+
+#uploading-videos .upload-card.closed .card-content {
+  display: none;
+}
+
+#uploading-videos .cards {
+  max-height: 80vh;
+  overflow-y: scroll;
+}
+
+			
+#upload-video-prompt-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0,0,0,0.5);
+	text-align: left;
+
+}
+
+#upload-video-prompt-bg .upload-prompt {
+	border-radius: 10px;
+	margin: auto;
+	top: 50%;
+	position: relative;
+	transform: translateY(-50%);
+	padding: 0px;
+	width: fit-content;
+	background: #fff;
+}
+
+#upload-video-prompt-bg .upload-prompt h2 {
+	padding: 7px 15px;
+	border-bottom: 1px solid #eee;
+	text-align: left;
+}
+#upload-video-prompt-bg .upload-prompt .close {
+	float: right;
+	cursor: pointer;
+}
+#upload-video-prompt-bg .upload-icon::after {
+	content: '\f441';
+	font-family: 'genericons';
+	font-size: 170px;
+}
+</style>
+
+
+
+<style>
+
+body.page-id-1854 #wpseo-frontend-inspector {
+	box-shadow: none;
+}
+
+#scoreboard-form .qr-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 10;
+}
+
+#scoreboard-form .qr-box {
+  position: fixed;
+  margin: 0 auto;
+  max-width: 90%;
+/*  max-height: 90%;*/
+  border-radius: 20px;
+  background-color: white;
+}
+#scoreboard-form .qr-overlay {
+  position: fixed;
+  background: rgba(0,0,0,0.5);
+}
+
+#scoreboard-form .qr-box {
+  max-width: 80%;
+/*  max-height: calc(80% - 20px);*/
+/*  top: calc(5% + 0px);
+  height: 100%;
+  height: 100%;*/
+  top: calc(5% + 20px);
+}
+
+/*#scoreboard-form .qr-box > img {  
+  max-height: 100%;
+  max-width: 100%;
+}*/
+
+#scoreboard-form .qr-message {
+  background-color: black;
+  color: white;
+  padding: 20px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+#scoreboard-form .qr-box > img {
+  max-height: 60vh;
+  aspect-ratio: 1;
+  margin: 10px;
+}
+
+#scoreboard-form .qr-box {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+#dashboard-content .item a.action-btn.scorefeed {
+  padding: 6px 12px 6px 12px;
+  vertical-align: middle;
+  background-color: lightgray;
+  border: 1px solid darkgray;
+  margin-top: 0px;
+  margin-bottom: 2px;
+}
+
+#dashboard-content a.action-btn.scorefeed {
+  height: 27px;
+}
+
+#scorefeed-gender-prompt {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background-color: rgba(0,0,0,0.5);
+  text-align: left;
+  border-radius: 10px;
+}
+
+#scorefeed-gender-prompt .prompt {
+  margin: auto;
+  top: 50%;
+  position: relative;
+  transform: translateY(-50%);
+  padding: 0px;
+  width: fit-content;
+  background: #fff;
+}
+
+#scorefeed-gender-prompt .prompt h2 {
+  padding: 7px 15px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+#scorefeed-gender-prompt .prompt .close {
+  float: right;
+  cursor: pointer;
+}
+
+#scorefeed-gender-prompt .prompt p {
+  margin: 20px;
+  padding: 0px 20px;
+}
+
+#scorefeed-gender-prompt .options {
+  text-align: center;
+  margin: 20px;
+}
+
+#scorefeed-gender-prompt .prompt a.action-btn.clicked {
+  background: #8a868a;
+  border-color: #8a868a;
+}
+#scorefeed-gender-prompt .prompt a.action-btn {
+  margin: 8px 7px 20px 7px;
+  width: 56px;
+}
+
+
+
+.scbd-sess {
+  width: 250px;
+  aspect-ratio: 95/70;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 2px solid black;
+
+  float: left;
+  margin: 10px;
+  position: relative;
+}
+.scbd-sess .scbd-del-icon {
+	display: none;
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	cursor: pointer;
+}
+.scbd-sess:hover .scbd-del-icon {
+	display: block;
+}
+.scbd-sess .homerow, .scbd-sess .awayrow {
+
+  display: flex;
+  flex-grow: 1;
+}
+
+.scbd-sess .homerow, .scbd-sess .awayrow, .scbd-sess .metarow, .scbd-sess .options {
+  flex-grow: 1;
+}
+
+.scbd-sess .options {  
+max-height: 50px;
+}
+
+.scbd-sess .options img {
+  max-height: 80%;
+}
+.scbd-sess .options a:not(.action-btn) {
+  height: 40px;
+  width: 40px;
+  text-align: center;
+}
+
+.scbd-sess .homerow, .scbd-sess .awayrow, .scbd-sess .metarow {  
+  margin: 10px;
+  font-size: 22px;
+}
+
+.scbd-sess .options {
+
+  background: black;
+  padding: 10px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.scbd-stat .scbd-sess .metarow {
+  font-size: 12px;
+}
+.scbd-sess .metarow .sport {
+  text-transform: capitalize;
+}
+
+.scbd-sess .awayscore, .scbd-sess .homescore {
+  float: right;
+}
+
+.scbd-sess .homerow .homescore,  .scbd-sess .awayrow .awayscore {
+  float: right;
+}
+
+.scbd-sess .homerow, .scbd-sess .awayrow, .scbd-sess .metarow {
+
+  display: flex;
+  flex-direction: row;
+}
+
+.scbd-sess .homerow .hometeam, .scbd-sess .awayrow .awayteam {
+  flex-grow: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.scbd-sess .homerow, .scbd-sess .awayrow, .scbd-sess .metarow {
+
+  margin: 10px 14px;
+  font-size: 20px;
+}
+
+.scbd-sess .homerow:first-child {  
+  margin-top: 12px;
+}
+
+.scbd-sess .homerow, .scbd-sess .awayrow, .scbd-sess .metarow {  
+  margin: 00px 14px;
+}
+
+#dashboard-content .scbd-stat .scbd-sess .options a.action-btn {
+  margin: 0;
+  vertical-align: middle;
+  border-radius: 20px;
+
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+</style>	  
+<style>
+.transition-row > * {
+    display: inline-block;
+    vertical-align: top;
+}
+#upload-widget .publishcontainer.hides #pubdate {
+width: unset;
+vertical-align: 
+text-top;
+margin: 5px 5px 5px 0px;
+}
+
+#publish-delay {
+	width: unset;
+	margin: 5px 5px 5px 0px;
+	vertical-align: text-top;
+}
+
+
+#uploadform .publishcontainer {
+	background-color: #f6f6f6;
+}
+
+body.page-id-1854 #innercontent.dashboard.new {
+	overflow: visible;
+	background: #fff;
+}
+span.striv-score {
+    font-size: 28px;
+    font-weight: bold;
+}
+body.page-id-1854 #dashboard-content .home-card.striv-score .icon {
+    padding: 0;
+}
+.home-card.striv-score .icon svg path.backdrop {
+    display: none;
+}
+.home-card.striv-score .icon svg text.indicator {
+    display: none;
+}
+.home-card.striv-score .icon svg #progpath {
+    stroke: #f98315;
+}
+
+.shimmerBG {
+    animation-duration: 2.2s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+    animation-name: shimmer;
+    animation-timing-function: linear;
+    background: #ddd;
+    background: linear-gradient(to right, #F6F6F6 8%, #F0F0F0 18%, #F6F6F6 33%);
+    background-size: 1200px 100%;
+}
+
+.home-card.shimmerBG .footitle, .home-card.shimmerBG .icon {
+    filter: blur(12px);
+}
+.analytics-small.shimmerBG > div {
+    filter: blur(10px);
+}
+
+
+div#dc-analytics h1 {
+    color: #777;
+    font-size: 2.5em;
+    font-weight: bold;
+    padding-left: 12px;
+}
+
+#dc-analytics hr {
+    margin: 30px;
+    border-color: black;
+}
+
+#dc-analytics .pagination {
+    display: flex;
+    flex-direction: row;
+}
+
+#dc-analytics .pagination .clickable {
+    flex: 1;
+    display: block;
+    height: 2px;
+    margin: 0 0px;
+    padding: 7px 5px;
+    cursor: pointer;
+}
+
+#dc-analytics .pagination span.viewable {
+    background-color: #ddd;
+    height: 3px;
+    display: block;
+    cursor: pointer;
+}
+
+body.page-id-1854 #dashboard-content .striv-scoring .breakdown h2 {
+    border-bottom: none;
+    padding-bottom: 0px;
+}
+
+#dc-analytics .pagination .clickable:hover .viewable {
+    background-color: #e97305;
+}
+
+#dc-analytics span.clickable.selected .viewable {
+    background-color: #f98315;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1200px 0;
+    }
+    100% {
+        background-position: 1200px 0;
+    }
+}
+body.page-id-1854 #page-home .home-card {
+  width: 32%;
+  border: 1px solid #ccc;
+  float: left;
+  margin: 0.5%;
+  background-color: white;
+  height: 80px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  display: block;
+}
+
+/* 49%width 0.5%margin */
+
+body.page-id-1854 #dashboard-content .home-card .icon {
+  /* width: 50px; */
+  /* padding: 10px; */
+  width: 70px;
+  padding: 20px;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  float: left;
+}
+
+body.page-id-1854 #dashboard-content .footitle {
+    width: calc(100% - 70px);
+    text-overflow:ellipsis;
+    overflow: hidden;
+    padding: 0;
+    float: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+body.page-id-1854 #dashboard-content .footitle .title{
+    font-weight:bold;
+}
+body.page-id-1854 #dashboard-content .footitle .call{
+    color:#888;
+    font-size:small;
+    line-height: 1;
+}
+
+body.page-id-1854 #sidebar-options a {
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+body.page-id-1854 #sidebar-options > .collapse > a {
+    padding-left:60px;
+}
+
+body.page-id-1854 #sidebar-options a.active {
+    background-color: #fdd5af;
+}
+body.page-id-1854 #sidebar-options a:hover {
+    background-color: #fee2c8;
+}
+
+#dashboard-content #page-home .footitle p {
+  max-width: calc(100%);
+  padding: 0;
+}
+
+
+body.page-id-1854 #page-home .home-card:hover {
+  background-color:#fee2c8;
+}
+body.page-id-1854 #dashboard-alerts .home-card {
+  background-color:#fef2e6;
+}
+/* Inline #63 | https://striv.tv/dashboard/#page-home */
+
+body.page-id-1854 #page-home .home-card:hover {
+  background-color: #eee;
+}
+
+/* master.css | https://striv.tv/wp-content/themes/striv/style/master.css?r=102520 */
+
+#dashboard-content #page-home .footitle {
+  width: calc(100% - 70px);
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+h1.channel {
+  /* margin: 0px 10px; */
+  margin: 0;
+  max-width: calc(100% - 385px);
+}
+
+.dashboardmenu {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* responsive.css | https://striv.tv/wp-content/themes/striv/style/responsive.css?r=102520 */
+
+@media only screen and (max-width: 959px) and (min-width: 750px) {
+  #title-area h1.channel {
+    /* font-size: 32px; */
+    /* padding-left: 75px; */
+     margin-bottom: 0;
+    /* line-height: 70px; */
+    padding-left: 0px;
+    line-height: 55px;
+  }
+  #title-area {
+    /* background: transparent url(https://striv.tv/dashboard/img/title-area-bg-mobile.gif) top left repeat-x; */
+  }
+}
+
+@media only screen and (max-width: 1023px) and (min-width: 750px) {
+  #innercontent.dashboard {
+    /* margin: 0 10px; */
+    margin: 0;
+  }
+}
+
+@media only screen and (max-width: 749px) {
+  #title-area h1.channel {
+    /* padding-left: 55px; */
+    /* margin: 0 0 10px -6px; */
+    padding-left: px;
+    margin: 0 0 0px 0px;
+    overflow: hidden;
+    white-space: nowrap;
+    
+  }
+
+}
+@media only screen and (max-width: 1023px){
+body.page-id-1854 #page-home .home-card  {
+      width: 49%;
+  }
+}
+
+@media only screen and (max-width: 749px){
+    body.page-id-1854 #dash-login .side-info {
+        display: none;
+    }
+    body.page-id-1854 #dash-login .login-pane {
+        width: 100%;
+    }
+}
+
+.channel {
+  padding-left: 0;
+}
+
+body.page-id-1854 #title-area.new {
+
+    width: 100%;
+    margin: 0;
+    background-color: #000;
+    height: 45px;
+}
+
+body.page-id-1854 #title-area #logo {
+    position: initial;
+    top: initial;
+    left: initial;
+    float: left;
+    background-image: url(https://striv.tv/wp-content/themes/striv/style/img/logo-reversed.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    
+    margin: 0 auto;
+    height: 45px;
+}
+
+body.page-id-1854 #dash-login #logo {
+    background: url(https://striv.tv/wp-content/themes/striv/style/img/logo.png);
+    background-size: contain;
+    position: relative;
+    left: 0;
+    margin: 0 auto;
+}
+
+body.page-id-1854 #title-area h1.channel {
+    line-height: 45px;
+    font-weight: normal;
+    font-size: 22px;
+    min-height: 45px;
+    float: left;
+    padding: 0;
+    position: initial;
+    left: initial;
+    top: initial;
+    margin-bottom: 0;
+    color: #fff;
+}
+body.page-id-1854 #innercontent #dashboard-content {
+    margin: 0 0 0 200px;
+}
+#dash-breadcrumbs {
+    display: none;
+}
+#dashboard-content .breadcrumbs .crumb {
+	cursor: pointer;
+}
+#dashboard-content .breadcrumbs .nopage {
+	display: none;
+}
+#dashboard-content #timeline .itemfilter .breadcrumbs {
+	padding: 0 0 5px 0;
+	font-size: smaller;
+}
+body.page-id-1854 span.dash-iconset img {
+    height: 20px;
+}
+body.page-id-1854 .dash-iconset {
+    line-height: 25px;
+}
+body.page-id-1854 .dashicon.schoollogo {
+    top: 10px;
+}
+body.page-id-1854 #content {
+    background-color:#fff;
+}
+body.page-id-1854 #sidebar-options {
+    background:#fff;
+}
+#sidebar-options span:not(.down) img, #sidebar-options .sc-icon {
+    height: 20px;
+}
+body.page-id-1854 #page-home {
+    display: block;
+}
+body.page-id-1854 .dashicon.upload {
+    position: relative;
+    top: -7px;  
+}
+body.page-id-1854 .dashicon.upload::after {
+    content: '';
+}
+
+body.page-id-1854 .item .icon.analytics::after {
+    content: "\f238";
+    font-family: 'dashicons';
+    font-size:38px;
+    top: 5px;
+}
+
+body.page-id-1854 #sidebar-options a span.down:: after {
+    content: '';
+
+}
+body.page-id-1854 #sidebar-options a span.down {
+    position: absolute;
+    top: 21px;
+    width: 10px;
+    height: 10px;
+    left: 4px;
+}
+body.page-id-1854 #sidebar-options > a {
+    padding: 15px 15px 15px 60px;
+}
+body.page-id-1854 #sidebar-options span.down img {
+    display: block;
+    transform: rotate(30deg);
+    transition-property: transform;
+    transition-duration: 0.4s;
+}
+body.page-id-1854 #dashboard-tabs a span.support::after, #sidebar-options a span.support::after {
+    content: '';
+}
+body.page-id-1854 #dashboard-tabs a span.events::after, #sidebar-options a span.events::after {
+    content: '';
+}
+body.page-id-1854 #dashboard-tabs a span.videos::after, #sidebar-options a span.videos::after {
+    content: '';
+}
+body.page-id-1854 #dashboard-tabs a span.upload::after, #sidebar-options a span.upload::after {
+    content: '';
+}
+body.page-id-1854 #dashboard-tabs a span.strivu::after, #sidebar-options a span.strivu::after {
+    content: '';
+}
+
+body.page-id-1854 #sidebar-options a span {
+    left: 24px;
+}
+body.page-id-1854 #sidebar-options >a > span {
+    top: 8px;
+}
+body.page-id-1854 #sidebar-options a span.down::after {
+    content: '';
+}
+body.page-id-1854 #sidebar-options a .sc-icon {
+    left: 30px;
+}
+
+body.page-id-1854 #sidebar-options .support img {
+  left: 5px;
+  position: relative;
+  top: -5px;
+}
+body.page-id-1854 #sidebar-options .videos img {
+    position: relative;
+    top: -5px;
+}
+
+body.page-id-1854 #sidebar-options .events img {
+  position: relative;
+  top: -5px;
+  left: 6px;
+}
+
+body.page-id-1854 #sidebar-options .strivu {
+  top: 9px;
+}
+
+body.page-id-1854 #sidebar-options .upload img {
+    top: -4px;
+    left: 5px;
+    position: relative;
+}
+
+body.page-id-1854 #sidebar-options .down.active img {
+    transform: rotate(120deg);
+}
+body.page-id-1854 #dash-login > div {
+    
+    box-sizing: border-box;
+    float: left;
+    height: auto;
+    padding: 40px;
+}
+body.page-id-1854 #dash-login {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+}
+
+body.page-id-1854 .login-pane {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+/*    width: calc(100% - 400px);*/
+    min-width: 260px;
+    flex-grow: 1;
+    background-color:#f6f6f6;
+}
+body.page-id-1854 .side-info {
+  position: relative;
+  background-color: #ffede3;
+  width: 50%;
+  min-width: 500px;
+  max-width: 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+body.page-id-1854 #dash-login .side-info .main-btn{
+    position: absolute;
+    top: 264px;
+    left: 50px;
+    text-transform: uppercase;
+    border-radius:48px;
+    background-color:black;
+    color:white;
+    padding: 8px 24px;
+    font-size:16px;
+}
+body.page-id-1854 #dashboard-content .rollover-help {
+    vertical-align: top;
+    font-size: small;
+    font-family: "Genericons";
+    cursor: help;
+    margin-left: 5px;
+    color: black;
+}
+.side-info h2 {
+    color:#000;
+    font-weight: bold;
+    font-size: 36px;
+    line-height: 1.1;
+    max-width: 80%;
+}
+.side-info ul {
+    color:#fff;
+    font-size: 19px;
+    margin-top: 10px;
+}
+.side-info p {
+    color:#000;
+    margin:20px 0 0 0;
+    font-size: 26px;
+    font-weight: 100;
+    max-width: 80%;
+}
+.side-info .action-btn {
+    background-color: #000;
+    color: white;
+    padding: 8px 22px;
+    border-radius: 50px;
+    text-transform: capitalize;
+}
+.side-info.ui3 .flex-spacer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 20px;
+}
+.side-info.ui3 p, .side-info.ui3 img {
+  margin: 0 auto;
+  font-weight: 600;
+  text-align: center;
+  object-fit: scale-down;
+  max-width: 100%;
+  white-space: nowrap;
+  display: inline-block;
+}
+.side-info.ui3 img.sed-pc {
+  position: relative;
+  left: 6px;
+}
+.side-info.ui3 .flex-spacer  > * {
+  flex-grow: 1;
+  justify-content: center;
+  align-items: center;
+}
+.side-info.ui3 .action-btn {
+    background-color: rgb(122,91,242);
+    padding: 16px 23px;
+    font-weight: 600;
+}
+.side-info.ui3 p, .side-info.ui3 img {
+    margin: 0 auto;
+    font-weight: 500;
+    text-align: center;
+    display: block;
+}
+body.page-id-1854 .side-info.ui3 {
+    background-color: white;
+}
+
+
+body.page-id-1854 #dash-login .center-parent {
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius:5px;
+    box-sizing: border-box;
+    background-color:#fff;
+}
+body.page-id-1854 #dash-login .center-parent > div {
+    width: 100%;
+}
+body.page-id-1854 #logo {
+    
+}
+body.page-id-1854 #dash-login p {
+    padding: 0;
+}
+#dash-login input[type='text'], #dash-login input[type='password'], #dash-login input[type='submit'] {
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom:10px;
+}
+#dash-login input[type="submit"] {
+    cursor: pointer;
+    background-color:#f7550a;
+    color: white;
+    border: none;
+    border-radius:5px;
+    padding:10px;
+}
+#dash-login .login-data label {
+	color: #888;
+	font-size: small;
+}
+
+body.page-id-1854 #content {
+    overflow: visible;
+}
+body.page-id-1854 #dashboard-content .item {
+    width: 99%;
+    box-sizing:border-box;
+    margin: 0.5%;
+    float:left;
+    border: 1px solid gray;
+    border-radius: 10px;
+}
+body.page-id-1854 #dashboard-content  #timeline .item:not(.itemfilter,.load-more-btn) {
+    width: 49%;
+    box-sizing: border-box;
+}
+body.page-id-1854 #page-home.item {
+    border: none;
+}
+body.page-id-1854 #logo {
+    
+}
+#dashboard-content #timeline .item img.wp-post-image{
+    max-width: 100%;
+}
+#dashboard-content .item.load-more-btn {
+    width: 100%;
+}
+body.page-id-1854 #timeline {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+#dashboard-content .item.itemfilter {
+    width: 100%;
+    box-sizing: border-box;
+}
+#dashboard-content #timeline .item:not (.itemfilter){
+    box-sizing: border-box;
+}
+body.page-id-1854 p.copyright {
+    position: absolute;
+    background: none;
+    padding: 5px;
+    bottom:0;
+    font-size:smaller;
+    
+}
+body.page-id-1854 p.login-error {
+    font-size: small;
+}
+body.page-id-1854 .login-nav {
+    font-size:small;
+    cursor:pointer;
+}
+body.page-id-1854 #dashboard-alerts .home-card {
+	width: 98%;
+	font-size: 14px;
+	
+}
+body.page-id-1854 #dashboard-alerts p.icon {
+	font-size: 30px;
+}
+
+body.page-id-1854 #dashboard-alerts .footitle > div {
+	line-height: 1.3;
+}
+
+body.page-id-1854 #dashboard-alerts {
+	margin: 0;
+	padding: 0;
+}
+
+body.page-id-1854 #sidebar-options .strivu img {
+	position: relative;
+	left: 2px;
+	top: -6px;
+}
+
+body.page-id-1854 #dashboard-alerts .home-card {
+
+}
+
+body.page-id-1854 #loginform.adminchoice p {
+	width: 200px;
+	float: left;
+}
+body.page-id-1854 #loginform.adminchoice {
+	width: 60%;
+}
+body.page-id-1854 .mobile-wrapper #content, body.page-id-2912 #content {
+	padding:0; margin:0;
+}
+#archived-videos .video > * {
+	margin-right:10px;
+}
+#archived-videos .video a {
+	cursor: pointer;
+}
+#archived-videos .video {
+	padding:10px;
+}
+
+#dashboard-content .item #upload-meta-save.disabled {
+	background: gray;
+	border-color: gray;
+}
+#upload-progress span.loading-gear.pause {
+	animation-iteration-count:1;
+}
+#upload-progress .options span {
+	cursor: pointer;
+}
+#upload-progress .loading-message {
+	white-space: nowrap;
+}
+.archive.overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0,0,0,0.7);
+	display: none;
+}
+.archive.modalbox {
+	max-width: 400px;
+	height: auto;
+	position: fixed;
+	top: 10%;
+	left: calc(50% - 200px);
+	box-sizing: border-box;
+	background: white;
+	border-radius: 15px;
+	padding: 16px;
+}
+.archive.modalbox h3 {
+	padding: 0;
+}
+.archive.modalbox textarea, .archive.modalbox input[type='text'] {
+	width: 100%;
+}
+.archive.modalbox textarea {
+	height: 100px;
+}
+.archive.modalbox a.action-btn {
+	float: right;
+	padding: 0 10px;
+	cursor: pointer;
+}
+html, body, #content, .mobile-wrapper {
+	height: 100%;
+}
+#dash-login .login-data > p, #dash-login .login-data a {
+	letter-spacing: 1px;
+	margin: 5px 0;
+}
+#login-form input[type='checkbox'] {
+	margin-right: 6px;
+	vertical-align: middle;
+}
+#manage-events .channel-listing {
+	border: 1px solid #aaa;
+	padding: 4px;
+	max-height: 400px;
+	overflow-y: scroll;
+	position: absolute;
+	background-color: white;
+	box-sizing: border-box;
+	text-align: left;
+	border-radius: 5px;
+}
+#manage-events .searchable, #eventform .channel-listing .notfound {
+	padding: 4px;
+}
+#manage-events .channel-listing .searchable:hover {
+	background-color: #eee;
+}
+#manage-events .channel-display {
+	width: max-content;
+	background-color: #eee;
+	padding: 5px;
+	box-sizing: border-box;
+	border-radius: 5px;
+	border: 1px solid #888;
+}
+#manage-events .channel-display .cancel:hover {
+	cursor: pointer;
+	color: #888;
+}
+#manage-events .channel-listing .notfound {
+	line-height: 1;
+	border-top: 1px solid #ddd;
+	margin-top: 3px;
+}
+.notify-line {
+	position: relative;
+	top:-4px;
+	margin-right: 10px;
+}
+
+.archive.overlay .time input[type="number"] {
+  width: 40px;
+}
+
+.archive.overlay .time .label {
+  width: 70px;
+  display: inline-block;
+}
+
+.archive.overlay .time .tag {
+  margin-left: 10px;
+}
+#channelupdateform .checkline input[type='checkbox'] {
+	margin-right: 10px;
+}
+
+#title-area .dash-beta-toggle {
+        color: white;
+        position: relative;
+        top: -10px;
+        padding: 10px;
+}
+
+#title-area .dash-beta-toggle .vidswitch {
+        top: 3px;
+        position: relative;
+}
+
+#title-area .beta-message {
+        padding: 5px;
+}
+.scbd-sess .options img:hover {
+  opacity: 0.5;
+}
+
+body.page-id-1854 #account-details .usercolumn {
+	float: left;
+	margin-right: 50px;
+}
+
+body.page-id-1854 #strivscoreboardpaybug {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.7);
+}
+body.page-id-1854 #strivscoreboardpaybug .img-inset {
+    display: block;
+    max-height: 60%;
+    aspect-ratio: 16/9;
+    margin: 0 auto;
+    position: relative;
+    top: 20%;
+}
+body.page-id-1854 #strivscoreboardpaybug img {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+body.page-id-1854 #strivscoreboardpaybug a.buynow-btn {
+    position: absolute;
+    top: 79%;
+    left: 63%;
+    height: 11%;
+    width: 22%;
+}
+
+	  </style>
+
+
+<style>
+
+.striv-scoring .gauge iframe {
+width: 100%;aspect-ratio: 2;height: auto;
+}
+.striv-scoring .gauge {
+overflow: hidden;
+}
+.striv-scoring .gauge svg {
+position: relative;
+left: 50%;
+transform: translateX(-50%);
+max-width: 100%;
+}
+
+.striv-scoring {
+  display: flex;
+  flex-direction: row;
+  margin-top: 20px;
+  gap: 15px;
+  flex: 1;
+  height: 400px;
+  max-height: 360px;
+  flex-wrap: wrap;
+}
+.striv-scoring .leader-list .page {
+  width: 100%;
+}
+.striv-scoring .breakdown .next, .striv-scoring .breakdown .prev, .striv-scoring .leaderboard .next, .striv-scoring .leaderboard .prev {
+  cursor: pointer;
+  user-select: none;
+}
+.striv-scoring .breakdown .metric-title {
+  padding: 0;
+  font-weight: bold;
+}
+.striv-scoring > div {
+  flex-grow: 1;
+  flex-basis: 0;
+  min-width: 300px;
+}
+.striv-scoring .leaderboard {
+  overflow: hidden;
+  max-height: 500px;
+}
+.striv-scoring .shimmerBG{
+  filter: blur(5px);
+}
+
+/* NEW */
+.striv-scoring-parent {
+  padding-top: 5px;
+  clear: both;
+}
+#dashboard-content .striv-scoring-parent hr {
+  padding-bottom: 10px;
+}
+.striv-scoring-parent .striv-scoring {
+  margin-top: 20px;
+}
+
+
+body.page-id-1854 #dashboard-content .striv-scoring h2 {
+  font-weight: bold;
+  font-size: 1.2em;
+  border-bottom: 1px solid #ddd;
+  padding-right: 10px;
+}
+.team .logo img {
+  width: 23px;
+}
+.team {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin: 0px 10px;
+  font-size: 1.0em;
+  border-bottom: 1px solid #bbb;
+  padding: 10px 0;
+  flex-basis: 0;
+  flex-grow: 1;
+  min-height: 28px;
+  width: calc(100% - 20px);
+}
+.team.first-extra {
+  font-weight: bold;
+  border-bottom: 2px solid #777;
+}
+.team span.teamname {
+  flex-grow: 1;
+  text-overflow: ellipsis;
+  max-height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.position {
+  width: 28px;
+  text-align: center;
+  flex-basis: 28px;
+  min-width: 28px;
+}
+.team .teamname {
+  width: auto;
+}
+.leader-list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  max-height: 82%;
+  justify-content: stretch;
+  align-items: stretch;
+  position: relative;
+}
+.striv-scoring .pager {
+  float: right;
+  font-family: "Courier";
+  font-weight: bold;
+}
+</style>
+<script>
+
+        jQuery(document).ready(function(){
+            jQuery(".login-nav.forgot").on("click", function(){
+                jQuery("#dash-login .login-data").hide();
+                jQuery("#dash-login .forgot-password").show();
+            });
+            jQuery(".login-nav.forgot-login").on("click", function(){
+                jQuery("#dash-login .login-data").show();
+                jQuery("#dash-login .forgot-password").hide();
+            });
+
+			window.getCookie = function(name) {
+				var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+					return (match) ? match[2] : null;
+			}
+
+			var err = "";
+			if ((err = window.getCookie("login_error")) != null && jQuery("p.login-error").length == 0){
+				jQuery("#login-form").prepend("<p class='login-error'>" + unescape(err) + "</p>");
+			} else {
+				jQuery("p.login-error").html(unescape(err));
+			}
+	});
+
+
+jQuery(document).ready(function(e){ 
+	//var home_obj = {name: "", abbr:""};
+	jQuery(".home-channel-search").each((a, b) => {
+		var home_obj = {name: b.dataset.opponentFull, abbr: b.dataset.opponentShort};
+		var default_home_obj = {name: "", abbr:""};
+		if (!b.dataset.opponentFull || !b.dataset.opponentShort){
+			home_obj = default_home_obj;
+		}
+		var parent = jQuery(b);
+		parent.empty();
+		var activity_select = jQuery(parent).parents("form").find(".activity_select");
+		  var arr = new OpponentSelection({opponent_long:"home_full", opponent_short:"home_short", text:"home_select"}, document.getElementById("root-list"), home_obj, activity_select[0] )
+		        for(var i = 0; i < arr.length; i++){
+		        parent.append(arr[i]);
+		  }
+});
+
+jQuery(".away-channel-search").each((a, b) => {
+	var team_obj;
+	if (b.dataset.opponentFull){
+		team_obj = {name: b.dataset.opponentFull, abbr: b.dataset.opponentShort};
+	}
+	var parent = jQuery(b);
+	parent.empty();
+	var activity_select = jQuery(parent).parents("form").find(".activity_select");
+	  var arr = new OpponentSelection({opponent_long:"opponent_full", opponent_short:"opponent_short", text:"opponent_select"}, document.getElementById("root-list"), team_obj, activity_select[0])
+	        for(var i = 0; i < arr.length; i++){
+	        parent.append(arr[i]);
+	  }
+});
+
+
+});
+
+</script>
+
+
+<div id="root-list" style="display:none">
+<a class='searchable' href='#' data-index='adamscentralac' data-abbr='AC'>Adams Central Patriots</a>
+<a class='searchable' href='#' data-index='admADIA' data-abbr='ADI'>ADM Tigers</a>
+<a class='searchable' href='#' data-index='ahstwahia' data-abbr='AHIA'>AHSTW Vikings</a>
+<a class='searchable' href='#' data-index='ainsworthain' data-abbr='AIN'>Ainsworth Bulldogs</a>
+<a class='searchable' href='#' data-index='akronwestfieldakia' data-abbr='AKIA'>Akron-Westfield Westerners</a>
+<a class='searchable' href='#' data-index='allenconsolidatedacs' data-abbr='ACS'>Allen Consolidated Eagles</a>
+<a class='searchable' href='#' data-index='allianceall' data-abbr='ALL'>Alliance Bulldogs</a>
+<a class='searchable' href='#' data-index='almaalma' data-abbr='ALMA'>Alma Cardinals</a>
+<a class='searchable' href='#' data-index='amherstamh' data-abbr='AMH'>Amherst Broncos</a>
+<a class='searchable' href='#' data-index='anselmo-mernaam' data-abbr='AM'>Anselmo-Merna Coyotes</a>
+<a class='searchable' href='#' data-index='ansleylitchfieldanli' data-abbr='ANLI'>Ansley/Litchfield Spartans</a>
+<a class='searchable' href='#' data-index='aquinascatholicaqc' data-abbr='AQC'>Aquinas Catholic Monarchs</a>
+<a class='searchable' href='#' data-index='arapahoearap' data-abbr='ARAP'>Arapahoe Warriors</a>
+<a class='searchable' href='#' data-index='arcadialoupcityalc' data-abbr='ALC'>Arcadia/Loup City Rebels</a>
+<a class='searchable' href='#' data-index='archangelsarch' data-abbr='ARC'>Archangels Defenders</a>
+<a class='searchable' href='#' data-index='archbishopbergancatholicarch' data-abbr='ARCH'>Archbishop Bergan Catholic Knights</a>
+<a class='searchable' href='#' data-index='arlingtonar' data-abbr='AR'>Arlington Eagles</a>
+<a class='searchable' href='#' data-index='arthurcountyacs' data-abbr='ACPS'>Arthur County Wolves</a>
+<a class='searchable' href='#' data-index='ashland-greenwoodagps' data-abbr='AGPS'>Ashland-Greenwood Bluejays</a>
+<a class='searchable' href='#' data-index='atlanticatia' data-abbr='ATIA'>Atlantic Trojans</a>
+<a class='searchable' href='#' data-index='auburnaub' data-abbr='AUB'>Auburn Bulldogs</a>
+<a class='searchable' href='#' data-index='auroraaur' data-abbr='AUR'>Aurora Huskies</a>
+<a class='searchable' href='#' data-index='axtellax' data-abbr='AX'>Axtell Wildcats</a>
+<a class='searchable' href='#' data-index='ballardbbia' data-abbr='BBIA'>Ballard Bombers</a>
+<a class='searchable' href='#' data-index='bancroftrosaliebr' data-abbr='BR'>Bancroft-Rosalie Panthers</a>
+<a class='searchable' href='#' data-index='bannercountybcps' data-abbr='BCPS'>Banner County Wildcats</a>
+<a class='searchable' href='#' data-index='battlecreekbat' data-abbr='BAT'>Battle Creek Braves</a>
+<a class='searchable' href='#' data-index='battlecreekbat' data-abbr='BAT'>Battle Creek Bravettes</a>
+<a class='searchable' href='#' data-index='bayardbay' data-abbr='BAY'>Bayard Tigers</a>
+<a class='searchable' href='#' data-index='beatricebeat' data-abbr='BEAT'>Beatrice Orangemen</a>
+<a class='searchable' href='#' data-index='beatricebeat' data-abbr='BEAT'>Beatrice Lady Orange</a>
+<a class='searchable' href='#' data-index='bellevueeastbe' data-abbr='BE'>Bellevue East Chieftains</a>
+<a class='searchable' href='#' data-index='bellevuewestbw' data-abbr='BW'>Bellevue West Thunderbirds</a>
+<a class='searchable' href='#' data-index='bennettcountybcsd' data-abbr='BNCO'>Bennett County Warriors</a>
+<a class='searchable' href='#' data-index='benningtonben' data-abbr='BEN'>Bennington Badgers</a>
+<a class='searchable' href='#' data-index='bertrandbert' data-abbr='BERT'>Bertrand Vikings</a>
+<a class='searchable' href='#' data-index='bishopheelanbhia' data-abbr='bhia'>Bishop Heelan Crusaders</a>
+<a class='searchable' href='#' data-index='bishopneumannbnhs' data-abbr='BNHS'>Bishop Neumann Cavaliers</a>
+<a class='searchable' href='#' data-index='bishopwalshbwma' data-abbr='bwma'>Bishop Walsh Spartans</a>
+<a class='searchable' href='#' data-index='blairbcs' data-abbr='BCS'>Blair Bears</a>
+<a class='searchable' href='#' data-index='bloomfieldbfcs' data-abbr='BFCS'>Bloomfield Bees</a>
+<a class='searchable' href='#' data-index='bluehillbhcs' data-abbr='BHCS'>Blue Hill Bobcats</a>
+<a class='searchable' href='#' data-index='blueriverbrsb' data-abbr='BRSB'>Blue River Panthers</a>
+<a class='searchable' href='#' data-index='bondurantfarrarbf' data-abbr='BF'>Bondurant-Farrar Bluejays</a>
+<a class='searchable' href='#' data-index='boonecentralbc' data-abbr='BC'>Boone Central Cardinals</a>
+<a class='searchable' href='#' data-index='boydcountybcne' data-abbr='BCNE'>Boyd County Spartans</a>
+<a class='searchable' href='#' data-index='boystownboys' data-abbr='BOYS'>Boys Town Cowboys</a>
+<a class='searchable' href='#' data-index='bradybps' data-abbr='BPS'>Brady Eagles</a>
+<a class='searchable' href='#' data-index='bridgeportbrid' data-abbr='BRID'>Bridgeport Bulldogs</a>
+<a class='searchable' href='#' data-index='brokenbowbbps' data-abbr='BBPS'>Broken Bow Indians</a>
+<a class='searchable' href='#' data-index='bruning-davenportbds' data-abbr='BDPS'>Bruning-Davenport Storm</a>
+<a class='searchable' href='#' data-index='bruning-davenportshickleybds' data-abbr='BDS'>BDS Eagles</a>
+<a class='searchable' href='#' data-index='brushbrco' data-abbr='BRCO'>Brush Beetdiggers</a>
+<a class='searchable' href='#' data-index='buenavistabv' data-abbr='BV'>Buena Vista Bison</a>
+<a class='searchable' href='#' data-index='burwellbur' data-abbr='BUR'>Burwell Longhorns</a>
+<a class='searchable' href='#' data-index='cadillaccdl' data-abbr='CDL'>Cadillac All-Stars</a>
+<a class='searchable' href='#' data-index='cambridgecam' data-abbr='CAM'>Cambridge Trojans</a>
+<a class='searchable' href='#' data-index='carrollkuemperckia' data-abbr='CKIA'>Carroll Kuemper Knights</a>
+<a class='searchable' href='#' data-index='casscass' data-abbr='CASS'>Cass Wildcats</a>
+<a class='searchable' href='#' data-index='cbabrahamlincolnalhs' data-abbr='ALHS'>CB Abraham Lincoln Lynxes</a>
+<a class='searchable' href='#' data-index='ccvccv' data-abbr='CCV'>CCV Diamonds</a>
+<a class='searchable' href='#' data-index='cedarbluffscbps' data-abbr='CBPS'>Cedar Bluffs Wildcats</a>
+<a class='searchable' href='#' data-index='centennialcent' data-abbr='CENT'>Centennial Broncos</a>
+<a class='searchable' href='#' data-index='centralcitycc' data-abbr='CC'>Central City Bison</a>
+<a class='searchable' href='#' data-index='centralvalleycvps' data-abbr='CVPS'>Central Valley Cougars</a>
+<a class='searchable' href='#' data-index='centuracen' data-abbr='CEN'>Centura Centurions</a>
+<a class='searchable' href='#' data-index='chadronchad' data-abbr='CHAD'>Chadron Cardinals</a>
+<a class='searchable' href='#' data-index='chamberswheelercentralcwc' data-abbr='CWC'>Chambers/Wheeler Central Renegades</a>
+<a class='searchable' href='#' data-index='chamberswheelercentralewingcwce' data-abbr='CWCE'>Chambers/Wheeler Central/Ewing Renegades</a>
+<a class='searchable' href='#' data-index='chasecountyccs' data-abbr='CCS'>Chase County Longhorns</a>
+<a class='searchable' href='#' data-index='chevroletclt' data-abbr='CLT'>Chevrolet All-Stars</a>
+<a class='searchable' href='#' data-index='cheylinchks' data-abbr='CHKS'>Cheylin Cougars</a>
+<a class='searchable' href='#' data-index='chicagoprepchip' data-abbr='CHIP'>Chicago Prep Freeze</a>
+<a class='searchable' href='#' data-index='clarindacl' data-abbr='CLAR'>Clarinda Cardinals</a>
+<a class='searchable' href='#' data-index='clarkson-leighcl' data-abbr='CL'>Clarkson-Leigh Patriots</a>
+<a class='searchable' href='#' data-index='clarksonclne' data-abbr='CLNE'>Clarkson Coyotes</a>
+<a class='searchable' href='#' data-index='cody-kilgoreunifiedck' data-abbr='CK'>Cody-Kilgore Unified Cowboys</a>
+<a class='searchable' href='#' data-index='collegeviewacademycva' data-abbr='CVA'>College View Academy Eagles</a>
+<a class='searchable' href='#' data-index='colomecmsd' data-abbr='CMSD'>Colome Cowboys</a>
+<a class='searchable' href='#' data-index='columbuscol' data-abbr='COL'>Columbus Discoverers</a>
+<a class='searchable' href='#' data-index='columbuslakeviewcolv' data-abbr='COLV'>Columbus Lakeview Vikings</a>
+<a class='searchable' href='#' data-index='columbusscotuscentralcatholiccs' data-abbr='CS'>Scotus Central Catholic Shamrocks</a>
+<a class='searchable' href='#' data-index='conestogacps' data-abbr='CPS'>Conestoga Cougars</a>
+<a class='searchable' href='#' data-index='cornerstonechristiancorn' data-abbr='CORN'>Cornerstone Christian Cougars</a>
+<a class='searchable' href='#' data-index='cornerstonecsbs' data-abbr='CSBS'>Cornerstone Sharks</a>
+<a class='searchable' href='#' data-index='cornerstonecstb' data-abbr='CSTB'>Cornerstone Kings</a>
+<a class='searchable' href='#' data-index='cozadcoz' data-abbr='COZ'>Cozad Haymakers</a>
+<a class='searchable' href='#' data-index='crawfordcraw' data-abbr='CRAW'>Crawford Rams</a>
+<a class='searchable' href='#' data-index='creekvalleycree' data-abbr='CREE'>Creek Valley Storm</a>
+<a class='searchable' href='#' data-index='creightoncb' data-abbr='CB'>Creighton Bulldogs</a>
+<a class='searchable' href='#' data-index='creightonpreparatorycrei' data-abbr='CREI'>Creighton Prep Junior Jays</a>
+<a class='searchable' href='#' data-index='crestoncria' data-abbr='CRIA'>Creston Panthers</a>
+<a class='searchable' href='#' data-index='cretecret' data-abbr='CRET'>Crete Cardinals</a>
+<a class='searchable' href='#' data-index='croftoncrof' data-abbr='CROF'>Crofton Warriors</a>
+<a class='searchable' href='#' data-index='crosscountyccc' data-abbr='CCC'>Cross County Cougars</a>
+<a class='searchable' href='#' data-index='dallascentergrimesdcgm' data-abbr='DCGM'>Dallas Center-Grimes Mustangs</a>
+<a class='searchable' href='#' data-index='davidcitydc' data-abbr='DC'>David City Scouts</a>
+<a class='searchable' href='#' data-index='denisondnia' data-abbr='DNIA'>Denison Monarchs</a>
+<a class='searchable' href='#' data-index='deshlerdesh' data-abbr='DESH'>Deshler Dragons</a>
+<a class='searchable' href='#' data-index='diller-odelldo' data-abbr='DO'>Diller-Odell Griffins</a>
+<a class='searchable' href='#' data-index='doniphan-trumbulldt' data-abbr='DT'>Doniphan-Trumbull Cardinals</a>
+<a class='searchable' href='#' data-index='dorchesterdor' data-abbr='DOR'>Dorchester Longhorns</a>
+<a class='searchable' href='#' data-index='douglascountywestdcw' data-abbr='DCW'>Douglas County West Falcons</a>
+<a class='searchable' href='#' data-index='douglasdgwy' data-abbr='DGWY'>Douglas Bearcats</a>
+<a class='searchable' href='#' data-index='duchesneroncallidrcp' data-abbr='DRCP'>Duchesne Roncalli Cardinal Pride</a>
+<a class='searchable' href='#' data-index='dundycounty-strattondc-s' data-abbr='DCS'>Dundy County Stratton Tigers</a>
+<a class='searchable' href='#' data-index='eastbutlereb' data-abbr='EB'>East Butler Tigers</a>
+<a class='searchable' href='#' data-index='eastmillsemia' data-abbr='EMIA'>East Mills Wolverines</a>
+<a class='searchable' href='#' data-index='edgemontedge' data-abbr='EDGE'>Edgemont Moguls</a>
+<a class='searchable' href='#' data-index='elbaelba' data-abbr='ELBA'>Elba Bluejays</a>
+<a class='searchable' href='#' data-index='elginpopejohneppj' data-abbr='EPPJ'>EPPJ Wolfpack</a>
+<a class='searchable' href='#' data-index='elkhornelk' data-abbr='ELK'>Elkhorn Antlers</a>
+<a class='searchable' href='#' data-index='elkhornnorthelkn' data-abbr='ELKN'>Elkhorn North Wolves</a>
+<a class='searchable' href='#' data-index='elkhornsouthelks' data-abbr='ELKS'>Elkhorn South Storm</a>
+<a class='searchable' href='#' data-index='elkhornvalleyevs' data-abbr='EVS'>Elkhorn Valley Falcons</a>
+<a class='searchable' href='#' data-index='elmcreekelm' data-abbr='ELM'>Elm Creek Buffaloes</a>
+<a class='searchable' href='#' data-index='elmwood-murdockelm-m' data-abbr='ELM-M'>Elmwood-Murdock Knights</a>
+<a class='searchable' href='#' data-index='elwoodelw' data-abbr='ELW'>Elwood Pirates</a>
+<a class='searchable' href='#' data-index='emerson-hubbardeh' data-abbr='EH'>Emerson-Hubbard Pirates</a>
+<a class='searchable' href='#' data-index='eustis-farnamef' data-abbr='EF'>Eustis-Farnam Knights</a>
+<a class='searchable' href='#' data-index='ewingewin' data-abbr='EWIN'>Ewing Tigers</a>
+<a class='searchable' href='#' data-index='exeter-milliganem' data-abbr='EM'>Exeter-Milligan Timberwolves</a>
+<a class='searchable' href='#' data-index='exetermilliganfriendemf' data-abbr='EMF'>EMF Bobcats</a>
+<a class='searchable' href='#' data-index='fairburyfps' data-abbr='FPS'>Fairbury Jeffs</a>
+<a class='searchable' href='#' data-index='fallscityfcps' data-abbr='FCPS'>Falls City Tigers</a>
+<a class='searchable' href='#' data-index='fallscitysacredheartfcsh' data-abbr='FCSH'>Falls City Sacred Heart Irish</a>
+<a class='searchable' href='#' data-index='fcemffemf' data-abbr='FEMF'>FCEMF Panthers</a>
+<a class='searchable' href='#' data-index='fillmorecentralfc' data-abbr='FC'>Fillmore Central Panthers</a>
+<a class='searchable' href='#' data-index='fortcalhounfccs' data-abbr='FCCS'>Fort Calhoun Pioneers</a>
+<a class='searchable' href='#' data-index='fortmorgancofmor' data-abbr='FMOR'>Fort Morgan CO Mustangs</a>
+<a class='searchable' href='#' data-index='franklinfran' data-abbr='FRAN'>Franklin Flyers</a>
+<a class='searchable' href='#' data-index='frederickfrco' data-abbr='FRCO'>Frederick Golden Eagles</a>
+<a class='searchable' href='#' data-index='freemanfree' data-abbr='FREE'>Freeman Falcons</a>
+<a class='searchable' href='#' data-index='fremontfrem' data-abbr='FREM'>Fremont Tigers</a>
+<a class='searchable' href='#' data-index='fremontmillsfm' data-abbr='FRML'>Fremont Mills Knights</a>
+<a class='searchable' href='#' data-index='friendfri' data-abbr='FRI'>Friend Bulldogs</a>
+<a class='searchable' href='#' data-index='fullertonfull' data-abbr='FULL'>Fullerton Warriors</a>
+<a class='searchable' href='#' data-index='fusionfus' data-abbr='FUS'>Fusion Youth FB</a>
+<a class='searchable' href='#' data-index='gardencountygard' data-abbr='GARD'>Garden County Eagles</a>
+<a class='searchable' href='#' data-index='geringger' data-abbr='GER'>Gering Bulldogs</a>
+<a class='searchable' href='#' data-index='gibbongibb' data-abbr='GIBB'>Gibbon Buffaloes</a>
+<a class='searchable' href='#' data-index='giltnergilt' data-abbr='GILT'>Giltner Hornets</a>
+<a class='searchable' href='#' data-index='glenwood' data-abbr='GLEN'>Glenwood Rams</a>
+<a class='searchable' href='#' data-index='gmcgmc' data-abbr='GMC'>GMC All-Stars</a>
+<a class='searchable' href='#' data-index='goodlandgdld' data-abbr='GDLD'>Goodland Cowboys</a>
+<a class='searchable' href='#' data-index='gordon-rushvillegr' data-abbr='GR'>Gordon-Rushville Mustangs</a>
+<a class='searchable' href='#' data-index='gothenburggoth' data-abbr='GOTH'>Gothenburg Swedes</a>
+<a class='searchable' href='#' data-index='grandislandcentralcatholicgicc' data-abbr='GICC'>GICC Crusaders</a>
+<a class='searchable' href='#' data-index='grandislandgips' data-abbr='GIPS'>Grand Island Islanders</a>
+<a class='searchable' href='#' data-index='grandislandlutherangilh' data-abbr='GILH'>Lutheran High Lightning</a>
+<a class='searchable' href='#' data-index='grandislandnorthwestginw' data-abbr='GINW'>Grand Island Northwest Vikings</a>
+<a class='searchable' href='#' data-index='gretnaeastgrte' data-abbr='GRTE'>Gretna East Griffins</a>
+<a class='searchable' href='#' data-index='gretnagret' data-abbr='GRET'>Gretna Dragons</a>
+<a class='searchable' href='#' data-index='griswold' data-abbr='GRIS'>Griswold Tigers</a>
+<a class='searchable' href='#' data-index='guardianangelscentralcatholicgacc' data-abbr='GACC'>Guardian Angels Central Catholic Bluejays</a>
+<a class='searchable' href='#' data-index='h&hhhne' data-abbr='HHNE'>H&H Bearcats</a>
+<a class='searchable' href='#' data-index='hachac' data-abbr='HAC'>HAC Liberty Storm</a>
+<a class='searchable' href='#' data-index='halsteadhals' data-abbr='HALS'>Halstead Dragons</a>
+<a class='searchable' href='#' data-index='hamptonhamp' data-abbr='HAMP'>Hampton Hawks</a>
+<a class='searchable' href='#' data-index='harlanhcia' data-abbr='HCIA'>Harlan Cyclones</a>
+<a class='searchable' href='#' data-index='hartington-newcastlehn' data-abbr='HN'>Hartington-Newcastle Wildcats</a>
+<a class='searchable' href='#' data-index='hartingtoncedarcatholichcc' data-abbr='HCC'>Hartington Cedar Catholic Trojans</a>
+<a class='searchable' href='#' data-index='harvardhcu' data-abbr='HCU'>Harvard Cardinals</a>
+<a class='searchable' href='#' data-index='hastingscatholic(st.cecilia)hsc' data-abbr='HSC'>St. Cecilia Bluehawks</a>
+<a class='searchable' href='#' data-index='hastingscatholic(st.cecilia)hsc' data-abbr='HSC'>St. Cecilia Hawkettes</a>
+<a class='searchable' href='#' data-index='hastingshps' data-abbr='HPS'>Hastings Tigers</a>
+<a class='searchable' href='#' data-index='hayscenterhays' data-abbr='HAYS'>Hays Center Cardinals</a>
+<a class='searchable' href='#' data-index='hayspringshsps' data-abbr='HSPS'>Hay Springs Hawks</a>
+<a class='searchable' href='#' data-index='heartlandchristianhc' data-abbr='HC'>Heartland Christian Eagles</a>
+<a class='searchable' href='#' data-index='heartlandhcs' data-abbr='HCS'>Heartland Huskies</a>
+<a class='searchable' href='#' data-index='heartlandlutheranhlhs' data-abbr='HLHS'>Heartland Lutheran Red Hornets</a>
+<a class='searchable' href='#' data-index='hemingfordhem' data-abbr='HEM'>Hemingford Bobcats</a>
+<a class='searchable' href='#' data-index='hersheyher' data-abbr='HER'>Hershey Panthers</a>
+<a class='searchable' href='#' data-index='hesstonhess' data-abbr='HESS'>Hesston Swathers</a>
+<a class='searchable' href='#' data-index='hhcoyoteshhc' data-abbr='HHC'>H&H Coyotes</a>
+<a class='searchable' href='#' data-index='hi-linebullshili' data-abbr='HILI'>Hi-Line Bulls</a>
+<a class='searchable' href='#' data-index='highplainshpc' data-abbr='HPC'>High Plains Storm</a>
+<a class='searchable' href='#' data-index='highway91cyclonesh91c' data-abbr='H91C'>Highway 91 Cyclones</a>
+<a class='searchable' href='#' data-index='highway91hwy' data-abbr='HWY'>Highway 91 Cyclones</a>
+<a class='searchable' href='#' data-index='hillsborohill' data-abbr='HILL'>Hillsboro Trojans</a>
+<a class='searchable' href='#' data-index='hitchcockcountyhc' data-abbr='HCF'>Hitchcock County Falcons</a>
+<a class='searchable' href='#' data-index='holdregehold' data-abbr='HOLD'>Holdrege Dusters</a>
+<a class='searchable' href='#' data-index='homerhom' data-abbr='HOM'>Homer Knights</a>
+<a class='searchable' href='#' data-index='homerhom' data-abbr='HOM'>Homer Lady Knights</a>
+<a class='searchable' href='#' data-index='howells-dodgehd' data-abbr='HD'>Howells-Dodge Jaguars</a>
+<a class='searchable' href='#' data-index='humboldt-tablerock-steinauerhtrs' data-abbr='HTRS'>HTRS Titans</a>
+<a class='searchable' href='#' data-index='humphreyhum' data-abbr='HLHF'>Humphrey Bulldogs</a>
+<a class='searchable' href='#' data-index='humphreyst.francishsf' data-abbr='HSF'>Humphrey St. Francis Flyers</a>
+<a class='searchable' href='#' data-index='huntingtonprephptn' data-abbr='HPTN'>Huntington Prep Irish</a>
+<a class='searchable' href='#' data-index='hyannishyan' data-abbr='HYAN'>Hyannis Longhorns</a>
+<a class='searchable' href='#' data-index='hyundaihyu' data-abbr='hyu'>Hyundai All-Stars</a>
+<a class='searchable' href='#' data-index='ikm-manningikmm' data-abbr='IKMM'>IKM-Manning Wolves</a>
+<a class='searchable' href='#' data-index='indianolaicsd' data-abbr='ICSD'>Indianola Indians</a>
+<a class='searchable' href='#' data-index='johnsonbrockjb' data-abbr='JB'>Johnson Brock Eagles</a>
+<a class='searchable' href='#' data-index='johnsoncountycentraljcc' data-abbr='JCC'>Johnson County Central Thunderbirds</a>
+<a class='searchable' href='#' data-index='kearneycatholickchs' data-abbr='KCHS'>Kearney Catholic Stars</a>
+<a class='searchable' href='#' data-index='kearneykhs' data-abbr='KHS'>Kearney Bearcats</a>
+<a class='searchable' href='#' data-index='kenesawken' data-abbr='KEN'>Kenesaw Blue Devils</a>
+<a class='searchable' href='#' data-index='kimballkim' data-abbr='KIM'>Kimball Longhorns</a>
+<a class='searchable' href='#' data-index='kleinkltx' data-abbr='KLTX'>Klein BearKats</a>
+<a class='searchable' href='#' data-index='larnedlarn' data-abbr='LARN'>Larned Indians</a>
+<a class='searchable' href='#' data-index='laurel-concordcoleridgelccs' data-abbr='LCCS'>Laurel-Concord Coleridge Bears</a>
+<a class='searchable' href='#' data-index='lawrence-nelsonln' data-abbr='LN'>Lawrence-Nelson Raiders</a>
+<a class='searchable' href='#' data-index='leessummitwestlsw' data-abbr='LEES'>Lee's Summit West Titans</a>
+<a class='searchable' href='#' data-index='lemarslmia' data-abbr='LMIA'>Le Mars Bulldogs</a>
+<a class='searchable' href='#' data-index='lewiscentrallct' data-abbr='LCT'>Lewis Central Titans</a>
+<a class='searchable' href='#' data-index='lewistonconsolidatedlew' data-abbr='LEW'>Lewiston Consolidated Tigers</a>
+<a class='searchable' href='#' data-index='lexingtonlex' data-abbr='LEX'>Lexington Minutemen</a>
+<a class='searchable' href='#' data-index='lexingtonlex' data-abbr='LEX'>Lexington Minutemaids</a>
+<a class='searchable' href='#' data-index='leytonley' data-abbr='LEY'>Leyton Warriors</a>
+<a class='searchable' href='#' data-index='lincolnchristianlc' data-abbr='LC'>Lincoln Christian Crusaders</a>
+<a class='searchable' href='#' data-index='lincolneastle' data-abbr='LE'>Lincoln East Spartans</a>
+<a class='searchable' href='#' data-index='lincolnlh' data-abbr='LH'>Lincoln Links</a>
+<a class='searchable' href='#' data-index='lincolnlutheranll' data-abbr='LL'>Lincoln Lutheran Warriors</a>
+<a class='searchable' href='#' data-index='lincolnnortheastlne' data-abbr='LNE'>Lincoln Northeast Rockets</a>
+<a class='searchable' href='#' data-index='lincolnnorthstarlns' data-abbr='LNS'>Lincoln North Star Navigators</a>
+<a class='searchable' href='#' data-index='lincolnnorthwestlnw' data-abbr='LNW'>Lincoln Northwest Falcons</a>
+<a class='searchable' href='#' data-index='lincolnpiusxpius' data-abbr='PIUS'>Lincoln Pius X Thunderbolts</a>
+<a class='searchable' href='#' data-index='lincolnsoutheastlse' data-abbr='LSE'>Lincoln Southeast Knights</a>
+<a class='searchable' href='#' data-index='lincolnsouthwestlsw' data-abbr='LSW'>Lincoln Southwest Silver Hawks</a>
+<a class='searchable' href='#' data-index='logan-magnolialoia' data-abbr='LOIA'>Logan-Magnolia Panthers</a>
+<a class='searchable' href='#' data-index='loganviewlvps' data-abbr='LVPS'>Logan View Raiders</a>
+<a class='searchable' href='#' data-index='loomisloom' data-abbr='LOOM'>Loomis Wolves</a>
+<a class='searchable' href='#' data-index='louisvillelou' data-abbr='LOU'>Louisville Lions</a>
+<a class='searchable' href='#' data-index='loupcityloup' data-abbr='LOUP'>Loup City Red Raiders</a>
+<a class='searchable' href='#' data-index='lourdescentralcatholiclour' data-abbr='LOUR'>Lourdes Central Catholic Knights</a>
+<a class='searchable' href='#' data-index='lourdescentralcatholiclour' data-abbr='LOUR'>Lourdes Central Catholic Lady Knights</a>
+<a class='searchable' href='#' data-index='lutheranchickfilallcfa' data-abbr='llcfa'>LNK Lutheran Chick-fil-a</a>
+<a class='searchable' href='#' data-index='lutherannortheastlhn' data-abbr='LHN'>Lutheran Northeast Eagles</a>
+<a class='searchable' href='#' data-index='lyons-decaturnortheastldne' data-abbr='LDNE'>Lyons-Decatur Northeast Cougars</a>
+<a class='searchable' href='#' data-index='madisonmad' data-abbr='MAD'>Madison Dragons</a>
+<a class='searchable' href='#' data-index='malcolmmalc' data-abbr='MALC'>Malcolm Clippers</a>
+<a class='searchable' href='#' data-index='maxwellmax' data-abbr='MAX'>Maxwell Wildcats</a>
+<a class='searchable' href='#' data-index='maywood-hayescenterm-hc' data-abbr='MHC'>Maywood/Hayes Center Wolves</a>
+<a class='searchable' href='#' data-index='mccookmck' data-abbr='MCK'>McCook Bison</a>
+<a class='searchable' href='#' data-index='mccooljunctionmcj' data-abbr='MCJ'>McCool Junction Mustangs</a>
+<a class='searchable' href='#' data-index='mcphersoncountympcs' data-abbr='MPCS'>McPherson County Longhorns</a>
+<a class='searchable' href='#' data-index='meadmead' data-abbr='MEAD'>Mead Raiders</a>
+<a class='searchable' href='#' data-index='medicinevalleymv' data-abbr='MV'>Medicine Valley Raiders</a>
+<a class='searchable' href='#' data-index='meridianmps' data-abbr='MPS'>Meridian Mustangs</a>
+<a class='searchable' href='#' data-index='midlandiamdld' data-abbr='MDLD'>Midland IA Eagles</a>
+<a class='searchable' href='#' data-index='milfordmil' data-abbr='MIL'>Milford Eagles</a>
+<a class='searchable' href='#' data-index='millardnorthmn' data-abbr='MN'>Millard North Mustangs</a>
+<a class='searchable' href='#' data-index='millardsouthms' data-abbr='MS'>Millard South Patriots</a>
+<a class='searchable' href='#' data-index='millardwestmw' data-abbr='MW'>Millard West Wildcats</a>
+<a class='searchable' href='#' data-index='minataremin' data-abbr='MIN'>Minatare Indians</a>
+<a class='searchable' href='#' data-index='mindenmind' data-abbr='MIND'>Minden Whippets</a>
+<a class='searchable' href='#' data-index='mitchellmit' data-abbr='MIT'>Mitchell Tigers</a>
+<a class='searchable' href='#' data-index='morrillmorr' data-abbr='MORR'>Morrill Lions</a>
+<a class='searchable' href='#' data-index='mountmichaelbenedictinemmb' data-abbr='MMB'>Mount Michael Benedictine Knights</a>
+<a class='searchable' href='#' data-index='mtzionprepmzp' data-abbr='MZP'>Mt. Zion Prep Warriors</a>
+<a class='searchable' href='#' data-index='mullenmull' data-abbr='MULL'>Mullen Broncos</a>
+<a class='searchable' href='#' data-index='nebraskachristiannc' data-abbr='NC'>Nebraska Christian Eagles</a>
+<a class='searchable' href='#' data-index='nebraskacityncps' data-abbr='NCPS'>Nebraska City Pioneers</a>
+<a class='searchable' href='#' data-index='nebraskalutherannl' data-abbr='NL'>Nebraska Lutheran Knights</a>
+<a class='searchable' href='#' data-index='neligh-oakdaleno' data-abbr='NO'>Neligh-Oakdale Warriors</a>
+<a class='searchable' href='#' data-index='nennen' data-abbr='NEN'>NEN Vipers</a>
+<a class='searchable' href='#' data-index='newmangroveng' data-abbr='NG'>Newman Grove Bluejays</a>
+<a class='searchable' href='#' data-index='newmangrovestedwardpanthers' data-abbr='NGSE'>Newman Grove/St Edward Panthers</a>
+<a class='searchable' href='#' data-index='nickersonnick' data-abbr='NICK'>Nickerson Panthers</a>
+<a class='searchable' href='#' data-index='niobraranio' data-abbr='NV'>Niobrara/Verdigre Cougars</a>
+<a class='searchable' href='#' data-index='norfolkcatholicnck' data-abbr='NCK'>Norfolk Catholic Knights</a>
+<a class='searchable' href='#' data-index='norfolknor' data-abbr='NOR'>Norfolk Panthers</a>
+<a class='searchable' href='#' data-index='norrisnsd' data-abbr='NSD'>Norris Titans</a>
+<a class='searchable' href='#' data-index='northbendcentralnbc' data-abbr='NBC'>North Bend Central Tigers</a>
+<a class='searchable' href='#' data-index='northcentralncen' data-abbr='NCEN'>North Central Knights</a>
+<a class='searchable' href='#' data-index='northernvalleynvks' data-abbr='NVKS'>Northern Valley Huskies</a>
+<a class='searchable' href='#' data-index='northplattenpps' data-abbr='NPPS'>North Platte Bulldogs</a>
+<a class='searchable' href='#' data-index='northplattest.patricksnpsp' data-abbr='NPSP'>North Platte St. Patrick's Irish</a>
+<a class='searchable' href='#' data-index='northplattest.patricksnpsp' data-abbr='NPSP'>North Platte St. Patrick's Lady Irish</a>
+<a class='searchable' href='#' data-index='nortonnort' data-abbr='NORT'>Norton Bluejays</a>
+<a class='searchable' href='#' data-index='norwalknwia' data-abbr='NWIA'>Norwalk Warriors</a>
+<a class='searchable' href='#' data-index='oakland-craigock' data-abbr='OCK'>Oakland-Craig Knights</a>
+<a class='searchable' href='#' data-index='ogallalaoga' data-abbr='OGA'>Ogallala Indians</a>
+<a class='searchable' href='#' data-index='olathenorthonks' data-abbr='ONKS'>Olathe North Eagles</a>
+<a class='searchable' href='#' data-index='olathesouthosks' data-abbr='OSKS'>Olathe South Falcons</a>
+<a class='searchable' href='#' data-index='omahabensonob' data-abbr='OB'>Omaha Benson Bunnies</a>
+<a class='searchable' href='#' data-index='omahabrownell-talbotobt' data-abbr='OBT'>Omaha Brownell-Talbot Raiders</a>
+<a class='searchable' href='#' data-index='omahabryanobhs' data-abbr='OBHS'>Omaha Bryan Bears</a>
+<a class='searchable' href='#' data-index='omahaburkeburk' data-abbr='BURK'>Omaha Burke Bulldogs</a>
+<a class='searchable' href='#' data-index='omahacentraloc' data-abbr='OC'>Omaha Central Eagles</a>
+<a class='searchable' href='#' data-index='omahachristianoca' data-abbr='OCA'>Omaha Christian Eagles</a>
+<a class='searchable' href='#' data-index='omahaconcordiacon' data-abbr='CON'>Omaha Concordia Mustangs</a>
+<a class='searchable' href='#' data-index='omahaduchesneoda' data-abbr='ODA'>Omaha Duchesne Cardinals</a>
+<a class='searchable' href='#' data-index='omahagrosscatholicogc' data-abbr='OGC'>Omaha Gross Catholic Cougars</a>
+<a class='searchable' href='#' data-index='omahamarianom' data-abbr='OM'>Omaha Marian Crusaders</a>
+<a class='searchable' href='#' data-index='omahamercymerc' data-abbr='MERC'>Omaha Mercy Monarchs</a>
+<a class='searchable' href='#' data-index='omahanorthon' data-abbr='ON'>Omaha North Vikings</a>
+<a class='searchable' href='#' data-index='omahanorthwestonw' data-abbr='ONW'>Omaha Northwest Huskies</a>
+<a class='searchable' href='#' data-index='omaharoncallicatholicorc' data-abbr='ORC'>Omaha Roncalli Catholic Crimson Pride</a>
+<a class='searchable' href='#' data-index='omahaskuttcatholicskut' data-abbr='SKUT'>Omaha Skutt Catholic SkyHawks</a>
+<a class='searchable' href='#' data-index='omahasouthos' data-abbr='OS'>Omaha South Packers</a>
+<a class='searchable' href='#' data-index='omahawestsideows' data-abbr='OWS'>Omaha Westside Warriors</a>
+<a class='searchable' href='#' data-index='oneillone' data-abbr='ONE'>O'Neill Eagles</a>
+<a class='searchable' href='#' data-index='ordord' data-abbr='ORD'>Ord Chanticleers</a>
+<a class='searchable' href='#' data-index='osceolahighplainsohps' data-abbr='OHPS'>Osceola-High Plains Stormdogs</a>
+<a class='searchable' href='#' data-index='osceolaosc' data-abbr='OSC'>Osceola Bulldogs</a>
+<a class='searchable' href='#' data-index='osmondocs' data-abbr='OCS'>Osmond Tigers</a>
+<a class='searchable' href='#' data-index='overtonovr' data-abbr='OVR'>Overton Eagles</a>
+<a class='searchable' href='#' data-index='palmerpps' data-abbr='PPS'>Palmer Tigers</a>
+<a class='searchable' href='#' data-index='palmyrapal' data-abbr='PAL'>Palmyra Panthers</a>
+<a class='searchable' href='#' data-index='papillion-lavistaplv' data-abbr='PLV'>Papillion-LaVista Monarchs</a>
+<a class='searchable' href='#' data-index='papillion-lavistasouthplvs' data-abbr='PLVS'>Papillion-LaVista South Titans</a>
+<a class='searchable' href='#' data-index='parkviewchristianpcs' data-abbr='PCS'>Parkview Christian Patriots</a>
+<a class='searchable' href='#' data-index='pawneecitypaw' data-abbr='PAW'>Pawnee City Indians</a>
+<a class='searchable' href='#' data-index='paxtonconsolidatedpax' data-abbr='PAX'>Paxton Tigers</a>
+<a class='searchable' href='#' data-index='pembrokehillphill' data-abbr='phmo'>Pembroke Hill Raiders</a>
+<a class='searchable' href='#' data-index='penderpend' data-abbr='PEND'>Pender Pendragons</a>
+<a class='searchable' href='#' data-index='perkinscountyperk' data-abbr='PERK'>Perkins County Plainsmen</a>
+<a class='searchable' href='#' data-index='piercepier' data-abbr='PIER'>Pierce Bluejays</a>
+<a class='searchable' href='#' data-index='piercepier' data-abbr='PIER'>Pierce Lady Bluejays</a>
+<a class='searchable' href='#' data-index='pinebluffspbwy' data-abbr='PBWY'>Pine Bluffs Hornets</a>
+<a class='searchable' href='#' data-index='plainviewpvps' data-abbr='PVPS'>Plainview Pirates</a>
+<a class='searchable' href='#' data-index='platteviewplat' data-abbr='PLAT'>Platteview Trojans</a>
+<a class='searchable' href='#' data-index='plattsmouthpmcs' data-abbr='PMCS'>Plattsmouth Blue Devils</a>
+<a class='searchable' href='#' data-index='pleasantonplea' data-abbr='PLEA'>Pleasanton Bulldogs</a>
+<a class='searchable' href='#' data-index='polkcountyslammerspc' data-abbr='PC'>Polk County Slammers</a>
+<a class='searchable' href='#' data-index='poncapon' data-abbr='PON'>Ponca Indians</a>
+<a class='searchable' href='#' data-index='potter-dixpd' data-abbr='PD'>Potter-Dix Coyotes</a>
+<a class='searchable' href='#' data-index='ralstonral' data-abbr='RAL'>Ralston Rams</a>
+<a class='searchable' href='#' data-index='randolphrand' data-abbr='RAND'>Randolph Cardinals</a>
+<a class='searchable' href='#' data-index='ravennarav' data-abbr='RAV'>Ravenna Blue Jays</a>
+<a class='searchable' href='#' data-index='raymondcentralrmc' data-abbr='RMC'>Raymond Central Mustangs</a>
+<a class='searchable' href='#' data-index='realsaltlakersl' data-abbr='rsl'>Real Salt Lake Griffins</a>
+<a class='searchable' href='#' data-index='redcloudrccs' data-abbr='RCCS'>Red Cloud Warriors</a>
+<a class='searchable' href='#' data-index='redoakrot' data-abbr='ROT'>Red Oak Tigers</a>
+<a class='searchable' href='#' data-index='riverdaleridgerrco' data-abbr='RRCO'>Riverdale Ridge Ravens</a>
+<a class='searchable' href='#' data-index='riversiderc' data-abbr='RC'>Riverside Chargers</a>
+<a class='searchable' href='#' data-index='riversidersia' data-abbr='RSIA'>Riverside Bulldogs</a>
+<a class='searchable' href='#' data-index='sacredheartsh' data-abbr='SH'>Sacred Heart Knights</a>
+<a class='searchable' href='#' data-index='saintalbertsa' data-abbr='STAL'>Saint Albert Saintes</a>
+<a class='searchable' href='#' data-index='saintalbertsa' data-abbr='SA'>St. Albert Falcons</a>
+<a class='searchable' href='#' data-index='sandhillsthedfordshtf' data-abbr='ST'>Sandhills/Thedford Knights</a>
+<a class='searchable' href='#' data-index='sandhillsvalleyshvy' data-abbr='SHVY'>Sandhills Valley Mavericks</a>
+<a class='searchable' href='#' data-index='sandycreekscps' data-abbr='SCPS'>Sandy Creek Cougars</a>
+<a class='searchable' href='#' data-index='santeesant' data-abbr='SANT'>Santee Warriors</a>
+<a class='searchable' href='#' data-index='schuylersw' data-abbr='SW'>Schuyler Warriors</a>
+<a class='searchable' href='#' data-index='scottsbluffscot' data-abbr='SCOT'>Scottsbluff Bearcats</a>
+<a class='searchable' href='#' data-index='scribner-snyderss' data-abbr='SS'>Scribner-Snyder Trojans</a>
+<a class='searchable' href='#' data-index='sedgwickcountysedg' data-abbr='SEDG'>Sedgwick County Cougars</a>
+<a class='searchable' href='#' data-index='sergeantbluffluton' data-abbr='SBL'>Sergeant Bluff-Luton</a>
+<a class='searchable' href='#' data-index='sewardsew' data-abbr='SEW'>Seward Bluejays</a>
+<a class='searchable' href='#' data-index='shelby-risingcitysrc' data-abbr='SRC'>Shelby-Rising City Huskies</a>
+<a class='searchable' href='#' data-index='sheltonshel' data-abbr='SHEL'>Shelton Bulldogs</a>
+<a class='searchable' href='#' data-index='shenandoahshia' data-abbr='SHIA'>Shenandoah Mustangs</a>
+<a class='searchable' href='#' data-index='shickleybds' data-abbr='BDS'>Shickley Longhorns</a>
+<a class='searchable' href='#' data-index='sidneysid' data-abbr='SID'>Sidney Red Raiders</a>
+<a class='searchable' href='#' data-index='sidneysid' data-abbr='SID'>Sidney Lady Raiders</a>
+<a class='searchable' href='#' data-index='silverlakesilv' data-abbr='SILV'>Silver Lake Mustangs</a>
+<a class='searchable' href='#' data-index='siouxcitynorthscn' data-abbr='SCN'>Sioux City North Stars</a>
+<a class='searchable' href='#' data-index='siouxcitywestscw' data-abbr='SCW'>Sioux City West Wolverines</a>
+<a class='searchable' href='#' data-index='siouxcountyscs' data-abbr='SCS'>Sioux County Warriors</a>
+<a class='searchable' href='#' data-index='smokyvalleysmky' data-abbr='SMKY'>Smoky Valley Vikings</a>
+<a class='searchable' href='#' data-index='sossos' data-abbr='SOS'>SOS Rebels</a>
+<a class='searchable' href='#' data-index='southeastscwy' data-abbr='SCWY'>Southeast Cyclones</a>
+<a class='searchable' href='#' data-index='southernssd' data-abbr='SSD'>Southern Raiders</a>
+<a class='searchable' href='#' data-index='southernvalleysv' data-abbr='SV'>Southern Valley Eagles</a>
+<a class='searchable' href='#' data-index='southloup' data-abbr='SLPS'>South Loup Bobcats</a>
+<a class='searchable' href='#' data-index='southomahaso' data-abbr='so'>SO Jordans Studio</a>
+<a class='searchable' href='#' data-index='southplattespps' data-abbr='SPPS'>South Platte Blue Knights</a>
+<a class='searchable' href='#' data-index='southsiouxcityssc' data-abbr='SSC'>South Sioux City Cardinals</a>
+<a class='searchable' href='#' data-index='southwestswps' data-abbr='SWPS'>Southwest Roughriders</a>
+<a class='searchable' href='#' data-index='spaldingacademyspal' data-abbr='SPAL'>Spalding Academy Shamrocks</a>
+<a class='searchable' href='#' data-index='st.edwardsehs' data-abbr='SEHS'>St. Edward Beavers</a>
+<a class='searchable' href='#' data-index='st.francissfks' data-abbr='SFKS'>St. Francis Indians</a>
+<a class='searchable' href='#' data-index='st.johnstjn' data-abbr='STJN'>St. John Tigers</a>
+<a class='searchable' href='#' data-index='st.maryssms' data-abbr='SMS'>St. Mary's Cardinals</a>
+<a class='searchable' href='#' data-index='st.paulpaul' data-abbr='PAUL'>St. Paul Wildcats</a>
+<a class='searchable' href='#' data-index='standingbearstb' data-abbr='STB'>Standing Bear Grizzlies</a>
+<a class='searchable' href='#' data-index='stantonst' data-abbr='STIA'>Stanton Vikings</a>
+<a class='searchable' href='#' data-index='stantonstan' data-abbr='STAN'>Stanton Mustangs</a>
+<a class='searchable' href='#' data-index='stapletonstap' data-abbr='STAP'>Stapleton Broncos</a>
+<a class='searchable' href='#' data-index='sterlingcostr' data-abbr='STR'>Sterling CO Tigers</a>
+<a class='searchable' href='#' data-index='sterlingster' data-abbr='STER'>Sterling Jets</a>
+<a class='searchable' href='#' data-index='stuartstu' data-abbr='STU'>Stuart Broncos</a>
+<a class='searchable' href='#' data-index='summerlandsuml' data-abbr='SUML'>Summerland Bobcats</a>
+<a class='searchable' href='#' data-index='sumner-eddyville-millersem' data-abbr='SEM'>Sumner-Eddyville-Miller Mustangs</a>
+<a class='searchable' href='#' data-index='sunrisechristiansca' data-abbr='SCA'>Sunrise Christian Buffaloes</a>
+<a class='searchable' href='#' data-index='superiorsup' data-abbr='SUP'>Superior Wildcats</a>
+<a class='searchable' href='#' data-index='sutherlandsSUTH' data-abbr='SUTH'>Sutherland Sailors</a>
+<a class='searchable' href='#' data-index='suttonsutt' data-abbr='SUTT'>Sutton Mustangs</a>
+<a class='searchable' href='#' data-index='suttonsutt' data-abbr='SUTT'>Sutton Fillies</a>
+<a class='searchable' href='#' data-index='syracusesda' data-abbr='SDA'>Syracuse Rockets</a>
+<a class='searchable' href='#' data-index='tcthundertcth' data-abbr='TCTH'>TC Thunder</a>
+<a class='searchable' href='#' data-index='tekamah-hermanth' data-abbr='TH'>Tekamah-Herman Tigers</a>
+<a class='searchable' href='#' data-index='thayercentraltc' data-abbr='TC'>Thayer Central Titans</a>
+<a class='searchable' href='#' data-index='thomasjeffersontj' data-abbr='TJ'>Thomas Jefferson Yellow Jackets</a>
+<a class='searchable' href='#' data-index='thunderridgetrks' data-abbr='TRKS'>Thunder Ridge Longhorns</a>
+<a class='searchable' href='#' data-index='toddcountytcsd' data-abbr='TCSD'>Todd County Falcons</a>
+<a class='searchable' href='#' data-index='torringtonwytorr' data-abbr='TORR'>Torrington WY Trailblazers</a>
+<a class='searchable' href='#' data-index='tournament' data-abbr='TOUR'>Tournament</a>
+<a class='searchable' href='#' data-index='treynrty' data-abbr='TREY'>Treynor Cardinals</a>
+<a class='searchable' href='#' data-index='triangular' data-abbr='TRI'>Triangular</a>
+<a class='searchable' href='#' data-index='tricentertcia' data-abbr='TCIA'>Tri-Center Trojans</a>
+<a class='searchable' href='#' data-index='tricountynortheasttcne' data-abbr='TCNE'>Tri County Northeast Wolfpack</a>
+<a class='searchable' href='#' data-index='tricountytcps' data-abbr='TCPS'>Tri County Trojans</a>
+<a class='searchable' href='#' data-index='twinlouptl' data-abbr='TL'>Twin Loup Wolves</a>
+<a class='searchable' href='#' data-index='twinlouptlp' data-abbr='TLP'>Twin Loup Wolves</a>
+<a class='searchable' href='#' data-index='twinrivertrt' data-abbr='TRT'>Twin River Titans</a>
+<a class='searchable' href='#' data-index='umonhonnationumo' data-abbr='UMO'>Umoâ¿hoâ¿ Nation Chiefs</a>
+<a class='searchable' href='#' data-index='underwooduw' data-abbr='UNWD'>Underwood Eagles</a>
+<a class='searchable' href='#' data-index='urbandaleubia' data-abbr='UBIA'>Urbandale J-Hawks</a>
+<a class='searchable' href='#' data-index='uticabeavercrossingubc' data-abbr='UBC'>UBC Badgers</a>
+<a class='searchable' href='#' data-index='valentineval' data-abbr='VAL'>Valentine Badgers</a>
+<a class='searchable' href='#' data-index='wacowaco' data-abbr='WACO'>Waco Warriors</a>
+<a class='searchable' href='#' data-index='wahoowah' data-abbr='WAH'>Wahoo Warriors</a>
+<a class='searchable' href='#' data-index='wakefieldwake' data-abbr='WAKE'>Wakefield Trojans</a>
+<a class='searchable' href='#' data-index='wallacewall' data-abbr='WALL'>Wallace Wildcats</a>
+<a class='searchable' href='#' data-index='walthillwalt' data-abbr='WALT'>Walthill Bluejays</a>
+<a class='searchable' href='#' data-index='wasatchwaut' data-abbr='WA'>Wasatch Academy Tigers</a>
+<a class='searchable' href='#' data-index='wauneta-palisadew-p' data-abbr='W-P'>Wauneta-Palisade Broncos</a>
+<a class='searchable' href='#' data-index='wausawaus' data-abbr='WAUS'>Wausa Vikings</a>
+<a class='searchable' href='#' data-index='wausawaus' data-abbr='WAUS'>Wausa Lady Vikings</a>
+<a class='searchable' href='#' data-index='waverlywave' data-abbr='WAVE'>Waverly Vikings</a>
+<a class='searchable' href='#' data-index='wayneway' data-abbr='WAY'>Wayne Blue Devils</a>
+<a class='searchable' href='#' data-index='weepingwaterweep' data-abbr='WEEP'>Weeping Water Indians</a>
+<a class='searchable' href='#' data-index='westboydwbps' data-abbr='WBPS'>West Boyd Spartans</a>
+<a class='searchable' href='#' data-index='westholtwhps' data-abbr='WHPS'>West Holt Huskies</a>
+<a class='searchable' href='#' data-index='westmononawmsp' data-abbr='WMSP'>West Monona Spartans</a>
+<a class='searchable' href='#' data-index='westpoint-beemerwp-b' data-abbr='WP-B'>West Point-Beemer Cadets</a>
+<a class='searchable' href='#' data-index='westviewwsvw' data-abbr='WSVW'>Westview Wolverines</a>
+<a class='searchable' href='#' data-index='westwoodwwia' data-abbr='WWIA'>Westwood Rebels</a>
+<a class='searchable' href='#' data-index='wheatlandwhwy' data-abbr='WHWY'>Wheatland Bulldogs</a>
+<a class='searchable' href='#' data-index='wilber-clatoniawc' data-abbr='W-C'>Wilber-Clatonia Wolverines</a>
+<a class='searchable' href='#' data-index='wilcox-hildrethwh' data-abbr='WH'>Wilcox-Hildreth Falcons</a>
+<a class='searchable' href='#' data-index='winnebagowinn' data-abbr='WINN'>Winnebago Indians</a>
+<a class='searchable' href='#' data-index='winnerwnsd' data-abbr='WNSD'>Winner Warriors</a>
+<a class='searchable' href='#' data-index='winsidewsps' data-abbr='WSPS'>Winside Wildcats</a>
+<a class='searchable' href='#' data-index='wintersetwcsd' data-abbr='WCSD'>Winterset Huskies</a>
+<a class='searchable' href='#' data-index='wisner-pilgerwisp' data-abbr='WISP'>Wisner-Pilger Gators</a>
+<a class='searchable' href='#' data-index='wisner-pilgerwisp' data-abbr='WISP'>Wisner-Pilger Lady Gators</a>
+<a class='searchable' href='#' data-index='woodbinewbia' data-abbr='WBIA'>Woodbine Tigers</a>
+<a class='searchable' href='#' data-index='woodburycentralwcia' data-abbr='WCIA'>Woodbury Central Wildcats</a>
+<a class='searchable' href='#' data-index='woodriverwood' data-abbr='WOOD'>Wood River Eagles</a>
+<a class='searchable' href='#' data-index='wraywrco' data-abbr='WRCO'>Wray Eagles</a>
+<a class='searchable' href='#' data-index='wynotynot' data-abbr='YNOT'>Wynot Blue Devils</a>
+<a class='searchable' href='#' data-index='yorkyork' data-abbr='YORK'>York Dukes</a>
+<a class='searchable' href='#' data-index='yumayuma' data-abbr='YUMA'>Yuma Indians</a>
+<a class='searchable' href='#' data-index='yutanmeadutme' data-abbr='UTME'>Yutan/Mead Patriots</a>
+<a class='searchable' href='#' data-index='yutanutan' data-abbr='UTAN'>Yutan Chieftains</a>
+</div>
+
+	<script>
+	(function() {
+		const USE_BETA = false;	var currentTransfer = {};
+	function displayModal(url, time, key, size){
+		var parent = jQuery(".archive.overlay");
+		parent.find(".archive-url").attr("href", url);
+		parent.find(".archive-time").text(time);
+		parent.find("input[type='text'], textarea").val("");
+		parent.find("source").attr("src", url);
+		parent.find("video")[0].load();
+		parent.find(".time .tag").hide();
+		parent.find(".time input[type='number']").val("00");
+		parent.find(".trim-msg").text("This video is not trimmed.");
+		parent.find(".open-trim").text("Trim Video...");
+		parent.show();
+		START_TIME = "";
+		END_TIME = "";
+		IS_TRIMMED = false;
+		CURRENT_DURATION = 0;
+
+		
+		currentTransfer.key = key;
+		currentTransfer.size = size;
+
+		updatePieceCount();
+	}
+	var CURRENT_DURATION = 0;
+	var START_TIME = "";
+	var END_TIME = "";
+	var IS_TRIMMED = false;
+	function trimTimeChange(e){
+		var elems = jQuery(".archive.overlay .time input[type='number']");
+		if (e != null){
+			e.target.value = padTime(e.target.value);
+		}
+		var MAX_TIME = jQuery(".archive.overlay .page.trim video")[0].duration;
+		var startSec = elems[0].value * 3600 + elems[1].value * 60 + elems[2].value * 1;
+		var endSec = elems[3].value * 3600 + elems[4].value * 60 + elems[5].value * 1;
+
+		START_TIME = getTimestampFromSeconds(startSec);
+		END_TIME = getTimestampFromSeconds(endSec);
+		
+
+		CURRENT_DURATION = endSec - startSec;
+		var duration = endSec - startSec;
+		if (duration > 0 && !(startSec < 0 || endSec > MAX_TIME)){
+			setValidTrim(duration);
+			currentTransfer.estimatedSize = (currentTransfer.size * (endSec - startSec) / MAX_TIME);
+		} else {
+			setInvalidTrim();
+		}
+	}
+	function padTime(val){
+		var valStr = "" + val;
+		if (valStr.length < 2){
+			return "0" + valStr;
+		} else {
+			return valStr;
+		}
+	}
+	var VALID_TRIM = false;
+	function setValidTrim(duration){
+		jQuery(".archive-overlay .action-btn.trim").removeClass("invalid");
+		VALID_TRIM = true;
+		var output = getTimestampFromSeconds(duration);
+		jQuery(".archive.overlay .page.trim .duration").text(output);
+	}
+	function getTimestampFromSeconds(duration){
+		var hours = Math.floor(duration / 3600);
+		duration -= hours*3600;
+		var minutes = Math.floor(duration / 60);
+		duration -= minutes * 60;
+		var seconds = Math.floor(duration);
+		return padTime(hours) + ":" + padTime(minutes) + ":" + padTime(seconds);
+	}
+	function updatePieceCount(){
+		var parent= jQuery(".archive.overlay");
+		var size = -1;
+
+		if (IS_TRIMMED && VALID_TRIM){
+			size = currentTransfer.estimatedSize || currentTransfer.size;
+		} else {
+			size = currentTransfer.size;
+		}
+
+		if (size < 5200000000){
+                        parent.find(".overflow-line").hide();
+                } else {
+                        var count = Math.ceil(size / 5200000000);
+                        currentTransfer.pieces = count;
+                        parent.find(".overflow-line").show();
+                        parent.find(".overflow-count").text(count);
+                }
+	}
+	function setInvalidTrim(){
+		jQuery(".archive-overlay .action-btn.trim").addClass("invalid");
+		VALID_TRIM = false;
+		jQuery(".archive.overlay .page.trim .duration").text("invalid");
+	}
+	function hideModal(){
+		jQuery(".archive.overlay").hide();
+		jQuery(".archive.overlay .time input[type='number']").val("00");
+		trimTimeChange(null);
+	}
+	function populateArchiving(arr){
+		jQuery(".archive-list").empty();
+		for(var i = 0; i < arr.length; i++){
+			var fname = arr[i].key;
+			var time = fname.split('.')[0].split('_')[0] * 1000;
+			var timestamp = new Date(time);
+
+			let timestr = timestamp.toLocaleDateString() + " " + timestamp.toLocaleTimeString();
+			let url = "https://striv-archiving.s3.amazonaws.com/" + fname;
+			var download = jQuery("<a class='download' target='_blank' href='" + url + "'>Direct Download</a>");
+			var parent = jQuery("<div class='video' data-fname='"+fname+"'></div>");
+			parent.append("<span class='time'>" + timestr + "</span>");
+			parent.append(download);
+
+			
+
+			if (arr[i].length){
+				var stamp =getTimestampFromSeconds(arr[i].length);	
+				parent.append("<span class='duration'>(" + stamp + ")</span>");
+			}
+			jQuery(".archive-list").append(parent);
+
+		}
+		jQuery("a.archive-tag").text("Archive (" + arr.length + ")");
+		jQuery(".archive-tag").on("click", DashboardNav.sort );
+		jQuery(".archive-breadcrumb").on("click", DashboardNav.sort);
+
+
+		jQuery(".email-notif-tag").on("click", DashboardNav.sort);
+	jQuery("a.archive-tag,.email-notif-tag").parent().show();	}
+	FineUpload.getArchiving = function(){
+		var cdata = JSON.parse(decodeURIComponent(jQuery("#manage-videos").data("dacast-channels")));
+                var urlComponent = encodeURIComponent(JSON.stringify(cdata.map(x=>x[0])));
+
+                jQuery.ajax("/wp-content/themes/striv/apis/video-upload/get-archived-videos.php?channel_ids=" + urlComponent, {
+                        success: function(data){
+                                var obj = JSON.parse(data);
+                                populateArchiving(obj);
+                                FineUpload.triggerEvent("archive.load", {videos: JSON.parse(data)});
+                        }
+                });
+
+	}
+	jQuery(document).ready(function(){
+		jQuery(".archive-tag").on("click", DashboardNav.sort );
+		jQuery(".email-notif-tag").on("click", DashboardNav.sort);
+
+		jQuery(".archive.overlay, .archive.overlay .action-btn.cancel").on("click", hideModal);
+
+		jQuery(".archive.overlay .time input[type='number']").on("change", function(e){
+			trimTimeChange(e);
+		});
+
+		jQuery(".archive.overlay .page.trim video")[0].addEventListener("loadedmetadata", function(e){
+			jQuery(".archive.overlay .time .tag").show();
+		});
+
+		jQuery(".archive.overlay .time .tag").on("click", function(e){
+			var stamp = getTimestampFromSeconds(jQuery(".archive.overlay .page.trim video")[0].currentTime);
+			var elems = jQuery(this).parents(".time").find("input[type='number']");
+			elems[0].value = stamp.split(":")[0];
+			elems[1].value = stamp.split(":")[1];
+			elems[2].value = stamp.split(":")[2];
+			trimTimeChange(null);
+		});
+
+		jQuery(".archive.overlay .action-btn.open-trim").on("click", function(){
+			if (!IS_TRIMMED){
+				jQuery(".archive.overlay .page.main").hide();
+				jQuery(".archive.overlay .page.trim").show();
+			} else {
+				IS_TRIMMED = false;
+				jQuery(".archive.overlay .trim-msg").text("This video is not trimmed.");
+				jQuery(".archive.overlay .open-trim").text("Trim Video...");
+				updatePieceCount();
+			}
+		});
+
+		function navToMain(){
+			jQuery(".archive.overlay .page.main").show();
+			jQuery(".archive.overlay .page.trim").hide();
+			updatePieceCount();
+		}
+		
+		jQuery(".archive.overlay .action-btn.back").on('click', function(){
+			navToMain();	
+		});
+		jQuery(".archive.overlay .action-btn.trim").on("click", function(){
+			if (VALID_TRIM){
+				IS_TRIMMED = true;
+				navToMain();
+				// do the thing
+				jQuery(".archive.modalbox .trim-msg").text("This video is trimmed from " + START_TIME + " to " + END_TIME);
+				jQuery(".archive.modalbox .open-trim").text("Reset");
+
+			}
+		});
+	        if (!USE_BETA){
+			jQuery(".archive-overlay .trim-line").hide();
+		}	
+		jQuery(".archive.modalbox").on("click", (e) => { e.stopPropagation(); });
+		jQuery(".archive.modalbox .action-btn.transfer").on("click", function(e) {
+			var title = jQuery(".archive.modalbox .title").val();
+			var desc = jQuery(".archive.modalbox .description").val();
+			if (title.length < 1){
+				alert("This video cannot be published without a title.");
+				return;
+			}
+			var meta = {
+                                        "vid-title": title,
+                                        "vid-description": desc,
+                                        "vid-package": document.getElementById("vid-package").value,
+                                        "vid-key": currentTransfer.key,
+                                        "pub-delay": false,
+                                        "pub-time": "07:00 PM",
+                                        "pub-date": "01-01-1970",
+                                        "channel-id": jQuery("#manage-videos").data("channelid"),
+					"size": currentTransfer.size,
+					"vid-archived":1
+			};
+			const url_base = "https://xdf2jin1x1.execute-api.us-east-2.amazonaws.com/";
+			var endpoint = url_base;
+			if (IS_TRIMMED && VALID_TRIM){
+				meta['trim_start'] = START_TIME;
+				meta['trim_end'] = END_TIME;
+				meta['calc_size'] = currentTransfer.estimatedSize;
+				endpoint += "PreProcessVideo";
+			} else if (currentTransfer.pieces && currentTransfer.pieces > 1) {
+				endpoint += "PreProcessVideo";
+			} else {
+				endpoint += "InsertVideoMeta";
+			}
+			jQuery.ajax(endpoint, {method: "POST", data: meta, success: function(e){
+				alert("We are publishing your video. Please check back in a few minutes. ");
+				hideModal();
+			}, error: function(e){
+				alert("We could not publish your video. Please try again later.");
+			}});
+
+		});
+		});
+	})();
+	jQuery(document).ready(function(){
+document.getElementById("channelupdateform").addEventListener("submit", function(e){
+	var checks = document.querySelectorAll("#channelupdateform input[type='checkbox']");
+	var valid = false;
+	for(var i = 0; i < checks.length; i++){
+		if (checks[i].checked){
+			valid = true;
+		}
+	}
+	if (!valid){
+		alert("Check at least one box to submit this update.");
+		return false;
+	}
+});
+	});
+</script>
+
+<style>
+
+body.page-id-1854 #dashboard-content #timeline .item:not(.itemfilter, .load-more-btn) {
+  width: 29%;
+  box-sizing: border-box;
+}
+
+
+@media only screen and (max-width: 1200px) and (min-width: 900px) {
+
+	body.page-id-1854 #dashboard-content #timeline .item:not(.itemfilter, .load-more-btn) {
+	    width: 46%;
+	}
+
+}
+
+@media only screen and (max-width: 900px){
+	body.page-id-1854 #dashboard-content #timeline .item:not(.itemfilter, .load-more-btn) {
+	    width: 96%;
+	}
+
+}
+
+body.page-id-1854 #timeline {
+  width: 96%;
+  padding: 0px 2%;
+}
+
+#dashboard-content #timeline .item img.wp-post-image {
+  max-width: 100%;
+  width: 100%;
+}
+
+body.page-id-1854 #dashboard-content .item {
+  float: left;
+}
+
+#timeline .item iframe {
+  margin-top: 0;
+}
+
+body.page-id-1854 #dashboard-content #timeline .item:not(.itemfilter) {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: none;
+  margin: 1% 2%;
+}
+
+#dashboard-content #timeline .item h4 {
+  font-weight: bold;
+  padding: 0;
+  text-transform: capitalize;
+}
+#dashboard-content #timeline .item:not(:first-child):not(.breadcrumbs) .article-container {
+  padding: 6% 6%;
+}
+
+#social-feed.dashboard .item iframe, #social-feed.dashboard .item object, #social-feed.dashboard .item embed, #social-feed.dashboard .item video, #dashboard-content .item iframe, #dashboard-content .item object, #dashboard-content .item embed, #dashboard-content .item video {
+  max-width: 100% !important;
+}
+
+#timeline .item {
+  height: auto;
+}
+
+#timeline .item img, #timeline .item iframe {
+  object-fit: cover;
+  max-height:250px;
+  width: 100%;
+}
+
+#dashboard-content #timeline .item p, #dashboard-content #timeline .item:not(.itemfilter) div, #dashboard-content #timeline .item .date.single {
+  padding: 5px 0;
+}
+
+#timeline .item .meta {
+	float: none;
+	width: auto;
+	padding: 0 0 15px 0;
+	margin: 0;
+	border-bottom: 1px solid #ccc;
+	font-size: 13px;
+	color: #666;
+	display: block;
+}
+
+
+#timeline .item .readmore {
+  color: black;
+  text-transform: uppercase;
+  font-size: small;
+  font-weight: bold;
+}
+
+body.page-id-1854 .tooltip-striv {
+   z-index: 2000;
+   position: fixed;
+   background: white;
+   padding: 8px 8px;
+   border: 1px solid black;
+   box-shadow: black 0px 0px 7px -4px;
+   border-radius: 6px;
+   max-width: 400px;
+}
+.score-head span.scoresel.active {
+    border-bottom-color: orange;
+    font-weight: bold;
+}
+.score-head span.scoresel {
+    padding: 6px;
+    margin-left: 10px;
+    border-bottom-color: gray;
+    border-bottom-width: 3px;
+    border-bottom-style: solid;
+    cursor: pointer;
+    font-weight: normal;
+    white-space: nowrap;
+    line-height: 26px;
+}
+body.page-id-1854 #dashboard-content .striv-scoring .gauge h2.score-head {
+	border-bottom: none;
+}
+</style>
+
+
+</style>
+			<script>
+(function ($){
+	
+})(jQuery);
+(function ($){
+	var BreadCrumbs = {
+		lookup : [
+			{ rel: "page-home", text: "Home" },
+			{ rel: "support-form", text: "Support", parent: "page-home"},
+			{ rel: "events", text: "Events", parent: "page-home", nopage:true},
+			{ rel: "manage-events", text: "Add/Manage Events", parent: "events"},
+			{ rel: "scores-form", text: "Post a Score", parent: "events"},
+			{ rel: "scoreboard-form", text: "Scoreboard App + RCS", parent: "page-home" },
+			{ rel: "videos", text: "Videos", parent: "page-home", nopage: true},
+			{ rel: "upload-widget", text: "Upload a Video", parent: "videos"},
+			{ rel: "manage-videos", text: "Video Manager", parent: "videos"},
+			{ rel: "dc-analytics", text: "Analytics", parent: "videos"},
+			{ rel: "archived-videos", text:"Archived Videos", parent: "manage-videos"},
+			{ rel: "email-notifications", text: "Email Notifications", parent: "manage-videos"},
+			{ rel: "timeline", text:"Education", parent:"page-home", addClass:['item']},
+			{ rel: "education", text:"Education", parent:"page-home" },
+			{ rel: "settings", text:"Settings", parent: "page-home",nopage:true},
+			{ rel: "cutomize-channel", text: "Customize Channel", parent:"settings"},
+			{ rel: "upcoming-widget", text:"Upcoming Widget", parent:"settings"},
+			{ rel: "stream-config", text:"Stream Config", parent:"settings"},
+			{ rel: "stream-elements", text:"Broadcast Elements", parent: "settings"},
+			{ rel: "account-details", text:"Account Details", parent: "settings"},
+			{ rel: "live-conversion", text:"Activate New Live Player", parent: "settings"},
+			{ rel: "dc-analytics-large", text:"", parent: "dc-analytics"}
+		],
+		locate: function(rel){
+			for(var i = 0; i < BreadCrumbs.lookup.length; i++){
+				if (BreadCrumbs.lookup[i].rel == rel){ return BreadCrumbs.lookup[i]; }
+			}
+			return null;
+		}
+};
+	$(document).ready(function(){
+		$("#dashboard-content .item.custom").each(function(i,el){
+			
+			BreadCrumbs.lookup.push({rel: $(el).attr("id"), text: $(el).find("h2").first().text(), parent: "settings"});
+		});
+		for(var i = 0; i < BreadCrumbs.lookup.length; i++){
+			var look = BreadCrumbs.lookup[i];
+			if (look.nopage === true || look.text == "Home"){
+				continue;
+			}
+			var el;
+			if (look.container){
+				el = $(look.container);
+			} else {
+				el = $("#" + look.rel);
+			}
+
+			// add classes optionally
+			var addClassString = "";
+			if (look.addClass){
+				addClassString = " " + look.addClass.join(" ");
+			}
+
+			var crumb = $("<p class='breadcrumbs"+ addClassString + "'></p>");
+			var path = [];
+
+			var thisCrumb = look;
+			while (thisCrumb.parent){
+				path.push(thisCrumb);
+				thisCrumb = BreadCrumbs.locate(thisCrumb.parent);
+			}
+			path.push(thisCrumb);
+
+			//path.reverse();
+
+			while(path.length != 0){
+				var pop = path.pop();
+
+				var tail = " &gt; ";
+
+				if (path.length == 0){ tail = ""; }
+
+				if (pop.nopage === true){
+					crumb.append("<span class='nopage'>" + pop.text + tail + " </span>");
+				} else {
+
+					var crumbLink = $("<span><a class='crumb' rel='"+pop.rel+"'>" + pop.text + "</a>" + tail + " </span>");
+					(function (rel, linked){
+						linked.click(function(e){
+						e.preventDefault();
+						var sel = $("#sidebar-options a[rel='" + rel + "']");
+						if (sel.length > 0){
+							sel[0].click();
+						}
+						});
+					})(pop.rel, crumbLink);
+					crumb.append(crumbLink);
+				}
+			}
+
+			el.prepend(crumb);
+		}
+	});
+})(jQuery);
+</script>
+<script>
+window._bindStrivTooltip = function(jqelem){
+	jqelem.hover(function(e){ 
+	    var bound = jQuery(this)[0].getBoundingClientRect();
+	    var msg = jQuery(this).attr("striv-title");
+	    var box = jQuery("<div class='tooltip-striv'>" + msg + "</div>");
+	    box.css("left", bound.left);
+	    box.css("top", bound.bottom);
+	    jQuery("body").append(box); box.show(); 
+	}, 
+	    function(){ 
+		   jQuery(".tooltip-striv").hide().remove(); 
+	    }
+	);
+
+};
+
+jQuery(document).ready(function(){
+
+	window._bindStrivTooltip(jQuery(".rollover-help"));
+	(function($){
+				
+	var moveElements = (function($){ 
+		$("#timeline .item").not(".itemfilter, .breadcrumbs").each(function(a,b){
+			var swap = $(b).find("img, iframe").remove();
+			$(b).children().first().before(swap);
+			$(b).find(".info").remove();
+			var container = $("<div class='article-container'></div>");
+			container.append($(b).children().not("img, iframe"));
+			container.find(".meta").remove().appendTo(container);
+			$(b).append(container);
+		});
+	});
+
+	var sortArticles = (function(){
+		var list = jQuery('#timeline .item:not(.itemfilter,.breadcrumbs)');
+
+		var items = list.children;
+		var itemsArr = [];
+		list.each(function(a,b){ itemsArr.push(jQuery(b));});
+
+		itemsArr.sort(function(a, b) {
+		  var adate = a.find(".date").data("stamp");
+		  var bdate = b.find(".date").data("stamp");
+		  return adate == bdate
+		          ? 0
+		          : (adate < bdate ? 1 : -1);
+		});
+		list.remove();
+	
+		for (i = 0; i < itemsArr.length; ++i) {
+		  jQuery("#timeline").append(itemsArr[i]);
+		}
+	});
+
+		$.get("https://striv.education/wp-json/wp/v2/posts/?per_page=100&after=2022-05-20T15%3A03%3A40", {}, (function(a,b){
+
+			var amap = a.map(x=>x.featured_media);
+			$.get("https://striv.education/wp-json/wp/v2/media/?per_page=100", {include:amap.join(",")}, function(z){ 
+
+				var bmap = [].concat.apply([], a.map(x=>x.tags));
+				var tags = [... new Set(bmap)];
+				
+				$.get("https://striv.education/wp-json/wp/v2/tags/?per_page=100", {include:tags.join(",")}, function(y){
+				
+					$.get("https://striv.education/wp-json/wp/v2/users/?per_page=100", {}, function(w){
+					
+					var authorLookup = {};
+					for(var i = 0; i < w.length; i++){
+						authorLookup[w[i].id] = w[i].name;
+					}
+
+
+					var mediaLookup={};
+					for(var i = 0; i < z.length; i++){
+						mediaLookup[z[i].id] = $(z[i].description.rendered).find("img").prop("srcset");
+					}
+					
+					var tagLookup={};
+					for(var i = 0; i < y.length; i++){
+						tagLookup[y[i].id] = y[i];
+					}
+		
+		
+					
+					for(var j = 0; j < a.length; j++){
+						var first = jQuery("#timeline .item:not(.itemfilter):not(.breadcrumbs)").first();
+						var clone = first.clone();
+						if (clone.find(".readmore").length == 0){
+							clone.find(".article-content-gen").after("<div><a class='readmore'>Read more</a></div>");
+						}
+						var e = a[j];
+						clone.find("h4").attr("href", e.link);  //h4 a
+						clone.find("h4").text(e.title.rendered); //h4 a
+						var d = new Date(e.date_gmt + "Z");
+						clone.find(".meta .date").text(d.toLocaleDateString("en-US", { year: 'numeric', month: 'long', day: 'numeric' }));
+						clone.find(".meta .date").data("stamp", d.getTime() / 1000);
+						clone.find(".meta .date").attr("data-stamp", d.getTime()/1000);
+						
+						clone.find("iframe").replaceWith("<img />");
+				
+						clone.find("img").prop("srcset", mediaLookup[e.featured_media]);
+						
+						clone.find(".author").text(authorLookup[e.author]);
+						
+						clone.find("a.action-btn, a.readmore").prop("href", e.link);
+						
+						clone.find(".category-buttons").empty();
+						
+						clone.find(".article-content-gen").html(e.excerpt.rendered);
+						
+						e.tags.forEach(function(a){
+						
+							var tagMarkup = tagLookup[a];
+							
+							clone.find(".category-buttons").append("<a href='"+tagMarkup.link+"' rel='category tag'>"+tagMarkup.name+"</a> ");
+						});
+				
+						first.before(clone);
+		
+		
+					}
+
+					moveElements($);
+					sortArticles();
+					jQuery("#timeline img[src='']:not([srcset]").remove()
+					jQuery("#timeline .item:not(.load-more-btn)").show();
+					});
+				});
+
+			});
+
+
+		}));
+	})(jQuery);
+});
+
+jQuery(document).ready(function(){
+	jQuery("div[style='position: relative; z-index: 99998;']").remove();
+	jQuery("body.page-id-1854 #dashboard-content #timeline .item:not(.itemfilter, .load-more-btn)").each((a, b) => {jQuery(b).find("img").remove().prependTo(b)});
+});
+</script>
+
+<script>
+jQuery(document).ready(function(){
+	jQuery("#scorefeed-clicked").on("click", function(){
+		jQuery("div#scorefeed-gender-prompt").show();
+	});
+	jQuery("div#scorefeed-gender-prompt").on("click", function(){
+		jQuery(this).hide();
+	});
+	jQuery("div#scorefeed-gender-prompt .prompt").on("click", function(){
+		e.stopPropagation();
+	});
+	jQuery("div#scorefeed-gender-prompt .action-btn").on("click", function(e){
+		e.stopPropagation();
+		e.preventDefault();
+		var btn = jQuery(this);
+		var oldtext = btn.text();
+		btn.addClass("clicked").text("Copied");
+		setTimeout(function(){
+			btn.removeClass("clicked").text(oldtext);
+		}, 2000);
+			
+		navigator.clipboard.writeText(jQuery(this).attr("href"));
+	});
+	jQuery("div#scorefeed-gender-prompt .close").on("click", function(){
+		jQuery("div#scorefeed-gender-prompt").hide();
+	});
+});
+
+</script>
+			
+
+		
+<script>
+</script>
+<script>
+
+	(function($){
+		$(document).ready(function(){
+			$(".score-head .scoresel").on("click", function(){
+				if ($(this).hasClass("active")){
+					return; // already selected, don't change
+				}
+				$(".score-head .scoresel").removeClass("active");
+				$(this).addClass("active");
+				StrivScoring.togglePeriod();
+			});
+		});
+		var StrivScoring = {
+		_currentPeriod : "MONTH",
+		togglePeriod: function(){
+			var pagination = $(".striv-scoring .breakdown .pagination");
+			if (StrivScoring._currentPeriod == "MONTH"){
+				StrivScoring.metrics = StrivScoring.yearmetrics;
+				StrivScoring._currentPeriod = "YEAR";
+				window.StrivScoringGauge.setScore("#striv-score-gauge", StrivScoring.schoolyear["Linear365"], 10);
+				
+				while(pagination.find(".clickable").length < StrivScoring.metrics.length){
+					var e = $("<span class='clickable'><span class='viewable'></span></span>");
+					e.on("click", function(){
+						StrivScoring.showMetric($(this).index());
+					});
+					pagination.append(e);
+				}
+
+			} else {
+				StrivScoring.metrics = StrivScoring.monthmetrics;
+				StrivScoring._currentPeriod = "MONTH";
+				window.StrivScoringGauge.setScore("#striv-score-gauge", StrivScoring.school["SCOREover30"], 8);
+
+				while(pagination.find(".clickable").length > StrivScoring.metrics.length){
+					pagination.find(".clickable").last().remove();
+				}
+			}
+
+
+			StrivScoring.showMetric(0);
+		},
+		metrics: null,
+		monthmetrics: [
+	{field: "LIVESCORE", countfield: "LiveMinutes", metricID: "1", name: "Viewing Minutes", max: 1, message: "Message for Viewing Minutes"},
+	{field: "OVERLAYSCORE", countfield: "OverlayUses", metricID: "2", name: "Overlay Use", max:1, message: "Message for using the Scoreboard Overlay"},
+	{field: "VIEWERSCORE", countfield: "MonthViewers", metricID: "3", name: "Viewers", max:1, message: "Message for getting enough viewers!"},
+	{field: "LOGINSCORE", countfield: "LoginCount", metricID: "4", name: "Dashboard Use", max:2, message: "Message for using the dashboard!"},
+	{field: "EVENTSCORE", countfield: "EventCount", metricID: "5", name: "Scheduled Events", max:2,  message: "Message for scheduling enough events"},
+	{field: "RCSSCORE", countfield: "RCSUses", metricID: "6", name: "Remote Scoreboard", max:1, message:"Message for using the RCS app!"}
+		],
+		yearmetrics: [
+	{field: "LIVESCORE", countfield: "LiveMinutes", metricID: "1", name: "Viewing Minutes", max: 1, message: "Message for Viewing Minutes"},
+	{field: "OVERLAYSCORE", countfield: "OverlayUses", metricID: "2", name: "Overlay Use", max:1, message: "Message for using the Scoreboard Overlay"},
+	{field: "VIEWERSCORE", countfield: "YearViewers", metricID: "3", name: "Viewers", max:1, message: "Message for getting enough viewers!"},
+	{field: "LOGINSCORE", countfield: "LoginCount", metricID: "4", name: "Dashboard Use", max:2, message: "Message for using the dashboard!"},
+	{field: "EVENTSCORE", countfield: "EventCount", metricID: "5", name: "Scheduled Events", max:2,  message: "Message for scheduling enough events"},
+	{field: "RCSSCORE", countfield: "RCSUses", metricID: "6", name: "Remote Scoreboard", max:1, message:"Message for using the RCS app!"},
+	{field: "WORKSCORE", countfield: "WorkshopCount", metricID: "13", name: "Attended Workshop or Conference", max:0.5, message:"Message for using the RCS app!"},
+	{field: "CERTSCORE", countfield: "CertificationCount", metricID: "14", name: "Taken Certification", max:0.5, message:"Message for using the RCS app!"},
+	{field: "SALESSCORE", countfield: "AVSalesValue", metricID: "16", name: "AV Sales", max:1, message:"Message for using the RCS app!"},
+	{field: "VODSCORE", countfield: "VODCount", metricID: "17", name: "VOD", max:1, message:"Message for using the RCS app!"},
+	{field: "TRAINSCORE", countfield: "TrainingValue", metricID: "18", name: "Training", max:0.5, message:"Message for using the RCS app!"}
+		],
+		currentMetric : 0,
+		showMetric: function(pos){
+
+			if (StrivScoring.metrics == null){ StrivScoring.metrics = StrivScoring.monthmetrics; }
+			var p = $(".striv-scoring .breakdown");
+			var modular = StrivScoring.metrics.length;
+			StrivScoring.currentMetric = (pos+modular) % modular;
+			var metric = StrivScoring.metrics[StrivScoring.currentMetric];
+			if (StrivScoring.school){
+				//p.find(".scoring").text("Score " + (StrivScoring.school[metric.field]*1).toFixed(2) + " of " + (metric.max * 1).toFixed(2));
+				//p.find(".count").text(" (" + (StrivScoring.school[metric.countfield]*1) + " of " + (metric.defaultMonthCap) + ")");
+				//
+				var earnedPoints = 0;
+				var earnedItems = 0;
+				if (StrivScoring._currentPeriod == "MONTH"){
+					earnedPoints = StrivScoring.school[metric.field] || 0;
+					earnedItems = StrivScoring.school[metric.countfield] || 0;
+				} else {
+					earnedPoints = StrivScoring.schoolyear[metric.field] || 0;
+					earnedItems = StrivScoring.schoolyear[metric.countfield] || 0;
+				}
+				earnedPoints = ((earnedPoints || 0) * 1).toFixed(2);
+
+				p.find(".count .have").text(earnedItems);
+				p.find(".count .goal").text((StrivScoring._currentPeriod == "MONTH" ? metric.defaultMonthCap : metric.defaultYearCap));
+				
+				$(".breakdown .rollover-help").attr("striv-title", "You have earned " + earnedPoints + " of " + (metric.max * 1).toFixed(2) + " points.");
+			} else {
+				p.find(".count .have, .count .goal").text("");
+				p.find(".rollover-help").attr("striv-title", "");
+			}
+			p.find(".metric-title").html(metric.name);
+			p.find(".message").html(metric.message);
+			$(".breakdown .pagination .selected").removeClass("selected");
+			$(".breakdown .pagination .clickable").eq(StrivScoring.currentMetric).addClass("selected");
+		},
+		leaderboard: null, 
+		school: null, 
+		schoolyear: null,
+		onschoolload: function(){
+			$(document).ready(function(){
+			var val = StrivScoring.school["SCOREover30"];
+			var rounded = (val*1).toFixed(1); 
+			$("#page-home .home-card.striv-score").removeClass("shimmerBG");
+
+			window.StrivScoringGauge.setScore("#striv-score-gauge", StrivScoring.school["SCOREover30"], 8);
+			window.StrivScoringGauge.setScore("#page-home .home-card.striv-score svg", StrivScoring.school["SCOREover30"], 8);
+			$(".striv-scoring .gauge").removeClass("shimmerBG");
+			// breakdown > scoring, message
+
+
+			$(".striv-scoring .breakdown .next").on("click", function(){
+				StrivScoring.showMetric(StrivScoring.currentMetric+1);
+			});
+			$(".striv-scoring .breakdown .prev").on("click", function(){
+				StrivScoring.showMetric(StrivScoring.currentMetric-1);
+			});
+			$(".striv-scoring .breakdown").removeClass("shimmerBG");
+			$(".breakdown .pagination .clickable").on("click", function(){
+				StrivScoring.showMetric($(this).index());
+			});
+			StrivScoring.showMetric(0);
+				
+			});
+		},
+		onschoolyearload: function(){
+
+		},
+		onthresholdload: function(){
+			var metrics = StrivScoring.monthmetrics;
+			for(var i = 0; i < metrics.length; i++){
+				for(var j = 0; j < StrivScoring.thresholds.length; j++){
+					var serverThreshold = StrivScoring.thresholds[j];
+					if (serverThreshold.ID == metrics[i].metricID){
+						metrics[i].name = serverThreshold.Name;
+						metrics[i].max = serverThreshold.DefaultValue;
+						metrics[i].defaultMonthCap = serverThreshold.DefaultMonthCap;
+						metrics[i].message = serverThreshold.Description;
+					}
+				}
+			}
+			StrivScoring.showMetric(0);
+
+			metrics = StrivScoring.yearmetrics;
+			for(var i = 0; i < metrics.length; i++){
+				for(var j = 0; j < StrivScoring.thresholds.length; j++){
+					var serverThreshold = StrivScoring.thresholds[j];
+					if (serverThreshold.ID == metrics[i].metricID){
+						metrics[i].name = serverThreshold.Name;
+						metrics[i].max = serverThreshold.DefaultValue;
+						metrics[i].defaultYearCap = serverThreshold.DefaultYearCap;
+						metrics[i].message = serverThreshold.Description;
+					}
+				}
+			}
+		},
+		onleaderload: function(){
+		},
+		onleaderandschoolload: function(){
+			$(document).ready(function(){
+				var teams = StrivScoring.leaderboard;
+				var parent = $(".striv-scoring .leaderboard .leader-list");
+				parent.empty();
+
+				var page = $("<div class='page'>");
+
+				if (StrivScoring.school["rank"] != 1){
+					var teamdom = $("<div class='team first-extra'></div>");
+					teamdom.append("<span class='position'>" + StrivScoring.school.rank + "</span>");
+					teamdom.append("<span class='logo'><img src='/wp-content/uploads/school-logos/Logo-" + StrivScoring.school.Abbreviation  + ".png' /></span>");
+					teamdom.append("<span class='teamname'>" + StrivScoring.school.SchoolName + "</span>");
+					teamdom.append("<span class='score'>" + (StrivScoring.school.SCOREover30*1).toFixed(2) + "</span>");
+
+					page.append(teamdom);
+				}
+
+				for(var i = 0; i < teams.length; i++){
+					
+					var teamdom = $("<div class='team'></div>");
+					teamdom.append("<span class='position'>" + (i+1) + "</span>");
+					teamdom.append("<span class='logo'><img src='/wp-content/uploads/school-logos/Logo-" + teams[i].Abbreviation  + ".png' /></span>");
+					teamdom.append("<span class='teamname'>" + teams[i].SchoolName + "</span>");
+					teamdom.append("<span class='score'>" + (teams[i].SCOREover30*1).toFixed(2) + "</span>");
+					
+					page.append(teamdom);
+					if (i % 5 == 4){
+						parent.append(page);
+						page = $("<div class='page'>");
+					}
+				}
+				parent.append(page);
+
+
+
+
+				var left = 0;
+				$(".striv-scoring .leaderboard").removeClass("shimmerBG");
+
+				$(".striv-scoring .leaderboard .next").on("click", function(){
+
+					var lastChild = $(".leader-list").children().last()[0];
+					var lastChildRight = lastChild.getBoundingClientRect().right; 
+
+					var parentRight = jQuery(".leaderboard")[0].getBoundingClientRect().right;
+
+					
+					if (lastChildRight > parentRight){
+						left -= 100;
+					} else {
+						left = 0;
+					}
+					parent.css("left", left + "%");
+				});
+				$(".striv-scoring .leaderboard .prev").on("click", function(){
+					
+					left += 100;
+					if ( left > 0){ 
+						var lastPageBound = $(".leader-list .page").last()[0].getBoundingClientRect();
+						var pageCount = (parent[0].getBoundingClientRect().right - lastPageBound.right) / lastPageBound.width;
+						left = (100) * pageCount;
+
+						//left = 0; 
+					
+					}
+					parent.css("left", left + "%");
+				});
+			});
+		}
+		};
+		var SCORE_SERVER_URL = "https://ws.striv.tv/points/build-threshold-report.php";
+		$.ajax(SCORE_SERVER_URL, {
+		success: function(f){
+				StrivScoring.leaderboard = JSON.parse(f);
+				StrivScoring.onleaderload();
+				if (StrivScoring.school != null && StrivScoring.leaderboard != null && StrivScoring.schoolyear != null){
+					StrivScoring.onleaderandschoolload();
+				}
+
+			}, error: function(){
+
+			}
+		});
+
+		$.ajax(SCORE_SERVER_URL + "?pid=", {
+			success: function(f){
+				StrivScoring.school = JSON.parse(f);
+				StrivScoring.onschoolload();
+				if (StrivScoring.school != null && StrivScoring.leaderboard != null && StrivScoring.schoolyear != null){
+					StrivScoring.onleaderandschoolload();
+				}
+			}, error: function(){
+
+			}
+		});
+
+		$.ajax("https://ws.striv.tv/points/build-threshold-report-year.php?pid=", {
+			success: function(f){
+				StrivScoring.schoolyear = JSON.parse(f);
+				StrivScoring.onschoolyearload();
+				if (StrivScoring.school != null && StrivScoring.leaderboard != null && StrivScoring.schoolyear != null){
+					StrivScoring.onleaderandschoolload();
+				}
+			}, error: function(){
+				
+			}
+		});
+
+		$.ajax("https://ws.striv.tv/points/get-threshold-report.php", {
+			success: function(f){
+				StrivScoring.thresholds = JSON.parse(f).thresholds;
+				StrivScoring.onthresholdload();
+			}, error: function(){
+
+			}
+		});
+	})(jQuery);
+
+
+</script>
+
+
+<script>
+jQuery(document).ready(function(){
+	jQuery(".manage-scoring-toggler").on("change", function(e){
+		var elements = jQuery(this).parents("form").find(".manage-scoring-toggled");
+		if (jQuery(this).val() != ""){
+			elements.show();
+		} else {
+			elements.hide();
+		}
+	}).trigger("change");
+});
+</script>
+
+<script>
+	jQuery(document).ready(function(){
+	jQuery("#title-area .vidswitch").on("click.vidswitch", function(){
+		jQuery("#title-area .vidswitch").off("click.vidswitch");
+		var currently_beta = window.location.href.indexOf("beta") != -1;
+		if (currently_beta){
+			var url = window.location.href;
+			var repl = url.match(/(\?|&)beta(=[^#&]*)?/)[0];
+	
+			var replaceWith = "";
+			if (repl.charAt(0) == "?"){
+				replaceWith = "?";
+			}
+			var target = url.replace(/(\?|&)beta(=[^#&]*)?/, replaceWith);
+			window.location.href = target;
+		} else {
+			var current = window.location.href;
+			if (current.indexOf("?") == -1 && current.indexOf("#") == -1){
+				window.location.href += "?beta=1";
+			} else if (current.indexOf("?") == -1){
+				window.location.href = current.replace("#", "?beta=1#");
+			} else if (current.indexOf("#") == -1){
+				window.location.href = current.replace("?", "?beta=1&");
+			} else {
+				window.location.href = current.replace("?", "?beta=1&");
+			}
+		}
+	});
+});
+</script>
+
+        	  <style>
+html, body.page-id-1854, .mobile-wrapper, #content {
+	height: 100%;
+}
+</style>
+        <div id="dash-login">
+	    <div class="login-pane">
+                <div id="logo"><a href="#">Striv.tv</a></div>
+                <div class="center-parent">
+                    <div class="login-data" style="">
+                        <form id="login-form" action="https://striv.tv/dashboard/?login=true" method="POST">
+			    			                                <p><label for="username">Email</label></p>
+                            <p><input type="text" name="upload-user" autofocus></p>
+                            <p><label for="password">Password</label></p>
+                            <p><input type="password" name="upload-pass"></p>
+			    <p><input type="submit" value="Log in"></p>
+			    <p>
+                              <input id='remember-me' type='checkbox' name='remember-me' value='1' checked />
+			      <label for='remember-me'>Remember me</label>
+                            </p>
+                        </form>
+			<p style="display: block;font-size: 12px;">Having trouble logging in? <a href="https://striv.tv/cdn-cgi/l/email-protection#e380829186a39097918a95cd9795">Contact Striv Support.</a></p>
+			<a class="login-nav forgot">Forgot your password?</a>
+                    </div>
+
+                    <div class="forgot-password" style="display: none;">
+                        <form action="index.html" method="POST">
+                            <input type='hidden' name="request-reset" value="yes" />
+                            <p><label for="upload-user">Email</label></p>
+                            <input type="text" name="upload-user">
+                            <input type="submit" value="Get Password Reset Link">
+                        </form>
+                        <a class="login-nav forgot-login">Log in</a>
+                    </div>
+		</div>
+		<p class="copyright">&copy;2026 Striv, Inc. All rights reserved.</p>
+	    </div>
+	    <div class="side-info ui3" style="min-height: max-content;">
+
+		<div style="max-width: 1080px; width:100%;margin: 0 auto;height: 100%;">
+				    <div class='flex-spacer'>
+		      <img src="https://striv.tv/wp-content/themes/striv/style/img/dash-sed.png" class='sed-pc' />
+		      <p>Join our community and learn with <br /> broadcasting and digital media educators.</p>
+		      <p><a class='action-btn' href="https://futurereadyeducators.com">Access Community</a></p>
+		      <img src="https://striv.tv/wp-content/themes/striv/style/img/dash-sed-pc.png" />
+		    </div>
+				</div>
+              </div>
+        </div>
+
+
+        	  
+	  <div class="clear"></div> 
+	  	
+	</div> <!-- /#innercontent -->
+	  
+	<div class="clear"></div>  
+
+</div> <!-- /#content -->
+
+  </div> <!-- /.mobile-wrapper -->
+  
+  <div id="preload"></div>
+
+  
+  
+  	<link href="https://striv.tv/wp-content/themes/striv/style/js/jquery-datepicker/css/jquery.datepick.css" rel="stylesheet">
+	<script data-cfasync="false" src="https://striv.tv/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://striv.tv/wp-content/themes/striv/style/js/jquery-datepicker/js/jquery.plugin.min.js"></script>
+	<script src="https://striv.tv/wp-content/themes/striv/style/js/jquery-datepicker/js/jquery.datepick.js"></script>
+	
+	<script>
+		jQuery.noConflict();
+		
+		jQuery(document).ready(function () { 
+			jQuery('input.dashboarddatepicker').datepick({
+				dateFormat: 'mm-dd-yyyy'
+			});
+		});
+	</script>
+  
+  	
+  <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/striv/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script id="wp-dom-ready-js" src="https://striv.tv/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-hooks-js" src="https://striv.tv/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://striv.tv/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="wp-a11y-js" src="https://striv.tv/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="https://striv.tv/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=b1d32e3bcae548735f8a8c723e228edd"></script>
+<script id="gform_gravityforms_theme-js-extra">
+var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"5d98c1d8bf0608886c54f7e753024a1e"},"ajax":{"ajaxurl":"https://striv.tv/wp-admin/admin-ajax.php","ajax_submission_nonce":"908040d264","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"hmr_dev":"","public_path":"https://striv.tv/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"806fe174b7"};
+//# sourceURL=gform_gravityforms_theme-js-extra
+</script>
+<script id="gform_gravityforms_theme-js" defer='defer' src="https://striv.tv/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=a47d2ddc45fa71f5303d9c5936ccd281"></script>
+<script id="adrotate-dyngroup-js" src="https://striv.tv/wp-content/plugins/adrotate-pro/library/jquery.adrotate.dyngroup.js"></script>
+<script id="page-links-to-js" src="https://striv.tv/wp-content/plugins/page-links-to/dist/new-tab.js?ver=3.4.1"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://striv.tv/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://striv.tv/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<!-- AdRotate JS -->
+<script type="text/javascript">
+jQuery(document).ready(function(){if(jQuery.fn.gslider) {
+	jQuery('.g-192').gslider({groupid:192,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-204').gslider({groupid:204,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-206').gslider({groupid:206,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-208').gslider({groupid:208,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-217').gslider({groupid:217,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-218').gslider({groupid:218,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-221').gslider({groupid:221,speed:6000,repeat_impressions:'Y'});
+}});
+</script>
+<!-- /AdRotate JS -->
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon='{"version":"2024.11.0","token":"68326eb2b7a5441b80c1b293249bd6c4","r":1,"spa":2}'></script>
+<!-- striv-redesign -->
+<script src="../redesign/striv-site.js"></script>
+</body>
+</html>

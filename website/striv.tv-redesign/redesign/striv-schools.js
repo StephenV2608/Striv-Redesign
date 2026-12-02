@@ -41,6 +41,7 @@
     hero.id = "sc-hero";
     hero.style.setProperty("--sc-photo", "url('" + IMG + "hero.jpg')");
     hero.innerHTML =
+      '<p class="sc-eyebrow">Schools on Striv</p>' +
       "<h1>Find your school</h1>" +
       '<p class="sc-lede">Watch live games and replays from every school streaming on Striv, free.</p>' +
       '<div class="sc-search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +

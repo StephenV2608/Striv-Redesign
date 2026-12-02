@@ -82,6 +82,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	$is_channel = is_singular( SRD_CHANNEL_TYPE );
 	$is_dash    = is_page( SRD_DASHBOARD_PAGE );
 	$is_schools = is_page( 'schools' );         // the Schools page (/schools/)
+	$is_about   = is_page( 'our-team' );        // About (/our-team/)
+	$is_contact = is_page( 'contact' );         // Contact (/contact/)
+	$is_legal   = is_page( array( 'privacy-policy', 'terms-of-service' ) );   // the two policies
 	$signed_in  = is_user_logged_in();
 
 	// Font + shared site styles (every page). Channel styles load first so the shared ones win.
@@ -92,6 +95,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'srd-site', $assets . 'striv-site.css', array( 'srd-font' ), SRD_VERSION );
 	if ( $is_home ) {
 		wp_enqueue_style( 'srd-home', $assets . 'striv-home.css', array( 'srd-site' ), SRD_VERSION );
+	}
+	if ( $is_contact ) {
+		wp_enqueue_style( 'srd-contact', $assets . 'striv-contact.css', array( 'srd-site' ), SRD_VERSION );
+	}
+	if ( $is_legal ) {
+		wp_enqueue_style( 'srd-legal', $assets . 'striv-legal.css', array( 'srd-site' ), SRD_VERSION );
 	}
 	if ( $is_about ) {
 		wp_enqueue_style( 'srd-about', $assets . 'striv-about.css', array( 'srd-site' ), SRD_VERSION );
@@ -115,6 +124,12 @@ add_action( 'wp_enqueue_scripts', function () {
 				'schedule' => home_url( '/upcoming-events/' ),
 			),
 		) );
+	}
+	if ( $is_contact ) {
+		wp_enqueue_script( 'srd-contact', $assets . 'striv-contact.js', array(), SRD_VERSION, true );
+	}
+	if ( $is_legal ) {
+		wp_enqueue_script( 'srd-legal', $assets . 'striv-legal.js', array(), SRD_VERSION, true );
 	}
 	if ( $is_about ) {
 		wp_enqueue_script( 'srd-about', $assets . 'striv-about.js', array(), SRD_VERSION, true );

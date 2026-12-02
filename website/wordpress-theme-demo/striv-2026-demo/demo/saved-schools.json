@@ -1,5 +1,683 @@
 [
  {
+  "slug": "alma",
+  "name": "Alma Cardinals",
+  "abbr": "ALMA",
+  "logo": "wp-content/uploads/2016/10/Alma-Logo_260x260-copy.png",
+  "cover": "https://striv.tv/wp-content/uploads/2021/12/Striv-cover-Made-with-PosterMyWall-1800x350.jpg",
+  "color1": "#ff0000",
+  "color2": "#ffffff",
+  "website": "http://almacardinals.org/",
+  "facebook": "https://www.facebook.com/almacardinalsorg",
+  "twitter": null,
+  "instagram": "almacardinals",
+  "youtube": "UC2lQTcAxi7h3Yswe3i-I8fA",
+  "streams": [
+   {
+    "name": "Main Gym",
+    "id": "32ce488e-f037-4a78-80ff-5f2ef4477b8b"
+   },
+   {
+    "name": "JV Gym",
+    "id": "b14ef943-6fbb-abb9-c0a4-9dac04f8ae7d"
+   }
+  ],
+  "striv_id": "3954",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "arlington",
+  "name": "Arlington Eagles",
+  "abbr": "AR",
+  "logo": "wp-content/uploads/2018/07/Arlington-Eagles_260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2018/08/Cover-Art.png",
+  "color1": "#660000",
+  "color2": "#ffffff",
+  "website": "http://www.apseagles.org/",
+  "facebook": "https://www.facebook.com/apseagles.org",
+  "twitter": null,
+  "instagram": "arloeaglessport",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "1590767c-bdc8-6154-60ad-d8c98b2b32f9"
+   }
+  ],
+  "striv_id": "4938",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "bergan",
+  "name": "Bergan Catholic Knights",
+  "abbr": "ARCH",
+  "logo": "wp-content/uploads/2020/07/Archbishop-Bergan-Knights.png",
+  "cover": "https://striv.tv/wp-content/uploads/2023/08/Bergan-1-Striv-Header.png",
+  "color1": "#008021",
+  "color2": "#ffbf00",
+  "website": "https://www.berganknights.org/",
+  "facebook": "https://www.facebook.com/berganknights",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Primary Feed",
+    "id": "a16473cd-3ef8-44ba-9b84-f08ed7e3865b"
+   }
+  ],
+  "striv_id": "6125",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "broken-bow",
+  "name": "Broken Bow Indians",
+  "abbr": "BBPS",
+  "logo": "wp-content/uploads/2019/03/BrokenBow-Indians.png",
+  "cover": "https://striv.tv/wp-content/uploads/2021/01/New-BBSN-Holder-1800x350.png",
+  "color1": "#ff0000",
+  "color2": "#ffffff",
+  "website": "https://bbps.org",
+  "facebook": "https://www.facebook.com/Broken%20Bow%20Sports%20Network",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "e7350cc5-6ce6-a395-bd5a-98950645f22e"
+   }
+  ],
+  "striv_id": "5341",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "columbus",
+  "name": "Columbus Discoverers",
+  "abbr": "COL",
+  "logo": "wp-content/uploads/2020/08/Columbus-Discoverers-new-2022-260x260-1.png",
+  "cover": "https://striv.tv/wp-content/uploads/2026/08/Banner26.png",
+  "color1": "#660000",
+  "color2": "#ffffff",
+  "website": "https://www.columbuspublicschools.org/",
+  "facebook": "https://www.facebook.com/ColumbusPublicSchools",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Columbus High School 1",
+    "id": "68f6c428-c77f-80e4-f01d-f0f6fa9b4f8e"
+   },
+   {
+    "name": "Columbus High School 2",
+    "id": "505a59e0-72a9-3b6f-7367-3574d5143814"
+   }
+  ],
+  "striv_id": "6198",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "crete",
+  "name": "Crete Cardinals",
+  "abbr": "CRET",
+  "logo": "wp-content/uploads/2014/07/CreteLogo-260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2021/03/Striv_Banner_OnBlue-Red-1800x350.png",
+  "color1": "#ff0000",
+  "color2": "#0000ff",
+  "website": "http://www.creteschools.com/",
+  "facebook": "https://www.facebook.com/Crete%20Cardinals",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "https:",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "c374831a-d43b-d0ee-f112-991a517fa09e"
+   },
+   {
+    "name": "Stream 2",
+    "id": "fe849a33-b37b-7ff5-7e62-d9a7da933cf8"
+   }
+  ],
+  "striv_id": "2693",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "elmwood-murdock",
+  "name": "Elmwood-Murdock Knights",
+  "abbr": "ELM-M",
+  "logo": "wp-content/uploads/2015/11/EM-Logo-260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/12/front_school-800x350.jpg",
+  "color1": "#808080",
+  "color2": "#1c1c1c",
+  "website": "http://www.emknights.org",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "cdceadc6-1b71-a805-ef63-e2def5211971"
+   }
+  ],
+  "striv_id": "3342",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "emf",
+  "name": "EMF Bobcats",
+  "abbr": "EMF",
+  "logo": "wp-content/uploads/2024/12/EMF-logo.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+  "color1": "#1c1c1c",
+  "color2": "#808080",
+  "website": "",
+  "facebook": "",
+  "twitter": "",
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Friend Site",
+    "id": "699ac81b-d598-5915-534d-b6d89bfd7a8b"
+   },
+   {
+    "name": "Exeter-Millgan Sites",
+    "id": "030d2312-2a2f-5011-2947-e0a48e955be0"
+   }
+  ],
+  "striv_id": "10132",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "freeman",
+  "name": "Freeman Falcons",
+  "abbr": "FREE",
+  "logo": "wp-content/uploads/2015/08/Freeman_Falcons-new-2024.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/11/StrivBannerImageFALCON.png",
+  "color1": "#001166",
+  "color2": "#80bfff",
+  "website": "http://www.freemanpublicschools.org",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "7cc736d2-a09f-9420-91e9-2d2308561ee2"
+   }
+  ],
+  "striv_id": "3224",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "gibbon",
+  "name": "Gibbon Buffaloes",
+  "abbr": "GIBB",
+  "logo": "wp-content/uploads/2020/12/Gibbon-Buffaloes_260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2025/08/STRIV-Gibbon-Sports-Network-Dashboard-3-1800x350.jpg",
+  "color1": "#0000ff",
+  "color2": "#ffffff",
+  "website": "http://www.gibbonpublic.org/page/gsn",
+  "facebook": "https://www.facebook.com/gpsbuffaloes",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "UCiG2GZVEm1vHNP32tty4YPQ",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "0901c201-9005-a8b0-6ac0-2a886a698aba"
+   }
+  ],
+  "striv_id": "6773",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "heartland",
+  "name": "Heartland Huskies",
+  "abbr": "HCS",
+  "logo": "wp-content/uploads/2013/06/Channel-Icons-Heartland-NEW.png",
+  "cover": "https://striv.tv/wp-content/uploads/2017/12/StuRun21-1800x350.jpg",
+  "color1": "#660000",
+  "color2": "#ffffff",
+  "website": "http://www.heartlandschools.org/",
+  "facebook": "https://www.facebook.com/heartlandcommunityschools",
+  "twitter": null,
+  "instagram": "heartlandbeat",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "2711c303-c61c-a046-e397-d5ba06e7f0aa"
+   }
+  ],
+  "striv_id": "17",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "jcc",
+  "name": "JCC Thunderbirds",
+  "abbr": "JCC",
+  "logo": "wp-content/uploads/2015/08/JCC-updated-2018-260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2022/11/jcc-striv-banner-1800x350.jpg",
+  "color1": "#ff0000",
+  "color2": "#b1a87c",
+  "website": "http://www.jccentral.org",
+  "facebook": "https://www.facebook.com/johnsoncountycentral",
+  "twitter": null,
+  "instagram": "jccstriv",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "JCC Striv Main",
+    "id": "4ec933e3-f1f3-8796-9c44-016856143849"
+   },
+   {
+    "name": "JCC Striv",
+    "id": "04c3f5b1-2cb4-bc7d-cf54-28162cb7abce"
+   }
+  ],
+  "striv_id": "3181",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "kearney",
+  "name": "Kearney Bearcats",
+  "abbr": "KHS",
+  "logo": "wp-content/uploads/2016/08/KHS-shadow-260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2023/08/BV-logo-2023.png",
+  "color1": "#0000ff",
+  "color2": "#ffbf00",
+  "website": "https://www.facebook.com/KHSMediaPro",
+  "facebook": "https://www.facebook.com/KearneyHighSchool",
+  "twitter": null,
+  "instagram": "khsmediapro",
+  "youtube": "KHSMediaProduction",
+  "streams": [
+   {
+    "name": "FB - Kearney vs Creighton Prep",
+    "id": "f29a14fc-98c8-dcda-0752-fe20939c797c"
+   },
+   {
+    "name": "KHS Media Pro Stream 2",
+    "id": "8f8ddfbf-4671-deac-e34a-815b1ec15083"
+   }
+  ],
+  "striv_id": "3756",
+  "sponsors": [
+   {
+    "name": "AJdG Solutions",
+    "image": "https://striv.tv/wp-content/uploads/2024/11/Untitled-design-2.png",
+    "link": "https://ajdg.solutions/"
+   }
+  ],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "lakeview",
+  "name": "Lakeview Vikings",
+  "abbr": "COLV",
+  "logo": "wp-content/uploads/2019/04/ColumbusLakeview-Vikings_260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2026/09/IMG_0587-1735x350.jpg",
+  "color1": "#0000ff",
+  "color2": "#808080",
+  "website": "https://www.lakeview.esu7.org/",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "1b6e46d6-df03-3eed-feea-df799dc2e7e2"
+   }
+  ],
+  "striv_id": "5374",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "lincoln-christian",
+  "name": "Lincoln Christian Crusaders",
+  "abbr": "LC",
+  "logo": "wp-content/uploads/2016/10/Lincoln-Christian-2022-LC-260x260-1.png",
+  "cover": "https://striv.tv/wp-content/uploads/2024/02/CSN-Banner-jpg-1800x350.jpg",
+  "color1": "#0000ff",
+  "color2": "#ffffff",
+  "website": "https://lincolnchristian.org/",
+  "facebook": "https://www.facebook.com/lcsnebraska",
+  "twitter": null,
+  "instagram": "lcsne",
+  "youtube": "UCl9i91X_JVOpBRN8sWgSY9A",
+  "streams": [
+   {
+    "name": "Crusader Sports Network Primary Channel",
+    "id": "eab29f7a-04d3-7244-f936-4d27303838a4"
+   },
+   {
+    "name": "",
+    "id": "98f915ad-7c36-2d50-7043-cc90050d8112"
+   }
+  ],
+  "striv_id": "3936",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "mccool-junction",
+  "name": "McCool Junction Mustangs",
+  "abbr": "MCJ",
+  "logo": "wp-content/uploads/2018/07/McCoolJunction-Mustangs_260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+  "color1": "#ffff00",
+  "color2": "#1c1c1c",
+  "website": "http://www.mcjmustangs.org/",
+  "facebook": "https://www.facebook.com/mcjmustangs",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "McCool Junction - Stream 1",
+    "id": "657ee4a6-b29a-34d4-d014-4343ddd19ef1"
+   },
+   {
+    "name": "McCool Junction - Stream 2",
+    "id": "33434147-ca0c-4d52-8b0d-7c549cde5985"
+   }
+  ],
+  "striv_id": "4936",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "milford",
+  "name": "Milford Eagles",
+  "abbr": "MIL",
+  "logo": "wp-content/uploads/2015/08/fd4b80a6-ab12-4c5f-aac9-b657508fb6f1-TICKET.hs_file_upload-Milford-Eagles-New-Logo.png",
+  "cover": "https://striv.tv/wp-content/uploads/2025/10/Latest-1-1800x350.png",
+  "color1": "#9500ff",
+  "color2": "#ffffff",
+  "website": "http://www.milfordpublicschools.org",
+  "facebook": "https://www.facebook.com/milford.eagles",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "UCUF3iCIenyGhhs8Caq48IBA",
+  "streams": [
+   {
+    "name": "LIVE FROM THE NEST",
+    "id": "2affd446-0db6-1ae7-5a32-fc36362ee4e2"
+   },
+   {
+    "name": "",
+    "id": "15dc358a-ce72-c832-258d-fdf83f169178"
+   }
+  ],
+  "striv_id": "3132",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "northwest",
+  "name": "Northwest Vikings",
+  "abbr": "GINW",
+  "logo": "wp-content/uploads/2013/10/Viking.png",
+  "cover": "https://striv.tv/wp-content/uploads/2017/02/Striv-Banner.jpg",
+  "color1": "#b1a87c",
+  "color2": "#1c1c1c",
+  "website": "http://www.ginorthwest.org/",
+  "facebook": "https://www.facebook.com/NorthwestPS",
+  "twitter": null,
+  "instagram": "ginwvikings",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "GINW Stream",
+    "id": "849032c2-b612-2012-1d83-d427335b5403"
+   }
+  ],
+  "striv_id": "2168",
+  "sponsors": [
+   {
+    "name": "eFunds for Schools",
+    "image": "https://striv.tv/wp-content/uploads/2020/08/Asset-6@3x.png",
+    "link": "https://payments.efundsforschools.com/v3/districts/55789/"
+   }
+  ],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "omaha-central",
+  "name": "Omaha Central Eagles",
+  "abbr": "OC",
+  "logo": "wp-content/uploads/2013/12/Channel-Icons-OmahaCentral.png",
+  "cover": "https://striv.tv/wp-content/uploads/2025/12/striv-banner-normal-1800x350.jpg",
+  "color1": "#9500ff",
+  "color2": "#ffffff",
+  "website": "https://www.ops.org/central",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Class A Football: Omaha Central vs Westview",
+    "id": "13c06329-894e-96cf-e36d-17170aa98fd3"
+   },
+   {
+    "name": "No Event Scheduled",
+    "id": "08c0f8c4-29ce-b649-7c88-07309acc524d"
+   }
+  ],
+  "striv_id": "2249",
+  "sponsors": [
+   {
+    "name": "Coca-Cola",
+    "image": "http://mullen.striv.tv/wp-content/uploads/2017/03/Coca-Cola-300x250-Feeling.png",
+    "link": "http://us.coca-cola.com/home/"
+   }
+  ],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "omaha-north",
+  "name": "North Vikings",
+  "abbr": "ON",
+  "logo": "wp-content/uploads/2021/10/Omaha_North_Vikings-260x260-1.png",
+  "cover": "https://striv.tv/wp-content/uploads/2021/10/Strive-Banner-1-2-1800x350.jpg",
+  "color1": "#0000ff",
+  "color2": "#ffbf00",
+  "website": "https://north.ops.org/",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Viking TV",
+    "id": "9e0fdf26-44bd-b880-5d32-7b61e3cc2da4"
+   },
+   {
+    "name": "Stream 2",
+    "id": "87fad440-d6a4-4067-a73f-061aff4b402b"
+   }
+  ],
+  "striv_id": "7903",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "osceola",
+  "name": "Osceola Bulldogs",
+  "abbr": "OSC",
+  "logo": "wp-content/uploads/2013/12/Channel-Icons-Osceola.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+  "color1": "#ff5e00",
+  "color2": "#1c1c1c",
+  "website": "https://www.osceolaschools.org/",
+  "facebook": "https://www.facebook.com/OsceolaBulldogs",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Primary  Stream",
+    "id": "0aede104-aa77-3722-e25a-948e733612f0"
+   },
+   {
+    "name": "Secondary Stream",
+    "id": "51e4d62f-fd5c-ea1d-99ba-c90936ee6e64"
+   }
+  ],
+  "striv_id": "2275",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "silver-lake",
+  "name": "Silver Lake Mustangs",
+  "abbr": "SILV",
+  "logo": "wp-content/uploads/2020/07/SilverLake_Mustangs-260x260-new-2020.png",
+  "cover": "https://striv.tv/wp-content/uploads/2022/08/striv-1640x350.jpg",
+  "color1": "#660000",
+  "color2": "#808080",
+  "website": "https://slmustangs.org/",
+  "facebook": "",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "e0229ea8-91e1-5a02-58c1-e9159f3b2e63"
+   },
+   {
+    "name": "Stream 2",
+    "id": "2d883631-5cdf-3939-d4c2-a45a2cdaa275"
+   }
+  ],
+  "striv_id": "6124",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "striv-sports",
+  "name": "Striv Sports",
+  "abbr": "STRV",
+  "logo": "wp-content/uploads/2020/06/Striv-Sports-Black-orange-260x260-1.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+  "color1": "#f98315",
+  "color2": "#000000",
+  "website": "",
+  "facebook": "https://www.facebook.com/strivsports",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Striv Sports 1",
+    "id": "18b9ee5c-127a-8f65-b26b-05eb3394c989"
+   },
+   {
+    "name": "Striv Sports 2",
+    "id": "f735caa5-d656-023a-17cc-30327496bd32"
+   }
+  ],
+  "striv_id": "6068",
+  "sponsors": [],
+  "plan": "silver",
+  "saved": true
+ },
+ {
+  "slug": "sutton",
+  "name": "Sutton Mustangs/Fillies",
+  "abbr": "SUTT",
+  "logo": "wp-content/uploads/2013/06/Channel-Icons-Sutton.png",
+  "cover": "https://striv.tv/wp-content/uploads/2016/06/Striv-ChannelPage-CoverPhoto-Default-1800x350.png",
+  "color1": "#ff0000",
+  "color2": "#ffffff",
+  "website": "http://www.suttonpublicschool.org/",
+  "facebook": "https://www.facebook.com/SuttonPublicSchools",
+  "twitter": "",
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Sutton Stream",
+    "id": "a3937aa0-9ac5-4b4b-8c1c-b4d579d1dbce"
+   }
+  ],
+  "striv_id": "11",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
+  "slug": "waverly",
+  "name": "Waverly Vikings",
+  "abbr": "WAVE",
+  "logo": "wp-content/uploads/2019/03/WaverlyVikings-260x260-new-2021.png",
+  "cover": "https://striv.tv/wp-content/uploads/2019/11/Striv-Background.png",
+  "color1": "#660000",
+  "color2": "#ffffff",
+  "website": "https://www.district145.org/",
+  "facebook": "https://www.facebook.com/waverlyvikings",
+  "twitter": null,
+  "instagram": "",
+  "youtube": "",
+  "streams": [
+   {
+    "name": "Stream 1",
+    "id": "a139887c-2f33-f4c7-fdf4-f6ddb9791d1f"
+   },
+   {
+    "name": "Stream 2",
+    "id": "da635159-728b-db05-fed9-d614a81c180c"
+   }
+  ],
+  "striv_id": "5338",
+  "sponsors": [],
+  "plan": "",
+  "saved": true
+ },
+ {
   "slug": "york",
   "name": "York Dukes",
   "abbr": "YORK",

@@ -2,6 +2,10 @@
    Adds the BroadcastOps button and a "Switch to classic look" link.
    (Kept in the plugin folder only; build-plugin.py doesn't overwrite it.) */
 (function () {
+	var IMG = (function () {
+		var s = document.currentScript && document.currentScript.src;
+		return s ? s.split('?')[0].replace(/[^\/]*$/, 'img/') : 'img/';
+	})(); // bundled images in assets/img/
 	function init() {
 		if (!document.getElementById('sd-bops')) {
 			// BroadcastOps button, pinned bottom-left. Added to <body> so the dashboard's
@@ -11,7 +15,7 @@
 			b.href = 'https://www.broadcast-ops.com/';
 			b.target = '_blank';
 			b.rel = 'noopener';
-			b.innerHTML = '<img src="https://broadcast-ops.com/favicon.ico" alt=""><span>BroadcastOps</span>';
+			b.innerHTML = '<img src="' + IMG + 'broadcastops-logo.png" alt=""><span>BroadcastOps</span>';
 			document.body.appendChild(b);
 		}
 		if (!document.getElementById('sd-badge')) {
