@@ -6,6 +6,7 @@
 
 ![Status](https://img.shields.io/badge/status-in%20progress-orange)
 ![Platform](https://img.shields.io/badge/platform-WordPress-21759B?logo=wordpress&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-17%2B-000?logo=apple&logoColor=white)
 ![Private](https://img.shields.io/badge/repo-private-555)
 
 </div>
@@ -19,7 +20,7 @@ Every redesign gets its own folder.
 | | Project | What it is | Status |
 |:-:|---|---|:-:|
 | 🌐 | [**Website**](website/) | The striv.tv redesign and the *Striv 2026 Demo* WordPress theme | 🟢 Live on staging |
-| 📱 | iPhone app | *Coming soon* | ⚪ |
+| 📱 | [**iPhone app**](ios-app/) | Native SwiftUI app (v4.0.0): live streams, replays, schedule, game reminders and dark mode, read live from striv.tv | 🟡 Running on device |
 | 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
 
 ---
@@ -37,6 +38,25 @@ The new striv.tv runs as a WordPress theme. Each school manages its own page.
 - 📱 **Mobile-first**: every page fits a phone screen with even margins
 
 **Preview:** [strivrefreshed.wpcomstaging.com](https://strivrefreshed.wpcomstaging.com)
+
+---
+
+## 📱 iPhone app at a glance
+
+A from-scratch replacement for the Striv app on the App Store, built to fix what its reviews complain about.
+
+- 🔎 **Find your school fast**: instant search, and ⭐ star schools to pin them under *My schools*
+- 🔴 **Live now**: cameras that are on air, checked every 90 seconds
+- 🏫 **School pages**: each school's own striv.tv banner, live cameras, replays and upcoming games
+- 📅 **Schedule**: the next two weeks, filter by sport or search by team
+- 🔔 **Game reminders**: a notification 15 minutes before a starred school's games
+- ▶️ **Player**: full screen when you turn the phone, picture-in-picture, AirPlay, replays resume where you left off
+- 🌗 **Light and dark mode**, styled like the redesigned website
+
+Open `ios-app/Striv.xcodeproj` in Xcode and press ⌘R. See [`ios-app/README.md`](ios-app/README.md) for tests, release steps and the on-device checklist.
+
+> [!NOTE]
+> Publishing the update needs the Apple developer account that owns the current Striv app (`com.striv.mobile`).
 
 ---
 
