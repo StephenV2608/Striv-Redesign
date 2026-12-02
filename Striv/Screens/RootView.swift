@@ -1,0 +1,79 @@
+import SwiftUI
+import StrivKit
+
+struct RootView: View {
+    @Environment(FeedStore.self) private var store
+    @Environment(AppNav.self) private var nav
+
+    var body: some View {
+        @Bindable var nav = nav
+        TabView(selection: $nav.tab) {
+            stack { HomeView() }
+                .tabItem { Label("Home", systemImage: "house.fill") }.tag(Tab.home)
+            stack { SchoolsView() }
+                .tabItem { Label("Schools", systemImage: "building.columns.fill") }.tag(Tab.schools)
+            stack { ScheduleView() }
+                .tabItem { Label("Schedule", systemImage: "calendar") }.tag(Tab.schedule)
+        }
+        .tint(Palette.orange)
+        .fullScreenCover(item: $nav.playing) { req in PlayerView(request: req) }
+        .sheet(isPresented: $nav.showMore) { MoreView() }
+    }
+
+    private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        TabStack(content: content())
+    }
+}
+
+/// One tab's navigation stack, with the shared loading/error states, destinations and More button.
+private struct TabStack<Content: View>: View {
+    let content: Content
+    @Environment(FeedStore.self) private var store
+    @Environment(AppNav.self) private var nav
+    @State private var path: [Route] = []
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            Group {
+                if store.status == .error && store.feed == nil {
+                    LoadErrorView()
+                } else if store.feed == nil {
+                    ProgressView("Loading Striv…").font(.inter(15)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    content
+                }
+            }
+            .background(Palette.bg.ignoresSafeArea())
+            .navigationDestination(for: Route.self) { route in
+                switch route {
+                case .school(let slug): ChannelView(slug: slug)
+                case .allVideos(let slug): AllVideosView(slug: slug)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { nav.showMore = true } label: { Image(systemName: "line.3.horizontal") }
+                        .tint(Palette.text)
+                        .accessibilityLabel("More")
+                }
+            }
+        }
+        .onAppear {
+            if let slug = nav.debugSchool { path = [.school(slug)]; nav.debugSchool = nil }
+        }
+    }
+}
+
+/// Small "offline" note shown above content when striv.tv couldn't be reached.
+struct OfflineBanner: View {
+    @Environment(FeedStore.self) private var store
+    var body: some View {
+        if store.status == .offline {
+            Label("Offline — showing saved info", systemImage: "wifi.slash")
+                .font(.inter(13, .semibold)).foregroundStyle(Palette.muted)
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(Capsule().fill(Palette.chip))
+                .frame(maxWidth: .infinity)
+        }
+    }
+}

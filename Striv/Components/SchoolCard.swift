@@ -29,11 +29,21 @@ struct SchoolCard: View {
                 .frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
             HStack(spacing: 6) {
                 if isLive { LiveBadge() }
-                Text(school.videos.isEmpty ? "Channel" : "\(school.videos.count) videos")
+                Text(videoCountLabel(school.videos.count))
                     .font(.inter(12, .semibold)).foregroundStyle(Palette.muted)
             }
         }
         .padding(14)
         .strivCard(radius: 18)
+    }
+}
+
+/// "40+ videos" when we hit the 40-video cap (striv.tv may have more).
+func videoCountLabel(_ n: Int) -> String {
+    switch n {
+    case 0: "Channel"
+    case 1: "1 video"
+    case StrivKit.maxVideosPerSchool...: "\(n)+ videos"
+    default: "\(n) videos"
     }
 }

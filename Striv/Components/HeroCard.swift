@@ -21,6 +21,7 @@ struct HeroCard<Content: View>: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.08), lineWidth: 1))
             .environment(\.colorScheme, .dark)
     }
 }

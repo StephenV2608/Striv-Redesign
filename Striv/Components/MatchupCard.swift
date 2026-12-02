@@ -7,29 +7,26 @@ struct MatchupCard: View {
     var showDay = false
 
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 8) {
-                if !event.awayName.isEmpty {
-                    team(event.awayName, logo: event.awayLogo)
-                    Text("at").font(.inter(12, .semibold)).foregroundStyle(Palette.muted).padding(.leading, 4)
-                }
-                if !event.homeName.isEmpty {
-                    team(event.homeName, logo: event.homeLogo)
-                } else if event.awayName.isEmpty {
-                    Text(event.title).font(.outfit(16, .bold)).foregroundStyle(Palette.text)
-                }
-            }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(sportLine).font(.inter(12, .semibold)).foregroundStyle(Palette.muted).lineLimit(1)
+                Spacer(minLength: 8)
                 if let start = event.start {
                     Text(showDay ? Formatting.when(start) : Formatting.time(start))
-                        .font(.inter(14, .bold)).foregroundStyle(Palette.orangeText).multilineTextAlignment(.trailing)
+                        .font(.inter(14, .bold)).foregroundStyle(Palette.orangeText).lineLimit(1)
                 }
-                Text(sportLine).font(.inter(12, .semibold)).foregroundStyle(Palette.muted).multilineTextAlignment(.trailing)
+            }
+            if !event.awayName.isEmpty {
+                team(event.awayName, logo: event.awayLogo, suffix: event.homeName.isEmpty ? nil : "at")
+            }
+            if !event.homeName.isEmpty {
+                team(event.homeName, logo: event.homeLogo, suffix: nil)
+            } else if event.awayName.isEmpty {
+                Text(event.title).font(.outfit(16, .bold)).foregroundStyle(Palette.text)
             }
         }
         .padding(14)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .strivCard(radius: 18)
         .accessibilityElement(children: .combine)
     }
@@ -39,10 +36,11 @@ struct MatchupCard: View {
         return g.isEmpty ? event.sport : "\(g) \(event.sport)"
     }
 
-    func team(_ name: String, logo: String) -> some View {
+    func team(_ name: String, logo: String, suffix: String?) -> some View {
         HStack(spacing: 10) {
             LogoRing(url: logo, color: SchoolColors.shared.color(logoURL: logo, fallbackSlug: event.school), size: 34, name: name)
             Text(name).font(.inter(15, .semibold)).foregroundStyle(Palette.text).lineLimit(1)
+            if let suffix { Text(suffix).font(.inter(13)).foregroundStyle(Palette.muted) }
         }
     }
 }
