@@ -8,6 +8,12 @@
    Uses school-colors.js for the school colors.
    ====================================================================== */
 (function () {
+  // Bundled images: the img/ folder next to this script (works in the downloaded
+  // site, the Striv 2026 theme and the Striv Redesign plugin).
+  var IMG = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.split("?")[0].replace(/[^\/]*$/, "img/") : "img/";
+  })();
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
@@ -49,7 +55,7 @@
 
     /* ---------- Hero ---------- */
     // Hero background photo (darkened in striv-home.css so the text stays readable)
-    var HERO_PHOTO = "https://media.base44.com/images/public/698b6fb63213bff4bbe4ad6e/9c1fff15f_A7R06441.JPG";
+    var HERO_PHOTO = IMG + "hero.jpg";
     var hero = document.createElement("section");
     hero.id = "hm-hero";
     hero.style.setProperty("--hero-photo", "url('" + HERO_PHOTO + "')");
@@ -263,7 +269,7 @@
     if (eduText && !$(".hm-edu-logo", eduText)) {
       var logo = document.createElement("img");
       logo.className = "hm-edu-logo";
-      logo.src = "https://framerusercontent.com/images/tcT8lVLzq5ric24Jnwc1QgXhjo.png?width=640";
+      logo.src = IMG + "striv-education-logo.png";
       logo.alt = "Striv Education";
       eduText.insertBefore(logo, eduText.firstChild);
     }
@@ -275,9 +281,9 @@
       bops.style.display = "";
       bops.innerHTML =
         '<div class="hm-bops-card">' +
-          '<div class="hm-bops-photo"><img src="https://drive.google.com/thumbnail?id=1SH1Y-dUvmFFSjLDxi1oBocRa6Pedh5aw&sz=w1600" alt="A student running the video switcher during a live broadcast" loading="lazy"></div>' +
+          '<div class="hm-bops-photo"><img src="' + IMG + 'broadcastops-photo.jpg" alt="A student running the video switcher during a live broadcast" loading="lazy"></div>' +
           '<div class="hm-bops-text">' +
-            '<div class="hm-bops-brand"><img src="https://broadcast-ops.com/favicon.ico" alt=""><span>BroadcastOps</span></div>' +
+            '<div class="hm-bops-brand"><img src="' + IMG + 'broadcastops-logo.png" alt=""><span>BroadcastOps</span></div>' +
             '<h3>Run student-led broadcasts without the chaos.</h3>' +
             '<p>See how BroadcastOps can help your school\'s student broadcast team.</p>' +
             '<a class="hm-btn hm-bops-btn" href="https://www.broadcast-ops.com/" target="_blank" rel="noopener">Visit BroadcastOps ↗</a>' +

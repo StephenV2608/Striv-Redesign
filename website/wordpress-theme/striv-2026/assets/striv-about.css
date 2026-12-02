@@ -1,0 +1,90 @@
+/* ======================================================================
+   Striv redesign: About (Our Team) page. Built by striv-about.js.
+   Uses the shared colors and fonts from striv-site.css.
+   ====================================================================== */
+#ab-page { margin: 24px 0 40px; padding: 0; box-sizing: border-box; font-family: var(--st-font, Inter, system-ui, sans-serif); }
+/* Same page width as the home and Schools pages */
+body.ab-redesign #content { max-width: 1212px; margin: 0 auto !important; padding: 0 16px 40px !important; box-sizing: border-box; float: none !important; width: auto !important; }
+body.ab-redesign #innercontent { width: auto !important; float: none !important; margin: 0 !important; padding: 0 !important; }
+#ab-page * { box-sizing: border-box; }
+#ab-page h1, #ab-page h2, #ab-page h3 { font-family: var(--st-font, Inter, system-ui, sans-serif); color: var(--st-text, #16161f); margin: 0; }
+
+/* Intro */
+/* Banner: the same as the Schools page banner (photo, corners, shadow, type sizes) */
+.ab-hero {
+  position: relative; overflow: hidden; margin: 0; border-radius: 28px;
+  padding: 56px 56px 48px; box-sizing: border-box; color: #fff;
+  background-color: #101018;
+  background-image:
+    linear-gradient(90deg, rgba(10,10,18,.92) 0%, rgba(10,10,18,.80) 40%, rgba(10,10,18,.45) 75%, rgba(10,10,18,.30) 100%),
+    var(--st-hero-photo, none);
+  background-size: cover; background-position: 70% 35%;
+  box-shadow: 0 24px 60px rgba(20,20,40,.22); animation: st-rise .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.ab-eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--st-orange-2, #ffad5c); }
+#ab-page .ab-hero h1 { color: #fff; font-size: 46px; line-height: 1.05; font-weight: 800; letter-spacing: -1.4px; max-width: 640px; margin: 0 0 14px; }
+.ab-lead { margin: 0; max-width: 560px; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,.75); }
+.ab-facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.ab-facts div { padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); min-width: 150px; }
+.ab-facts b { display: block; font-size: 22px; font-weight: 800; color: #fff; }
+.ab-facts span { font-size: 13px; color: rgba(255,255,255,.75); }
+
+/* Team */
+.ab-team { margin-top: 46px; }
+.ab-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+#ab-page .ab-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
+.ab-head span { color: var(--st-muted, #6b6b7d); font-size: 14px; font-weight: 600; }
+.ab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ab-card {
+  display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--st-radius, 18px);
+  background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09)); box-shadow: var(--st-shadow, 0 6px 18px rgba(20,20,40,.05));
+  animation: st-rise .5s cubic-bezier(.2,.7,.2,1) both;
+}
+.ab-top { display: flex; align-items: center; gap: 16px; }
+.ab-photo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: center 25%; flex-shrink: 0; background: var(--st-bg, #eef0f4); box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(249,131,21,.35); }
+.ab-initial { display: grid; place-items: center; font-size: 32px; font-weight: 800; color: var(--st-orange-dark, #c45f00); }
+#ab-page .ab-card h3 { font-size: 21px; font-weight: 800; letter-spacing: -.3px; }
+.ab-role { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--st-orange-dark, #c45f00); }
+.ab-bio { margin: 0; font-size: 15px; line-height: 1.65; color: #3c3c4e; }
+.ab-favs span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--st-muted, #6b6b7d); margin-bottom: 8px; }
+.ab-favs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ab-favs li { margin: 0; padding: 6px 12px; border-radius: 99px; background: var(--st-orange-soft, #fff1e3); color: #7a3e00; font-size: 13px; font-weight: 600; }
+.ab-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--st-border, rgba(20,20,40,.09)); }
+#ab-page .ab-links a { text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 99px; transition: background .15s, border-color .15s, color .15s; }
+#ab-page .ab-email { background: var(--st-text, #16161f); color: #fff; }
+#ab-page .ab-email:hover { background: var(--st-orange-dark, #c45f00); }
+#ab-page .ab-social { background: #fff; color: var(--st-text, #16161f); border: 1px solid var(--st-border, rgba(20,20,40,.09)); }
+#ab-page .ab-social:hover { border-color: rgba(249,131,21,.55); color: var(--st-orange-dark, #c45f00); }
+
+/* Questions? */
+.ab-cta {
+  margin-top: 46px; padding: 26px 30px; border-radius: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: var(--st-orange-soft, #fff1e3); border: 1px solid rgba(249,131,21,.25);
+}
+#ab-page .ab-cta h2 { font-size: 24px; font-weight: 800; }
+.ab-cta p { margin: 6px 0 0; color: #5a4a3c; font-size: 15px; }
+.ab-cta-btns { display: flex; gap: 10px; flex-shrink: 0; }
+#ab-page .ab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; color: #fff; background: linear-gradient(90deg, var(--st-orange, #f98315), #ff6a3d); box-shadow: 0 8px 22px rgba(249,131,21,.35); transition: transform .2s, box-shadow .2s; }
+#ab-page .ab-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(249,131,21,.18), 0 12px 28px rgba(249,131,21,.45); }
+#ab-page .ab-btn.ab-ghost { background: #fff; color: var(--st-text, #16161f); box-shadow: none; border: 1px solid var(--st-border, rgba(20,20,40,.09)); }
+
+/* Phones (749px and under) */
+@media (max-width: 980px) {
+  .ab-hero { padding: 40px 28px; }
+  #ab-page .ab-hero h1 { font-size: 38px; }
+}
+@media (max-width: 749px) {
+  #ab-page { margin-top: 14px; }
+  .ab-hero { padding: 28px 20px; border-radius: 22px; background-image: linear-gradient(0deg, rgba(10,10,18,.92) 0%, rgba(10,10,18,.78) 60%, rgba(10,10,18,.6) 100%), var(--st-hero-photo, none); }
+  #ab-page .ab-hero h1 { font-size: 32px; letter-spacing: -1px; }
+  .ab-lead { font-size: 16px; }
+  .ab-facts { gap: 8px; margin-top: 20px; }
+  .ab-facts div { flex: 1 1 100%; display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; }
+  .ab-facts b { display: inline; font-size: 18px; }
+  .ab-grid { grid-template-columns: 1fr; }
+  .ab-card { padding: 20px; }
+  .ab-cta { flex-direction: column; align-items: stretch; padding: 22px; }
+  .ab-cta-btns { flex-direction: column; }
+  #ab-page .ab-btn { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ab-hero, .ab-card { animation: none; } }

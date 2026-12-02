@@ -196,7 +196,17 @@
       ".demo-sports button[aria-pressed=true]{background:#f98315;border-color:#f98315;color:#fff}" +
       ".demo-game .tag{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;vertical-align:middle}" +
       ".demo-game .tag.on{background:#e5303b;color:#fff}.demo-game .tag.today{background:#fff1e3;color:#c45f00}" +
-      ".demo-game.is-on{border-color:rgba(229,48,59,.45)}";
+      ".demo-game.is-on{border-color:rgba(229,48,59,.45)}" +
+      // Phones: two lines (away team, then home team) with the time and sport on the right,
+      // all inside the card. One row squeezed everything and pushed the time out of the card.
+      "@media (max-width:600px){" +
+      ".demo-game{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:12px 14px;height:auto!important;min-height:0!important;overflow:visible!important}" +
+      ".demo-game>.t:first-child{grid-column:1;grid-row:1}.demo-game>.at{display:none}" +
+      ".demo-game>.t:nth-child(3){grid-column:1;grid-row:2}" +
+      ".demo-game .t{font-size:15px;line-height:1.25}.demo-game .t img{width:26px;height:26px;flex:none}" +
+      ".demo-game .m{grid-column:2;grid-row:1/3;align-self:center;margin-left:0;max-width:7.5em;font-size:12px;line-height:1.3}" +
+      ".demo-game .m b{font-size:14px;white-space:nowrap}.demo-game .tag{display:block;margin:4px 0 0 auto;width:max-content}" +
+      ".demo-game:hover{transform:none}}";
     // When a game starts (date + "7:00 PM"), to mark "Today" and "On now"
     function startOf(ev) {
       var t = String(ev.time || "").match(/(\d{1,2})(?::(\d{2}))?\s*([ap])?/i), h = 19, m = 0;

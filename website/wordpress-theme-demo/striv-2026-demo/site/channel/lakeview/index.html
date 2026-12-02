@@ -1,0 +1,1352 @@
+<!DOCTYPE html>	
+<!--[if lt IE 7 ]><html class="ie ie6" dir="ltr" lang="en-US"> <![endif]--> 
+<!--[if IE 7 ]><html class="ie ie7" dir="ltr" lang="en-US" > <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" dir="ltr" lang="en-US" > <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html dir="ltr" lang="en-US"> <!--<![endif]-->
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="content-language" content="en" />
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+		
+    <meta name="viewport" content="width=device-width, minimum-scale=0.8, maximum-scale=1.6, user-scalable=yes, initial-scale=1.0" /> 
+    
+    <title>Lakeview on Striv</title>
+    <meta name="description" content="Live streaming high school sports for Lakeview"/>
+	<meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+    
+    <script>
+		/*! A fix for the iOS orientationchange zoom bug. Script by @scottjehl, rebound by @wilto.MIT / GPLv2 License.*/(function(a){function m(){d.setAttribute("content",g),h=!0}function n(){d.setAttribute("content",f),h=!1}function o(b){l=b.accelerationIncludingGravity,i=Math.abs(l.x),j=Math.abs(l.y),k=Math.abs(l.z),(!a.orientation||a.orientation===180)&&(i>7||(k>6&&j<8||k<8&&j>6)&&i>5)?h&&n():h||m()}var b=navigator.userAgent;if(!(/iPhone|iPad|iPod/.test(navigator.platform)&&/OS [1-5]_[0-9_]* like Mac OS X/i.test(b)&&b.indexOf("AppleWebKit")>-1))return;var c=a.document;if(!c.querySelector)return;var d=c.querySelector("meta[name=viewport]"),e=d&&d.getAttribute("content"),f=e+",maximum-scale=1",g=e+",maximum-scale=10",h=!0,i,j,k,l;if(!d)return;a.addEventListener("orientationchange",m,!1),a.addEventListener("devicemotion",o,!1)})(this); 
+	</script>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="content-language" content="en" />
+    
+    <link rel="stylesheet" type="text/css" href="https://striv.tv/wp-content/themes/striv/style/genericons.css?r=073014" />
+    <link rel="stylesheet" type="text/css" href="https://striv.tv/wp-content/themes/striv/style/builttitling_bold/stylesheet.css?r=063016" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,300,400,600,700" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Orbitron:400,900" />
+    
+    <link rel="stylesheet" type="text/css" href="../../wp-content/themes/striv/style/reset.css" />
+	<link rel="stylesheet" type="text/css" href="../../wp-content/themes/striv/style/drop-down-function%EF%B9%96r=0420.css" />
+	<link rel="stylesheet" type="text/css" href="https://striv.tv/wp-content/themes/striv/style/master.css?r=1795236939" />
+	<link rel="stylesheet" type="text/css" href="https://striv.tv/wp-content/themes/striv/style/forms.css?r=0416" />
+	<link rel="stylesheet" href="https://striv.tv/wp-content/themes/striv/style/jquery.fancybox.min.css" type="text/css" media="screen" />	
+	<link rel="stylesheet" type="text/css" href="https://striv.tv/wp-content/themes/striv/style/responsive.css?r=1795236939" />
+		
+	<link rel="alternate" type="application/rss+xml" title="Striv RSS Feed" href="../../feed/index.rss" />
+	<link rel="pingback" href="https://striv.tv/xmlrpc.php" />
+		
+	<link rel="shortcut icon" href="../../wp-content/themes/striv/favicon%EF%B9%96r=2.ico" type="image/x-icon" /> 
+	<link href="../../wp-content/themes/striv/style/img/app-icon/iPhone.png" rel="apple-touch-icon" />
+	<link href="../../wp-content/themes/striv/style/img/app-icon/iPad.png" rel="apple-touch-icon" sizes="76x76" />
+	<link href="../../wp-content/themes/striv/style/img/app-icon/iPhone-2x.png" rel="apple-touch-icon" sizes="120x120" />
+	<link href="../../wp-content/themes/striv/style/img/app-icon/iPad-2x.png" rel="apple-touch-icon" sizes="152x152" />
+	
+	<script type='text/javascript' src='https://striv.tv/wp-includes/js/jquery/jquery.js?ver=1.11.0'></script>
+	<script type='text/javascript' src='https://striv.tv/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1'></script>
+	<script type="text/javascript" src="https://striv.tv/wp-content/themes/striv/style/js/jquery.fancybox.min.js"></script>
+	<script>
+		jQuery.noConflict();
+		//Code that uses other library's $ can follow here.
+	</script>
+	
+	<script type="text/javascript" src="https://striv.tv/wp-content/themes/striv/style/js/masonry.pkgd.min.js"></script>	
+	<script src="https://player.dacast.com/js/player.js?r=1795236939"></script>
+	<script type="text/javascript" src="https://striv.tv/wp-content/themes/striv/style/js/custom-functions-jquery-dacast.js?r=1795236939"></script>
+	
+	
+	<!-- Social Share Scripts & Parameters -->
+		
+	<meta property="fb:admins" content="100001240570008" />
+	<meta property="og:type" content="object"/>
+	<meta property="og:url" content="https://striv.tv/channel/lakeview/"/>
+	<meta property="og:site_name" content="Striv.tv"/>
+	<meta property="og:title" content="Lakeview Vikings on Striv.tv"/>
+	<meta property="og:image" content="../../wp-content/uploads/2019/04/ColumbusLakeview-Vikings_260x260.png"/>
+	<meta property="og:description" content="Lakeview"/>
+
+	<meta name="twitter:card" content="summary_large_image"/> 
+	<meta name="twitter:site" content="@StrivTV">
+	<meta name="twitter:creator" content="@StrivTV">
+	<meta name="twitter:title" content="Lakeview Vikings on Striv.tv"/> 
+	<meta name="twitter:description" content="Watch live Lakeview Vikings events on Striv.tv"/>
+	<meta name="twitter:image:src" content="../../wp-content/uploads/2019/04/ColumbusLakeview-Vikings_260x260.png"/>
+	
+	<script type="text/javascript" src="https://platform.twitter.com/widgets.js"></script>
+	<script type="text/javascript" src="https://platform.linkedin.com/in.js"></script>
+	<script type="text/javascript" src="https://apis.google.com/js/plusone.js"></script>
+
+	<script type="text/javascript">
+					jQuery(document).ready(function () { 
+				EventsScroller.init();
+							});
+				 
+	</script>
+	
+	<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.2 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Lakeview on Striv</title>
+	<meta name="description" content="Live streaming high school sports for Lakeview" />
+	<link rel="canonical" href="index.html" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Lakeview on Striv" />
+	<meta property="og:description" content="Live streaming high school sports for Lakeview" />
+	<meta property="og:url" content="https://striv.tv/channel/lakeview/" />
+	<meta property="og:site_name" content="Striv" />
+	<meta property="article:publisher" content="https://facebook.com/StrivTV" />
+	<meta property="article:modified_time" content="2026-08-20T14:45:57+00:00" />
+	<meta property="og:image" content="https://striv.tv/wp-content/uploads/2022/08/Striv-B_O.png" />
+	<meta property="og:image:width" content="800" />
+	<meta property="og:image:height" content="400" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@StrivTV" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/striv.tv\/channel\/lakeview\/","url":"https:\/\/striv.tv\/channel\/lakeview\/","name":"Lakeview on Striv","isPartOf":{"@id":"https:\/\/striv.tv\/#website"},"datePublished":"2019-04-11T19:42:26+00:00","dateModified":"2026-08-20T14:45:57+00:00","description":"Live streaming high school sports for Lakeview","breadcrumb":{"@id":"https:\/\/striv.tv\/channel\/lakeview\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/striv.tv\/channel\/lakeview\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/striv.tv\/channel\/lakeview\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/striv.tv\/"},{"@type":"ListItem","position":2,"name":"Channels","item":"https:\/\/striv.tv\/channel\/"},{"@type":"ListItem","position":3,"name":"Lakeview"}]},{"@type":"WebSite","@id":"https:\/\/striv.tv\/#website","url":"https:\/\/striv.tv\/","name":"Striv","description":"Live Stream High School Sports","publisher":{"@id":"https:\/\/striv.tv\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/striv.tv\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/striv.tv\/#organization","name":"Striv","url":"https:\/\/striv.tv\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/striv.tv\/#\/schema\/logo\/image\/","url":"https:\/\/striv.tv\/wp-content\/uploads\/2022\/08\/Striv-B_O.png","contentUrl":"https:\/\/striv.tv\/wp-content\/uploads\/2022\/08\/Striv-B_O.png","width":800,"height":400,"caption":"Striv"},"image":{"@id":"https:\/\/striv.tv\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/facebook.com\/StrivTV","https:\/\/x.com\/StrivTV","https:\/\/instagram.com\/StrivTV"]}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://striv.tv/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstriv.tv%2Fchannel%2Flakeview%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://striv.tv/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fstriv.tv%2Fchannel%2Flakeview%2F&amp;format=xml" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v11.1.2 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script src="https://www.googletagmanager.com/gtag/js?id=G-9N3S7T74PD"  data-cfasync="false" data-wpfc-render="false" type="text/javascript" async></script>
+			<script data-cfasync="false" data-wpfc-render="false" type="text/javascript">
+				var mi_version = '11.1.2';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/striv.tv\/channel\/lakeview\/","page_referrer":"https:\/\/striv.tv\/"};
+								if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
+				} else {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
+				}
+
+								var disableStrs = [
+										'ga-disable-G-9N3S7T74PD',
+									];
+
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+						} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+					if ( MonsterInsightsLocations.page_location ) {
+						__gtagTracker('set', MonsterInsightsLocations);
+					}
+										__gtagTracker('config', 'G-9N3S7T74PD', {"forceSSL":"true"} );
+										window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+									'referrer' : 'page_referrer',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+							<!-- / Google Analytics by MonsterInsights -->
+		<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://striv.tv/wp-includes/css/dist/block-library/style.min.css?ver=7.1.5' media='all' />
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-gallery.is-layout-flex){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}:where(.wp-block-gallery.is-layout-grid){gap: var( --wp--style--gallery-gap-default, var( --gallery-block--gutter-size, var( --wp--style--block-gap, 0.5em ) ) );}
+:where(.wp-block-latest-posts.is-layout-flex){gap: 1.25em;}:where(.wp-block-latest-posts.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<script async data-wp-strategy="async" id="monsterinsights-frontend-script-js" src="../../wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min%EF%B9%96ver=11.1.2.js"></script>
+<script data-cfasync="false" data-wpfc-render="false" type="text/javascript" id='monsterinsights-frontend-script-js-extra'>/* <![CDATA[ */
+var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[]","home_url":"https:\/\/striv.tv","hash_tracking":"false","v4_id":"G-9N3S7T74PD"};/* ]]> */
+</script>
+<script id="jquery-core-js" src="../../wp-includes/js/jquery/jquery.min%EF%B9%96ver=3.7.1.js"></script>
+<script id="jquery-migrate-js" src="../../wp-includes/js/jquery/jquery-migrate.min%EF%B9%96ver=3.4.1.js"></script>
+<link rel="https://api.w.org/" href="../../wp-json/index.json" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://striv.tv/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://striv.tv/?p=5374' />
+
+<!-- This site is using AdRotate v5.6.4 Professional to display their advertisements - https://ajdg.solutions/ -->
+<!-- AdRotate CSS -->
+<style type="text/css" media="screen">
+	.g { margin:0px; padding:0px; overflow:hidden; line-height:1; zoom:1; }
+	.g img { height:auto; }
+	.g-col { position:relative; float:left; }
+	.g-col:first-child { margin-left: 0; }
+	.g-col:last-child { margin-right: 0; }
+	.g-13 { margin:1px 1px 1px 1px; }
+	.g-138 { min-width:1px; max-width:1212px; }
+	.b-138 { margin:1px 1px 1px 1px; }
+	.g-153 { min-width:0px; max-width:1800px; }
+	.b-153 { margin:0px 0px 0px 0px; }
+	.g-192 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-204 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-206 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-208 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-217 { margin:0px 0px 0px 0px; width:100%; max-width:200px; height:100%; max-height:200px; }
+	.g-218 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	.g-221 { margin:0px 0px 0px 0px; width:100%; max-width:300px; height:100%; max-height:250px; }
+	@media only screen and (max-width: 480px) {
+		.g-col, .g-dyn, .g-single { width:100%; margin-left:0; margin-right:0; }
+	}
+</style>
+<!-- /AdRotate CSS -->
+
+
+		<!-- GA Google Analytics @ https://m0n.co/ga -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-1003808-14"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'UA-1003808-14');
+		</script>
+
+	<meta name="generator" content="Elementor 4.2.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="../../wp-content/uploads/2021/08/cropped-Untitled-design-8-32x32.png" sizes="32x32" />
+<link rel="icon" href="../../wp-content/uploads/2021/08/cropped-Untitled-design-8-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="../../wp-content/uploads/2021/08/cropped-Untitled-design-8-180x180.png" />
+<meta name="msapplication-TileImage" content="https://striv.tv/wp-content/uploads/2021/08/cropped-Untitled-design-8-270x270.png" />
+
+<!-- striv-redesign -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../redesign/striv-channel.css">
+<link rel="stylesheet" href="../../redesign/striv-site.css">
+</head>
+
+<body class="wp-singular channels-template-default single single-channels postid-5374 wp-theme-striv">
+  <div id="fb-root"></div>
+<script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=370670939619758";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+  <div class="mobile-wrapper">
+          <div id="header-container">
+        <div id="header">
+          <div id="primary-nav-container">
+            <ul id="menu-primary-navigation" class="menu"><li id="menu-item-40" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-40"><a href="../../schools/index.html">Schools</a></li>
+<li id="menu-item-2128" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2128"><a href="../../upcoming-events/index.html">Schedule</a></li>
+<li id="menu-item-2489" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2489"><a href="../../product/index.html">Product</a></li>
+<li id="menu-item-8880" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8880"><a href="../../blog/index.html">Resources</a></li>
+<li id="menu-item-3489" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3489"><a href="../../support/index.html">Support</a></li>
+<li id="menu-item-3146" class="right hide-tablet schoollogin-btn menu-item menu-item-type-post_type menu-item-object-page menu-item-3146"><a href="../../dashboard/index.html">Dashboard</a></li>
+</ul>            <a id="nav_close_btn" class="mobile-only" href="#">X</a>
+          </div>
+      
+          <div id="logo"><a href="../../index.html">Striv.tv</a></div>
+       
+          <a id="nav_btn" class="mobile-only" href="#">Menu &raquo;</a>
+  	</div>
+      </div>
+        
+    <div id="content" >    
+	  
+	  	  
+	  <div class="clear"></div>
+	  
+	  <div id="mobile-tabs">
+		  <a id="stream-link" href="#main-column" rel="main-column" class="active">Stream</a>
+		  <a id="events-link" href="#events" rel="events">Events</a>
+		  <a id="contact-link" href="#contact-info" rel="contact-info">Contact</a>
+	  </div>
+	  
+	   
+	  	  <div id="title-area" class="cover-photo" style="background-image: url(https://striv.tv/wp-content/uploads/2026/09/IMG_0587-1735x350.jpg);">  
+		<div class="overlay"></div>
+	    </div>
+
+      <div id="title-parent" style="">
+        <div id="title-row" style="">
+	    <h1 class="channel"><span class="logo"><img src="../../wp-content/uploads/2019/04/ColumbusLakeview-Vikings_260x260.png" alt="Lakeview Vikings" /></span>Lakeview Vikings</h1>
+	    </div>
+      </div>
+        <!-- maybe a div here? /#title-area -->
+	  
+	  <div id="desktop-tabs">
+		 <ul>
+		   <li class="first"><a rel="main" class="active">Home</a></li>
+		   <li><a rel="live">LIVE</a></li>
+		    <li><a rel="ondemand">On-Demand</a></li> 		   <li><a rel="schedule">Events</a></li>
+		   <li><a rel="social">Social</a></li>
+		   <li><a rel="contact">Contact</a></li>
+		 </ul>
+	  </div>
+	  
+	  <div id="innercontent" class="channel">  
+	    
+	    <div id="main-column">
+		  
+		  		  
+		  
+
+
+		<h2 id="top-title"></h2>
+	      
+		  <div id="big-player">	
+		    <h2>Stream 1</h2>
+			<!--<a id="live-player-help" href="/support/">Need Help?</a>-->
+			  
+		    <div id="player-inner">
+			    
+		      				  <div id="main-video" style="display: block; position: relative;">
+					  <iframe src="https://iframe.dacast.com/live/8d3ed580ad79a4cd55db82be8f2988e0/1b6e46d6-df03-3eed-feea-df799dc2e7e2?r=091020" style="width:100%;height:100%;" allowfullscreen></iframe>
+				  </div>
+				  
+			  			  
+		    </div>
+		  </div> <!-- /#big-player -->
+
+
+		  		  
+		  <div id="right-ads">
+						
+							<div class="ad-group"><div class="g g-151"><div class="g-single a-91"><a href="https://itunes.apple.com/us/app/cornerstone-bank-ne-for-ipad/id900158691?mt=8"><img src="http://mullen.striv.tv/wp-content/uploads/2015/08/cornerstonebank-app3-300x250.jpg" /></a></div></div></div>
+						
+							<div class="ad-group"><div class="g g-209"><div class="g-single a-215"><a href="https://nescorefeed.com"><img src="https://striv.tv/wp-content/uploads/2023/01/NE-ScoreFeed-ad.gif" /></a></div></div></div>
+						
+							<div class="ad-group"><div class="g g-219"><div class="g-single a-240"><a href="https://bit.ly/YTStrivEDU"><picture>
+<source type="image/webp" srcset="https://striv.tv/wp-content/uploads/2024/02/YT-Channel-Page-Ad-1.png.webp"/>
+<img src="https://striv.tv/wp-content/uploads/2024/02/YT-Channel-Page-Ad-1.png"/>
+</picture>
+</a></div></div></div>
+						
+							<div class="ad-group"><div class="g g-220"><div class="g-single a-241"><a href="https://striv.education/broadcastingedu"><picture>
+<source type="image/webp" srcset="https://striv.tv/wp-content/uploads/2024/02/Channel-Page-Ad.png.webp"/>
+<img src="https://striv.tv/wp-content/uploads/2024/02/Channel-Page-Ad.png"/>
+</picture>
+</a></div></div></div>
+					  </div>
+		  
+		  <div class="clear"></div>
+		  
+		  <div id="stream" class="new dacast">
+			  
+						  <div id="on-demand">			  
+			  
+			    <h2>ON-DEMAND | <span id="current-video">Volleyball vs Omaha Duchense</span></h2>
+			    
+			    <div id="ondemand-player" class="new">  
+				  
+				  <div id="ondemand-video" data-initial="3191ad92-06d2-047f-7816-1b41bda4720f" style="display: block; position: relative;">
+					<span id="ondemand-container">
+				  	  					</span> 
+				  </div>
+				  
+				  <!--<div id="video-description">
+					<h3>Description</h3>
+					<p id="ondemand-description"></p>
+				  </div>-->
+				  
+				  <div id="ondemand-slider-wrap">
+				  <div id="ondemand-slider">
+				  				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="3191ad92-06d2-047f-7816-1b41bda4720f" title="Volleyball vs Omaha Duchense" description="" style="display: none;">
+					    <img class="thumb " src="https://universe-files.dacast.com/a7b5ada5-5669-817a-4927-2a7e920cf8f8" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball vs Omaha Duchense						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1bf32c27-19b0-65ce-69c3-f71d8ac9c47c" title="Volleyball vs Omaha Duchesne" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/600a7c93-6576-abb7-1f24-1c8acbff269c" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball vs Omaha Duchesne						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="a9da1958-a791-3932-d5a3-fefb54dd67a8" title="Football vs Ashland Greenwood" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/73444fb1-6129-c0c9-3cb2-a36f2b68d280" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Football vs Ashland Greenwood						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="dac98707-858b-66f3-64bb-8e8ee4b1d5e5" title="Volleyball vs Battle Creek" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/ff1afd9e-f8fd-c113-a1e7-01ef6a0a14b1" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball vs Battle Creek						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="4c9bc2b3-6887-9da3-9732-1f9840da56d7" title="Volleyball vs. Seward" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/36b6f4df-b7df-17bc-a774-097fe0a2587b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball vs. Seward						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="643818ef-3e55-fa0e-a05f-09fad712a410" title="Football vs Milford" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/53e14487-53ff-54df-d1c8-db0ff6a4d830" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Football vs Milford						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="d05cbef1-7b92-8326-8711-9a34bae27a4f" title="? Lakeview vs Seward" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/7e70da53-fc31-4615-ac24-5b17f45969a7" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	? Lakeview vs Seward						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="145a4c5e-8fc3-428e-e9c3-f376831f8f91" title="Softball- LV vs Central City" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2d3d186d-4252-6a2c-a01c-76dda2125277" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Softball- LV vs Central City						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="4760fa93-c0e3-4912-8969-045df40ad506" title="Lakeview vs Milford" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/76419883-bde4-02d9-8aa8-7ad39185d5ca" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Milford						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="ebdda210-e168-40a0-ce6d-1fe9b78a5265" title="FB- Lakeview vs Milford" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/1fb1b30b-343c-c47f-3796-b47a84605cf5" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB- Lakeview vs Milford						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="eeb7318b-b87e-04d2-25c9-4cd2a95a9beb" title="Lakeview Varsity Invitational (2)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/fe403d46-ff79-2d80-9983-67108cd38487" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview Varsity Invitational (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="a0acbe9b-dd62-7e6e-e3cc-66d3391381b1" title="Lakeview Varsity Invitational (1)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/e117527f-efe3-b112-aeac-5c5cd20aec86" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview Varsity Invitational (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="3c250eba-ae39-1231-6a80-4461992768e2" title="Lakeview Varsity Invitational (3)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/e257f8af-8b5e-d768-ed2b-34b40de58852" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview Varsity Invitational (3)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="2a099aed-f4d2-082a-80ef-a2bcb3247792" title="Spring Vocal Concert JH-HS" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/dbe73fc9-3bc8-84c7-f453-6f30a7452a13" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Spring Vocal Concert JH-HS						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="8c18e062-4a8b-364e-4afa-cf26cb3fb8a4" title="5th-12th grade band concert 2026 " description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/1da08477-50db-0c79-522b-91b33a7989ed" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	5th-12th grade band concert 2026 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="c6173a40-6864-ba76-1453-b75105daab2d" title="4-6  Spring Vocal Concert" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/879cd05e-1fd3-f6a5-8cd0-820d4b9874a0" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	4-6  Spring Vocal Concert						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="d1b2c6df-ae1a-5f28-1423-7d91f0d6e90e" title="GBB- Lakwview vs Lincoln Northwest" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2650bb50-3969-6120-0382-9238731cdc0f" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB- Lakwview vs Lincoln Northwest						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="b04782dd-263c-76d1-c8af-1cc8d5a54064" title="Wresting Duel - Grand Island vs Lakeview" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/c6d145e3-8813-9f8d-9394-db0934465633" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Wresting Duel - Grand Island vs Lakeview						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="e7caaef4-e42b-fa3c-5c39-0747b530054e" title="GBB vs Pierce" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b0d33d14-9b63-1d65-bac7-80ba8209accb" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs Pierce						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="8bde4910-77ab-e52c-bb16-0d1352bf3a1e" title="BBB vs Pierce" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/d8fe475c-948f-2078-d288-806f65ddc7a6" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	BBB vs Pierce						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="bb529209-54d1-c086-3186-dc4bbd40569b" title="5-12 Christmas Band Concert" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/7043121b-eb3f-d353-fe85-db07b37716ee" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	5-12 Christmas Band Concert						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="2eee6e4b-8f0c-c293-04cc-c458da9f6f8c" title="Lakeview vs. Boone Central" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/142c5c76-9a1d-4095-a52f-5a576769dbf4" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs. Boone Central						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="6903f4c1-aff9-64b3-0b71-45a229222f75" title="K-3 Platte Center/Shell Creek Concert" description="Music Concert" >
+					    <img class="thumb " src="https://universe-files.dacast.com/6ef27468-dfd0-c2c6-723c-aa8a6affca68" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	K-3 Platte Center/Shell Creek Concert						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="18167389-b2ec-9c10-b477-0367b5f04ce8" title="Lakeview vs. Aurora Football" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/3571f10a-d523-dd3a-4485-01bdff6f2282" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs. Aurora Football						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="fc8e3c27-4c16-5884-d738-61be4be895cc" title="Lakeview vs. Aurora Football" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/4bcbe049-923e-0ae4-3e84-555ab0be79b3" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs. Aurora Football						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="5860cde8-c174-b01b-c124-cdcba1f9d9d2" title="Volleyball: Lakeview vs Lexington" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/9a99597b-e2b6-ee87-fdbd-9bc971b24f3d" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball: Lakeview vs Lexington						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="42000bcd-c6bd-c4d4-fb63-5ad09cf5742a" title="Volleyball: Lakeview vs Lincoln Pius X" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/23274db9-5cea-a59b-fed0-9b5b58100789" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball: Lakeview vs Lincoln Pius X						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="ac0b9ab3-68e9-0865-719d-18bc6a8c0f0a" title="Volleyball- Lakeview vs York" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b4e916cc-2f3f-dc65-26a3-5ed76121a27b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball- Lakeview vs York						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="f2d3e48d-295f-3589-ad06-725fda386c98" title="Volleyball- Lakeview vs St. Paul" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/c851919c-9331-b8a9-ed08-4527ec07e617" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball- Lakeview vs St. Paul						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="6c8f66ec-5db2-28b4-12c1-61b27184a8be" title="Softball- Lakeview vs Crete" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/7166937e-5297-051c-911e-1ed88830bbef" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Softball- Lakeview vs Crete						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="0c24e13c-2685-5a53-abed-e79d49d7008c" title="Volleyball- Lakeview vs Lexington" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/1d640fcd-2551-4264-d73d-2c6858ce1b4b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball- Lakeview vs Lexington						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="42b38399-256f-d91e-805a-8292429e1165" title="Football- Lakeview vs Scouts" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/a46a4e62-715e-5ee3-0f2c-19cbb0f95ea9" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Football- Lakeview vs Scouts						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="a4628810-7cf8-ad2c-f567-1b0166f40270" title="Softball- Lakeview vs. Aurora " description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/474f38d4-2883-bdda-7885-7f4302745cef" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Softball- Lakeview vs. Aurora 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="52cb547f-7446-9b35-296e-69790aab0be2" title="Softball- Lakeview vs Centennial " description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/df03f901-1918-c7be-c94f-fed7743c528a" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Softball- Lakeview vs Centennial 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="5b1fc94f-efa4-52a6-dabb-cbe40ef90a65" title="Volleyball- Lakeview vs Schuyler" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/5784d18c-195d-6fb9-0648-734e0b457353" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Volleyball- Lakeview vs Schuyler						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="931e8b80-a116-f6eb-a25d-ce6f36e1415a" title="Graduation 2025" description="Graduation 2025" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2e2cb44d-e3a8-091f-291b-428833962417" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Graduation 2025						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="22355ef2-3810-9751-1901-28ee09f72206" title="Elementary Spring Vocal Concert" description="Elementary Spring Vocal Concert" >
+					    <img class="thumb " src="https://universe-files.dacast.com/57b1a713-e9bc-4f81-8eba-42db2c8f49b5" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Elementary Spring Vocal Concert						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="bb84c5cc-3713-befd-914c-9db7d0477b39" title="Graduation 2025" description="Graduation 2025" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2f09e5ea-5630-d3dd-3567-53c17b98766c" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Graduation 2025						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="2a105305-a15a-ce4a-3dff-ede01f6cc83d" title="Girls and Boys Basketball vs. York Dukes (2)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/78f4b337-419d-d28c-4b81-2034b5edc6f2" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="05c78d0a-c089-5c02-180c-f04464b88e77" title="Girls and Boys Basketball vs. York Dukes (1)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/4acad0bd-ea66-5916-e4a2-c1f0e7798820" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="cb02869b-97d1-108d-57b2-10361ac5913d" title="Girls and Boys Basketball vs. York Dukes (1)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/1bd95a0d-3acc-0e02-7e95-5eb12437df7e" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="6f7b58e8-8d27-40be-5290-4e7472b08468" title="Girls and Boys Basketball vs. York Dukes (2)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/238a503a-3bc8-fb36-0a3f-c693ff57f619" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="537c6604-d556-555c-786b-9d938369211f" title="Girls and Boys Basketball vs. York Dukes (2)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/338a3823-86df-7deb-477b-50a4f94b353e" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="64ab5bcd-67b3-a00d-59d2-d47d655bd58c" title="Girls and Boys Basketball vs. York Dukes (1)" description="" >
+					    <img class="thumb " src="https://universe-files.dacast.com/81f04792-e276-3f1c-efbb-f44c1a987922" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Girls and Boys Basketball vs. York Dukes (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="c552fb85-36aa-5503-42c7-f408fbdece94" title="GBB & BBB vs Milford  " description="GBB & BBB vs Milford  " >
+					    <img class="thumb " src="https://universe-files.dacast.com/ac98c372-8345-28d7-6956-92812422978b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB & BBB vs Milford  						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="737da76d-f578-b49c-7349-84853dde13c9" title="GBB & BBB vs Raymond Central (2)" description="GBB & BBB vs Raymond Central" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b86c57e9-6089-337a-fb24-83a585cfebc8" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB & BBB vs Raymond Central (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="fbec4aa0-7be9-99a1-5f1b-0d64f90a01d1" title="GBB & BBB vs Raymond Central (1)" description="GBB & BBB vs Raymond Central" >
+					    <img class="thumb " src="https://universe-files.dacast.com/a352f162-74dd-58e3-53c3-42dfc4c266ce" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB & BBB vs Raymond Central (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1d4e35d9-afed-d1aa-989b-87d6c129a7fb" title="Senior Night Wrestling Dual" description="Senior Night Wrestling Dual" >
+					    <img class="thumb " src="https://universe-files.dacast.com/4590c61f-ed64-5511-be78-f4e2d13de56b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Senior Night Wrestling Dual						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="bdc0b9b9-72b0-040c-0b84-9c1e5c236f56" title="GBB vs DC West (2)" description="GBB vs DC West" >
+					    <img class="thumb " src="https://universe-files.dacast.com/e81e80c9-9850-f3a8-ea3b-db578b6c5f69" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs DC West (2)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="fe6b4f36-4d03-6ed0-d224-f779e937b2cf" title="GBB vs DC West (1)" description="GBB vs DC West" >
+					    <img class="thumb " src="https://universe-files.dacast.com/cc6392ea-b725-bd32-233d-2df0bd59ba9f" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs DC West (1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="b7e60175-1fa4-9b90-3ebe-14dea03623dc" title="GBB vs DC West (3)" description="GBB vs DC West" >
+					    <img class="thumb " src="https://universe-files.dacast.com/6e1f9376-d572-4bd6-929c-e3355a7fb6ed" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs DC West (3)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="fe536854-c8aa-7044-bf3c-7816df9239cb" title="GBB vs DC West" description="GBB vs DC West" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b5afa327-a3cc-165b-a3b6-02ddf2590ce6" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs DC West						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="f160325c-cf07-23d9-2f78-939fe849a9f5" title="BBB vs Wayne" description="BBB vs Wayne" >
+					    <img class="thumb " src="https://universe-files.dacast.com/de8eb452-9884-19b9-d58e-f0a58f32208d" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	BBB vs Wayne						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="ee92c6ec-a6a4-816a-2a10-14761a8a7c79" title="BBB vs Wayne" description="BBB vs Wayne" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2efee21e-3483-b39f-7d7a-386c15e15839" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	BBB vs Wayne						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="c45cb0f1-efb1-09f3-01bf-dce61ea0b83a" title="BBB vs Arlington " description="BBB vs Arlington" >
+					    <img class="thumb " src="https://universe-files.dacast.com/6cb6d26c-998c-9849-a4ae-2fb043bc272e" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	BBB vs Arlington 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="7d22484d-4b3b-c014-4f45-b87f24867a52" title="GBB vs Arlington " description="GBB vs Arlington" >
+					    <img class="thumb " src="https://universe-files.dacast.com/47967d9c-42fd-ba6b-2c47-d5bfbd741533" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	GBB vs Arlington 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="b9d4d7ec-23ca-5ad1-30e6-44d5a7c5a9e0" title="Elementary Christmas Concert Part 1" description="Elementary Christmas Concert Part 1" >
+					    <img class="thumb " src="https://universe-files.dacast.com/8a1151ee-7220-f3c2-e1e6-91c99847dac0" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Elementary Christmas Concert Part 1						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="9d0b2542-e97a-a3fd-f34f-eb4f8e54cb3d" title="Elementary Christmas Concert Part 2" description="Elementary Christmas Concert Part 2" >
+					    <img class="thumb " src="https://universe-files.dacast.com/8b4080b9-108a-1d31-62de-befeadc6a31c" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Elementary Christmas Concert Part 2						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="bfe3d34b-1a5c-9809-ab3a-5e5b4daaec88" title="Elementary Christmas Concert Part 1" description="Elementary Christmas Concert Part 1" >
+					    <img class="thumb " src="https://universe-files.dacast.com/310787b4-4f17-d609-5a25-9010b76d7913" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Elementary Christmas Concert Part 1						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="c77475c6-8868-6551-f090-1ef31a711815" title="Football Playoff Quarterfinal vs Central City" description="Football Playoff Quarterfinal vs Central City" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2ace4e15-4afd-9573-9691-1602a753fef5" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Football Playoff Quarterfinal vs Central City						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="24341ce0-8501-5965-51af-20bc4e3a20a4" title="1st Round C1 Football Playoffs vs Scotus Pt 2" description="1st Round C1 Football Playoffs vs Scotus Pt 2" >
+					    <img class="thumb " src="https://universe-files.dacast.com/6ab312d6-a4c6-0566-7ad1-89c7ec72bd1d" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	1st Round C1 Football Playoffs vs Scotus Pt 2						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="5487e3e0-7262-148c-8e86-399cb331b6a3" title="1st Round C1 Football Playoffs vs Scotus" description="1st Round C1 Football Playoffs vs Scotus" >
+					    <img class="thumb " src="https://universe-files.dacast.com/83968211-d40f-1200-13e1-5d6697d5ac2b" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	1st Round C1 Football Playoffs vs Scotus						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="cbe96ce4-04b6-bc05-b7b9-6cce1ddbc5a9" title="Lakeview vs North Bend VB" description="Lakeview vs North Bend VB Senior Night" >
+					    <img class="thumb " src="https://universe-files.dacast.com/06e254fa-c0de-1efa-a0c3-3b79cd9bb133" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs North Bend VB						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="17f86d87-9ac4-8843-a28a-4340e9788e24" title="Lakeview vs Lexington VB Conference Tournament" description="Lakeview vs Lexington VB Conference Tournament" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b80c9d50-78ec-72a8-52f3-36c28440d8c8" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Lexington VB Conference Tournament						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="f243ea96-72cd-509a-0018-d81d3c3121fe" title="Lakeview vs Pierce Football " description="Lakeview vs Pierce Football 2024" >
+					    <img class="thumb " src="https://universe-files.dacast.com/468fb427-8475-486d-8ab6-749cb40d8337" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Pierce Football 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="8c910da2-ec96-6053-8554-e2a20e71f94c" title="Lakeview vs Battle Creek Volleyball" description="Lakeview vs Battle Creek Volleyball" >
+					    <img class="thumb " src="https://universe-files.dacast.com/8808a5a1-426e-eaad-dd9d-7c768fb2a390" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Battle Creek Volleyball						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="b08b7ce5-82d1-75bb-69f7-dfeb965d6044" title="Lakeview vs Central City Softball " description="Lakeview vs Central City Softball 2024" >
+					    <img class="thumb " src="https://universe-files.dacast.com/a3535cd4-ff3e-7329-bcca-31eca04d7f2e" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Central City Softball 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="3106a5f2-eeab-10a6-c894-2f559c992cc5" title="LV vs Wayne Football 2024" description="Lakeview vs Wayne Football" >
+					    <img class="thumb " src="https://universe-files.dacast.com/2f8a8942-c4e4-b237-5a4d-f1d0989e6284" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	LV vs Wayne Football 2024						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="87e9aaaa-4693-ba92-50fe-d2166b53282c" title="Lakeview vs Crete Volleyball" description="Lakeview vs Crete Volleyball" >
+					    <img class="thumb " src="https://universe-files.dacast.com/b0928d58-f5d5-b95b-41a9-8d772a7831ad" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Crete Volleyball						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="2b619337-c1af-5d7c-1cac-ae89ff2ca9f1" title="Lakeview vs Schuyler Football Homecoming 2024" description="Homecoming Football Game 2024" >
+					    <img class="thumb " src="https://universe-files.dacast.com/06157c0f-df73-c42b-7da9-d8009eba94b2" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Lakeview vs Schuyler Football Homecoming 2024						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1163028" title="FB vs Boone Central State Qtr Final" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1163028-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Boone Central State Qtr Final						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1162075" title="VB vs Fairbury - District Final" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1162075-2.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Fairbury - District Final						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1160816" title="VB vs Scotus Sub District Final" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1160816-2.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Scotus Sub District Final						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1160684" title="VB vs Boone Central - Subs" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1160684-2.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Boone Central - Subs						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1160384" title="FB vs Scotus" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1160384-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Scotus						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1158736" title="VB vs Holdrege" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1158736-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Holdrege						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1158735" title="VB vs Adams Central" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1158735-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Adams Central						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1158325" title="VB vs LHNE" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1158325-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs LHNE						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1158323" title="VB Senior Night Intros" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1158323-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB Senior Night Intros						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1157714" title="2021 Homecoming Coronation" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1157714-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	2021 Homecoming Coronation						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1157712" title="FB vs Norht Bend - 2nd Half" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1157712-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Norht Bend - 2nd Half						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1157710" title="FB vs North Bend - 1st Half-Part 2 Thru Halftime " description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1157710-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs North Bend - 1st Half-Part 2 Thru Halftime 						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1157707" title="FB vs North Bend - 1st Half (Part 1)" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1157707-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs North Bend - 1st Half (Part 1)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1156946" title="VB vs St. Paul" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1156946-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs St. Paul						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1156604" title="VB vs Beatrice" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1156604-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Beatrice						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1156182" title="Homecoming Pep Rally" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1156182-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	Homecoming Pep Rally						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1155452" title="SB vs Crete (9/27/21)" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1155452-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	SB vs Crete (9/27/21)						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1154348" title="FB vs Lincoln Christian - Halftime and 2nd Half" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1154348-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Lincoln Christian - Halftime and 2nd Half						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1154347" title="FB vs Lincoln Christian 1st Half" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1154347-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Lincoln Christian 1st Half						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1154346" title="SB vs Seward" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1154346-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	SB vs Seward						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1154331" title="VB vs Boone Central" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1154331-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Boone Central						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1154324" title="VB vs Neb. Christian" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1154324-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Neb. Christian						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1152213" title="FB vs Wayne 2nd Half" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1152213-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Wayne 2nd Half						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1152211" title="FB vs Wayne Halftime" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1152211-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Wayne Halftime						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1152199" title="FB vs Wayne 1st Half" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1152199-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	FB vs Wayne 1st Half						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1152185" title="VB vs York" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1152185-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs York						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1149870" title="VB vs Schuyler" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1149870-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	VB vs Schuyler						</h3>
+				      </a>
+				    			      				    			    				    	  <a class="ondemand-thumb dacast  " href="#ondemand-video" media_id="1148642" title="SB vs Centennial Part 1" description="" >
+					    <img class="thumb old" src="https://images.dacast.com/88949/tf-1148642-1.png?1795236939" />
+					    <span class="play-btn"><img src="https://striv.tv/wp-content/themes/striv/style/img/play-btn-overlay.png" /></span>
+					    <h3>
+						  	SB vs Centennial Part 1						</h3>
+				      </a>
+				    			      				  </div>
+				  </div>
+				  
+				  <div class="clear">&nbsp;</div>
+			    </div>
+			    <a id="prevvids" style="display: none;">Previous</a>
+				<a id="nextvids">Next</a>
+			  </div> <!-- /#ondemand -->
+			  			
+			
+						
+						
+		  </div> <!-- /#stream -->
+		  
+		  		  
+		  <div id="social-feed">
+	  		<div class="grid-sizer"></div>
+	  		
+	  					
+			
+						
+			
+				  		
+		  </div> <!-- /#social-feed -->
+		  
+		  <div id="contact-info" style="display: none;"></div>
+		  
+		  <div id="schedule-info" style="display: none">
+						<div class="event-rows">
+				<h6>Sorry, there are no events in the next six weeks.</h6>			</div>
+			
+						<div class="event-rows scores">
+				<h2>Scores</h2><h6>Sorry, there are no scores from the past six weeks.</h6>			</div>
+			
+						
+		  </div> <!-- /#schedule-info -->
+		  
+	    </div> <!-- /#main-column -->
+	    
+	    <div id="events">
+		    
+		    		    
+		    
+		    <h2>Events</h2>
+		    <div id="events-ticker" class="channel">
+			  <div class="inner">
+			    <div id="events-slider">
+			        			        
+				</div>
+			  </div>
+			  <a id="nextevents"><span class="genericon genericon-expand"></span></a>
+			  <a id="prevevents" style="display: none;"><span class="genericon genericon-collapse"></span></a>
+			</div> <!-- /#events-ticker -->
+		    
+			 			
+						
+			<h2>Links</h2>  
+			<div id="side-links">
+			<a href="https://www.lakeview.esu7.org/" target="_blank">Website</a><a href="https://twitter.com/lakeviewhigh" target="_blank">Twitter</a>			</div>
+			 
+	    </div> <!-- /#events -->
+	    
+	  </div> <!-- /#innercontent -->
+	  
+	  	  
+
+</div> <!-- /#content -->
+  <div id="footer-container">
+    <div id="footer">
+      <div id="footer-column-4">
+        <h5>Latest News</h5>
+        <ul id="latest-news">
+	                     	<li>May 1 - <a href="https://striv.tv/multicam-switching-and-camera-positions/"><strong>Solving Issues with Multicam Switching and Camera Positions</strong></a></li>
+                 	<li>April 25 - <a href="https://striv.tv/business-tech-teacher-survey/">Share Your Insights with Striv: Take our Business &#038; Tech Teachers Survey</a></li>
+                 	<li>April 14 - <a href="https://striv.tv/multicam-switching-equipment-crew-roles-101/">Multicam Switching: Equipment &#038; Crew Roles 101</a></li>
+                </ul>
+      </div>
+    
+      <div id="footer-column-1">
+        <h5>Platform</h5>
+        <ul id="menu-platform-menu" class="menu"><li id="menu-item-2490" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2490"><a href="../../product/index.html">Product</a></li>
+<li id="menu-item-43" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-43"><a href="../../support/index.html">Support</a></li>
+<li id="menu-item-1851" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1851"><a href="../../dashboard/index.html">Dashboard</a></li>
+<li id="menu-item-1811" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1811"><a href="https://striv.tv/get-started/">Find out how to get started today!​</a></li>
+<li id="menu-item-8812" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8812"><a target="_blank" href="http://striv.education">Striv Education</a></li>
+</ul>      </div>
+    
+      <div id="footer-column-2">
+        <h5>Connect</h5>
+        <ul id="socials-list">
+          <li class="blog"><a href="../../blog/index.html"><span></span>Blog</a></li>
+          <li class="facebook"><a href="https://www.facebook.com/StrivTV" target="_blank"><span></span>Facebook</a></li>
+          <li class="twitter"><a href="https://twitter.com/strivtv" target="_blank"><span></span>Twitter</a></li>
+          <li class="youtube"><a href="https://www.youtube.com/channel/UC9bMHN6qWds-ultpM_885-g" target="_blank"><span></span>YouTube</a></li>
+          <li class="instagram"><a href="https://instagram.com/strivtv" target="_blank"><span></span>Instagram</a></li>
+        </ul>
+      </div>
+    
+      <div id="footer-column-3">
+        <h5>Company</h5>
+        <ul id="menu-company-menu" class="menu"><li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="https://striv.tv/our-team/">About</a></li>
+<li id="menu-item-48" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-48"><a href="../../sponsors/index.html">Sponsors</a></li>
+<li id="menu-item-47" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-47"><a href="https://striv.tv/contact/">Contact Us</a></li>
+<li id="menu-item-2547" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2547"><a href="https://striv.tv/privacy-policy/">Privacy Policy</a></li>
+<li id="menu-item-5221" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5221"><a href="https://striv.tv/terms-of-service/">Terms of Service</a></li>
+</ul>      </div>
+    
+      <br class="clear" />
+      
+      <p id="copyright">&copy; 2026 Striv, Inc. All rights reserved.</p>  
+    </div>
+  
+    <p id="credit">Site developed by <a href="http://www.paradigmshiftinteractive.com" target="_blank">Paradigm Shift Interactive</a>.</p>
+  </div>
+
+  
+  </div> <!-- /.mobile-wrapper -->
+  
+  <div id="preload"></div>
+
+  	<script>
+		jQuery.noConflict();
+		
+		jQuery(document).ready(function () { 
+			window.setTimeout(RelatedInfo.init, 2000);			
+		});
+	</script>
+  
+  
+  
+  	
+  <script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/striv/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script id="adrotate-dyngroup-js" src="https://striv.tv/wp-content/plugins/adrotate-pro/library/jquery.adrotate.dyngroup.js"></script>
+<script id="page-links-to-js" src="https://striv.tv/wp-content/plugins/page-links-to/dist/new-tab.js?ver=3.4.1"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://striv.tv/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://striv.tv/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<!-- AdRotate JS -->
+<script type="text/javascript">
+jQuery(document).ready(function(){if(jQuery.fn.gslider) {
+	jQuery('.g-192').gslider({groupid:192,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-204').gslider({groupid:204,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-206').gslider({groupid:206,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-208').gslider({groupid:208,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-217').gslider({groupid:217,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-218').gslider({groupid:218,speed:6000,repeat_impressions:'Y'});
+	jQuery('.g-221').gslider({groupid:221,speed:6000,repeat_impressions:'Y'});
+}});
+</script>
+<!-- /AdRotate JS -->
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" data-cf-beacon='{"version":"2024.11.0","token":"68326eb2b7a5441b80c1b293249bd6c4","r":1,"spa":2}'></script>
+<!-- striv-redesign -->
+<script src="../../redesign/school-colors.js"></script>
+<script src="../../redesign/striv-channel.js"></script>
+<script src="../../redesign/striv-site.js"></script>
+</body>
+</html>
+<!--execution time (s): 1.3365659713745-->
