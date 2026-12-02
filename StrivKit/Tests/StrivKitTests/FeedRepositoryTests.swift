@@ -39,7 +39,8 @@ final class FeedRepositoryTests: XCTestCase {
         XCTAssertEqual(emptyOne.account, feed.dacastAccount)
         XCTAssertFalse(feed.dacastAccount.isEmpty)
         XCTAssertTrue(feed.schools.allSatisfy { $0.channelFetched == now })
-        XCTAssertEqual(feed.generated, now)
+        // one channel page failed, so the refresh is incomplete and due again after 15 minutes
+        XCTAssertEqual(feed.generated, now.addingTimeInterval(-45 * 60))
 
         let schedule = c.requested.filter { $0.contains("upcoming-events/?date=") }
         XCTAssertEqual(schedule.count, 14)
@@ -92,5 +93,40 @@ final class FeedRepositoryTests: XCTestCase {
         XCTAssertEqual(m.channelFetched, now)
         XCTAssertEqual(updated.schools.first { $0.slug == "crete" }, feed.schools[1])
         XCTAssertEqual(c.requested, ["https://striv.tv/channel/milford/"])
+    }
+
+    func testCancelledFetchThrowsAndSavesNothing() async throws {
+        let (c, _) = try makeClient()
+        c.delay = 0.3
+        let repo = makeRepo(c)
+        let task = Task { try await repo.fetchFull() }
+        try await Task.sleep(for: .seconds(0.1))
+        task.cancel()
+        do { _ = try await task.value; XCTFail("expected cancellation") } catch { XCTAssertTrue(error is CancellationError) }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: cacheURL.path))
+    }
+
+    func testFailedChannelKeepsPreviousSchoolAndRetriesSooner() async throws {
+        let (c, list) = try makeClient()
+        let failing = list[0]
+        let previous = Feed(generated: now.addingTimeInterval(-7200), dacastAccount: "acct",
+                            schools: [School(slug: failing.slug, name: failing.name, url: failing.url, logo: "old",
+                                             account: "acct", live: [], videos: [])], events: [])
+        let feed = try await makeRepo(c).fetchFull(previous: previous)
+        XCTAssertEqual(feed.schools.first { $0.slug == failing.slug }?.logo, "old")
+        // incomplete refresh: due again after 15 minutes, not an hour
+        XCTAssertTrue(feed.isStale(now: now.addingTimeInterval(15 * 60 + 1)))
+        XCTAssertFalse(feed.isStale(now: now.addingTimeInterval(60)))
+    }
+
+    func testFailedScheduleDayKeepsPreviousEventsForThatDay() async throws {
+        let (c, _) = try makeClient()
+        c.on("https://striv.tv/upcoming-events/?date=2026-12-03", status: 500, body: "err")
+        // re-register prefix after the specific failure (first match wins)
+        let old = Event(school: "jcc", title: "Old game", sport: "Basketball", gender: "", homeName: "", homeLogo: "",
+                        awayName: "", awayLogo: "", start: centralDate(2026, 12, 3, 18, 0))
+        let previous = Feed(generated: now.addingTimeInterval(-7200), dacastAccount: "acct", schools: [], events: [old])
+        let feed = try await makeRepo(c).fetchFull(previous: previous)
+        XCTAssertTrue(feed.events.contains(old))
     }
 }

@@ -61,6 +61,12 @@ public struct Dacast: Sendable {
         return .ok(url)
     }
 
+    /// Is this one camera broadcasting right now? (Used when playback stalls.)
+    public func isLive(account: String, id: String) async -> Bool {
+        guard let hls = await hlsURL(account: account, kind: "live", id: id) else { return false }
+        return await isOnAir(hls: hls)
+    }
+
     /// Which of these live streams are broadcasting now. Failures count as "not live".
     public func liveStreamIDs(_ streams: [(account: String, id: String)]) async -> Set<String> {
         let pairs = streams.map { [$0.account, $0.id] }

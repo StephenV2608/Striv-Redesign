@@ -116,4 +116,29 @@ final class FeedStoreTests: XCTestCase {
         XCTAssertEqual(Prefs(defaults: defaults).favorites, [])
         XCTAssertNil(Prefs(defaults: defaults).resumePosition("v1"))
     }
+
+    func testResumeChecksLiveImmediately() async throws {
+        try writeCache(generated: now.addingTimeInterval(-60))
+        let c = StubHTTPClient()
+        let store = makeStore(c)
+        await store.start()
+        let before = c.requested.filter { $0.contains("playback.dacast.com") }.count
+        store.setActive(true)
+        try await Task.sleep(for: .seconds(0.3))
+        store.setActive(false)
+        XCTAssertGreaterThan(c.requested.filter { $0.contains("playback.dacast.com") }.count, before)
+    }
+
+    func testCancelledFirstLoadIsNotAnError() async throws {
+        let c = StubHTTPClient()
+        c.on("https://striv.tv/schools/", body: try fixture("schools"))
+        c.delay = 0.3
+        let store = makeStore(c)
+        let task = Task { await store.refresh(force: true) }
+        try await Task.sleep(for: .seconds(0.1))
+        task.cancel()
+        await task.value
+        XCTAssertNotEqual(store.status, .error)
+        XCTAssertFalse(store.isRefreshing)
+    }
 }

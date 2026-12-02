@@ -24,6 +24,13 @@ public func nextDateKeys(_ days: Int, from now: Date) -> [String] {
     return (0..<days).map { f.string(from: cal.date(byAdding: .day, value: $0, to: start)!) }
 }
 
+/// "YYYY-MM-DD" of a date in Central time.
+func dateKey(of date: Date) -> String {
+    var cal = Calendar(identifier: .gregorian); cal.timeZone = central
+    let c = cal.dateComponents([.year, .month, .day], from: date)
+    return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+}
+
 public actor FeedRepository {
     let client: HTTPClient
     let cacheURL: URL
@@ -52,30 +59,41 @@ public actor FeedRepository {
     }
 
     /// Reads the school list, every channel page and 14 days of schedule. ~40 requests.
-    public func fetchFull() async throws -> Feed {
+    /// Pages that fail keep their part of `previous`; an incomplete refresh is due again after 15 minutes.
+    /// Throws `CancellationError` (and saves nothing) if the task is cancelled.
+    public func fetchFull(previous: Feed? = nil) async throws -> Feed {
         let base = StrivKit.baseURL.absoluteString
-        guard let listHTML = await page(base + "/schools/", timeout: 20) else { throw FeedUnavailable() }
+        let listHTML = await page(base + "/schools/", timeout: 20)
+        try Task.checkCancellation()
+        guard let listHTML else { throw FeedUnavailable() }
         let list = parseSchoolList(listHTML)
         guard !list.isEmpty else { throw FeedUnavailable() }
         let fetchedAt = now()
         let client = self.client
+        var complete = true
 
         let keys = nextDateKeys(StrivKit.scheduleDays, from: fetchedAt)
-        let schedulePages = await concurrentMap(keys, limit: 7) { key -> [Event] in
+        let schedulePages = await concurrentMap(keys, limit: 7) { key -> [Event]? in
             guard let u = URL(string: base + "/upcoming-events/?date=" + key),
-                  let (code, body) = try? await client.get(u, timeout: 20), code == 200 else { return [] }
+                  let (code, body) = try? await client.get(u, timeout: 20), code == 200 else { return nil }
             return parseSchedulePage(body, dateKey: key)
         }
+        try Task.checkCancellation()
 
         let urls = list.map(\.url)
         let channelPages = await concurrentMap(urls, limit: 8) { url -> String? in
             guard let u = URL(string: url), let (code, body) = try? await client.get(u, timeout: 25), code == 200 else { return nil }
             return body
         }
+        try Task.checkCancellation()
 
         var schools: [School] = []
         for (i, entry) in list.enumerated() {
-            guard let html = channelPages[i] else { continue }
+            guard let html = channelPages[i] else {
+                complete = false
+                if let old = previous?.schools.first(where: { $0.slug == entry.slug }) { schools.append(old) }
+                continue
+            }
             let d = parseChannelPage(html)
             schools.append(School(slug: entry.slug, name: entry.name, url: entry.url, logo: d.logo, account: d.account,
                                   live: d.live, videos: d.videos, channelFetched: fetchedAt))
@@ -85,7 +103,18 @@ public actor FeedRepository {
         for i in schools.indices where schools[i].account.isEmpty { schools[i].account = account }
         schools.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
 
-        let feed = Feed(generated: fetchedAt, dacastAccount: account, schools: schools, events: schedulePages.flatMap { $0 })
+        var events: [Event] = []
+        for (i, key) in keys.enumerated() {
+            if let page = schedulePages[i] {
+                events += page
+            } else {
+                complete = false
+                events += (previous?.events ?? []).filter { e in e.start.map { dateKey(of: $0) == key } ?? false }
+            }
+        }
+
+        let generated = complete ? fetchedAt : fetchedAt.addingTimeInterval(-(StrivKit.fullRefreshInterval - 15 * 60))
+        let feed = Feed(generated: generated, dacastAccount: account, schools: schools, events: events)
         save(feed)
         return feed
     }

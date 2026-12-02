@@ -43,8 +43,10 @@ public final class FeedStore {
         defer { isRefreshing = false }
         if feed == nil { status = .loading }
         do {
-            feed = try await repository.fetchFull()
+            feed = try await repository.fetchFull(previous: feed)
             status = .ready
+        } catch is CancellationError {
+            // Interrupted (e.g. the app went to the background): not a failure. Try again next time.
         } catch {
             status = feed == nil ? .error : .offline
         }
@@ -74,18 +76,23 @@ public final class FeedStore {
         liveIDs = await dacast.liveStreamIDs(streams)
     }
 
-    /// Foreground: refresh if stale and re-check live streams every 90 s. Background: stop.
+    /// Foreground: refresh if stale and re-check live streams now and every 90 s. Background: stop the live checks.
+    /// Refreshes run in their own task so leaving the app briefly doesn't cut a refresh off halfway.
     public func setActive(_ active: Bool) {
         liveLoop?.cancel()
         liveLoop = nil
         guard active else { return }
+        let wasStarted = started
+        Task { [weak self] in
+            if wasStarted { await self?.refresh(force: false) } else { await self?.start() }
+        }
         liveLoop = Task { [weak self] in
-            if self?.started == true { await self?.refresh(force: false) } else { await self?.start() }
+            if wasStarted { await self?.checkLive() }
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(StrivKit.liveCheckInterval))
                 if Task.isCancelled { break }
                 await self?.checkLive()
-                await self?.refresh(force: false)
+                Task { [weak self] in await self?.refresh(force: false) }
             }
         }
     }

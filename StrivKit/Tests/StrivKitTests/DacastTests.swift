@@ -74,4 +74,15 @@ final class DacastTests: XCTestCase {
         let ids = await Dacast(client: c).liveStreamIDs([("acct", "on"), ("acct", "off"), ("acct", "boom")])
         XCTAssertEqual(ids, ["on"])
     }
+
+    func testIsLive() async {
+        let c = StubHTTPClient()
+        c.on(access("live", "on"), body: #"{"hls":"https://h/on/v.m3u8"}"#)
+        c.on("https://h/on/v.m3u8", body: "#EXTM3U\n#EXTINF:2,\ns.ts")
+        let d = Dacast(client: c)
+        let on = await d.isLive(account: "acct", id: "on")
+        let off = await d.isLive(account: "acct", id: "off")
+        XCTAssertTrue(on)
+        XCTAssertFalse(off)
+    }
 }
