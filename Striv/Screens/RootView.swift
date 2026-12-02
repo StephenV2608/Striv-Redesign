@@ -8,11 +8,11 @@ struct RootView: View {
     var body: some View {
         @Bindable var nav = nav
         TabView(selection: $nav.tab) {
-            stack { HomeView() }
+            stack(.home) { HomeView() }
                 .tabItem { Label("Home", systemImage: "house.fill") }.tag(Tab.home)
-            stack { SchoolsView() }
+            stack(.schools) { SchoolsView() }
                 .tabItem { Label("Schools", systemImage: "building.columns.fill") }.tag(Tab.schools)
-            stack { ScheduleView() }
+            stack(.schedule) { ScheduleView() }
                 .tabItem { Label("Schedule", systemImage: "calendar") }.tag(Tab.schedule)
         }
         .tint(Palette.orange)
@@ -32,14 +32,16 @@ struct RootView: View {
         #endif
     }
 
-    private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
-        TabStack(content: content())
+    private func stack<Content: View>(_ tab: Tab, @ViewBuilder _ content: () -> Content) -> some View {
+        TabStack(tab: tab, content: content())
     }
 }
 
 /// One tab's navigation stack, with the shared loading/error states, destinations and More button.
 private struct TabStack<Content: View>: View {
+    let tab: Tab
     let content: Content
+    var isCurrentTab: Bool { nav.tab == tab }
     @Environment(FeedStore.self) private var store
     @Environment(AppNav.self) private var nav
     @State private var path: [Route] = []
@@ -70,9 +72,14 @@ private struct TabStack<Content: View>: View {
                 }
             }
         }
-        .onAppear {
-            if let slug = nav.debugSchool { path = [.school(slug)]; nav.debugSchool = nil }
-        }
+        .onAppear(perform: openPending)
+        .onChange(of: nav.pendingSchool) { openPending() }
+    }
+
+    private func openPending() {
+        guard let slug = nav.pendingSchool, isCurrentTab else { return }
+        path = [.school(slug)]
+        nav.pendingSchool = nil
     }
 }
 

@@ -16,11 +16,16 @@ public final class Prefs {
     public var appearance: Appearance {
         didSet { defaults.set(appearance.rawValue, forKey: "appearance") }
     }
+    /// Remind 15 minutes before starred schools' games. On by default.
+    public var remindersEnabled: Bool {
+        didSet { defaults.set(remindersEnabled, forKey: "remindersEnabled") }
+    }
 
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         favorites = Set(defaults.stringArray(forKey: "favorites") ?? [])
         appearance = Appearance(rawValue: defaults.string(forKey: "appearance") ?? "") ?? .system
+        remindersEnabled = defaults.object(forKey: "remindersEnabled") as? Bool ?? true
     }
 
     public func toggleFavorite(_ slug: String) {

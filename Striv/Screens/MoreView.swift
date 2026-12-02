@@ -4,6 +4,7 @@ import StrivKit
 struct MoreView: View {
     @Environment(FeedStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @Environment(GameReminders.self) private var reminders
 
     private let links: [(String, String, String)] = [
         ("Broadcast your school's events", "megaphone", "https://striv.tv/product/"),
@@ -27,6 +28,26 @@ struct MoreView: View {
                     .pickerStyle(.segmented)
                     .listRowBackground(Palette.card)
                 }
+                Section {
+                    Toggle(isOn: $prefs.remindersEnabled) {
+                        Label("Game reminders", systemImage: "bell.badge").font(.inter(16)).foregroundStyle(Palette.text)
+                    }
+                    .tint(Palette.orange)
+                    .listRowBackground(Palette.card)
+                    if prefs.remindersEnabled && reminders.authorization == .denied {
+                        Button("Notifications are off for Striv. Turn them on in Settings.") {
+                            if let url = URL(string: UIApplication.openNotificationSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                        .font(.inter(14)).foregroundStyle(Palette.orangeText)
+                        .listRowBackground(Palette.card)
+                    }
+                } header: {
+                    Text("Notifications")
+                } footer: {
+                    Text(prefs.favorites.isEmpty
+                         ? "Star a school to get a reminder 15 minutes before its games."
+                         : "A reminder 15 minutes before games for your starred schools (\(prefs.favorites.count)).")
+                }
                 Section("On striv.tv") {
                     ForEach(links, id: \.2) { title, icon, url in
                         Link(destination: URL(string: url)!) {
@@ -48,5 +69,6 @@ struct MoreView: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.tint(Palette.orangeText) } }
         }
         .presentationDetents([.medium, .large])
+        .task { await reminders.refreshAuthorization() }
     }
 }

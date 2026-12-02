@@ -18,6 +18,6 @@ final class AppNav {
     var schoolsQuery = ""
     var playing: PlayRequest?
     var showMore = false
-    /// Debug only: open this school on launch.
-    var debugSchool: String?
+    /// A school page to open on the current tab (from a tapped reminder, or the -school debug argument).
+    var pendingSchool: String?
 }

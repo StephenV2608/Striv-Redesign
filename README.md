@@ -24,6 +24,10 @@ cd StrivKit && swift test
   `Player/` (Apple's AVPlayerViewController: full screen, picture-in-picture, AirPlay), `Theme/` (all colors, light + dark).
 - No third-party code.
 
+**Game reminders:** starring a school schedules a notification 15 minutes before each of its games (on its own
+channel or playing away), built on the phone from the schedule — no server. iOS allows 60 pending, soonest first;
+they're rebuilt whenever the schedule or stars change. Toggle in ☰ → Notifications.
+
 **Load on striv.tv:** the app downloads the whole site (~40 pages) only when its saved copy is over an hour old or
 someone pulls to refresh; opening a school re-reads that one page if it's over 5 minutes old. The "who's live" check
 every 90 seconds goes to Dacast, not striv.tv.

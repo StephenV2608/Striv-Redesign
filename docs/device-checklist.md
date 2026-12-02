@@ -17,3 +17,5 @@ when a school is live.
       "Offline — showing saved info" note.
 - [ ] **Off-air camera:** open a school when nothing is live and tap a camera. You see "This stream isn't live right
       now…" with a Back button, never a black screen.
+- [ ] **Game reminders:** star a school that has a game today. Allow notifications when asked. 15 minutes before
+      the game a reminder appears; tapping it opens that school's page. Turning off ☰ → Game reminders stops them.

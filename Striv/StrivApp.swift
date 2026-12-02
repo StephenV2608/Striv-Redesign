@@ -6,6 +6,7 @@ import StrivKit
 struct StrivApp: App {
     @State private var store: FeedStore
     @State private var nav = AppNav()
+    @State private var reminders = GameReminders()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -27,7 +28,7 @@ struct StrivApp: App {
         let nav = AppNav()
         if let tab = args.string(forKey: "tab") { nav.tab = tab == "schools" ? .schools : tab == "schedule" ? .schedule : .home }
         if let q = args.string(forKey: "search") { nav.schoolsQuery = q }
-        if let slug = args.string(forKey: "school") { nav.debugSchool = slug }
+        if let slug = args.string(forKey: "school") { nav.pendingSchool = slug }
         _nav = State(initialValue: nav)
         #endif
     }
@@ -37,6 +38,13 @@ struct StrivApp: App {
             RootView()
                 .environment(store)
                 .environment(nav)
+                .environment(reminders)
+                .task { reminders.nav = nav }
+                .task(id: ReminderKey(generated: store.feed?.generated, favorites: store.prefs.favorites,
+                                      enabled: store.prefs.remindersEnabled)) {
+                    await reminders.sync(feed: store.feed, favorites: store.prefs.favorites,
+                                         enabled: store.prefs.remindersEnabled)
+                }
                 .preferredColorScheme(colorScheme)
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     store.setActive(phase == .active)
@@ -51,4 +59,10 @@ struct StrivApp: App {
         case .dark: .dark
         }
     }
+}
+
+private struct ReminderKey: Equatable {
+    let generated: Date?
+    let favorites: Set<String>
+    let enabled: Bool
 }
