@@ -1,2 +1,3 @@
 .DS_Store
 *.zip
+!roku-app/striv-tv-roku.zip

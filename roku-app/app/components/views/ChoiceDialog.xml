@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  White rounded pop-up with a list of pill buttons (site style).
+  Set title, message, buttons; watch `chosen` (button index, or -1 for Back).
+-->
+<component name="ChoiceDialog" extends="Group">
+  <interface>
+    <field id="title" type="string" />
+    <field id="message" type="string" />
+    <field id="buttons" type="array" onChange="build" />
+    <field id="chosen" type="integer" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.cfg = AppConfig()
+    m.box = m.top.findNode("box")
+    m.card = m.top.findNode("card")
+    m.titleLbl = m.top.findNode("titleLbl")
+    m.msgLbl = m.top.findNode("msgLbl")
+    m.list = m.top.findNode("list")
+    m.index = 0
+    m.items = []
+end sub
+
+sub build()
+    m.titleLbl.text = m.top.title
+    m.msgLbl.text = m.top.message
+    titleH = m.titleLbl.boundingRect().height
+    m.msgLbl.translation = [60, 52 + titleH + 14]
+    msgH = m.msgLbl.boundingRect().height
+    listY = 52 + titleH + 14 + msgH + 34
+    m.list.translation = [60, listY]
+    m.list.removeChildrenIndex(m.list.getChildCount(), 0)
+    m.items = []
+    y = 0
+    for each text in m.top.buttons
+        g = m.list.createChild("Group")
+        g.translation = [0, y]
+        bg = g.createChild("Poster")
+        bg.uri = "pkg:/images/ui/pill_h70.9.png"
+        bg.width = 920
+        bg.height = 70
+        lbl = g.createChild("Label")
+        f = CreateObject("roSGNode", "Font")
+        f.uri = m.cfg.fontBodySemi
+        f.size = 27
+        lbl.font = f
+        lbl.text = text
+        lbl.translation = [30, 0]
+        lbl.width = 860
+        lbl.height = 70
+        lbl.vertAlign = "center"
+        m.items.Push({ bg: bg, lbl: lbl })
+        y = y + 82
+    end for
+    h = listY + y - 12 + 44
+    m.card.height = h
+    m.box.translation = [(1920 - 1040) / 2, (1080 - h) / 2]
+    m.index = 0
+    render()
+end sub
+
+sub render()
+    for i = 0 to m.items.Count() - 1
+        if i = m.index
+            m.items[i].bg.blendColor = m.cfg.orange
+            m.items[i].lbl.color = "0xFFFFFFFF"
+        else
+            m.items[i].bg.blendColor = m.cfg.bg
+            m.items[i].lbl.color = m.cfg.text
+        end if
+    end for
+end sub
+
+function onKeyEvent(key as String, press as Boolean) as Boolean
+    if not press then return true
+    if key = "up" and m.index > 0
+        m.index = m.index - 1
+        render()
+    else if key = "down" and m.index < m.items.Count() - 1
+        m.index = m.index + 1
+        render()
+    else if key = "OK"
+        m.top.chosen = m.index
+    else if key = "back"
+        m.top.chosen = -1
+    end if
+    return true
+end function
+  ]]></script>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x1010188C" />
+    <Group id="box">
+      <Poster id="card" uri="pkg:/images/ui/card_r28.9.png" width="1040" />
+      <Label id="titleLbl" translation="[60,52]" width="920" wrap="true" maxLines="2" color="0x16161FFF">
+        <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="44" />
+      </Label>
+      <Label id="msgLbl" width="920" wrap="true" maxLines="3" color="0x6B6B7DFF">
+        <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="28" />
+      </Label>
+      <Group id="list" />
+    </Group>
+  </children>
+</component>

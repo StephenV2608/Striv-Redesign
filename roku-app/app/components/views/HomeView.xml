@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="HomeView" extends="Group">
+  <interface>
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="refresh" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript" uri="pkg:/components/views/RowHelpers.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.hero = m.top.findNode("hero")
+    m.rows = m.top.findNode("rows")
+    StyleRowList(m.rows)
+    m.rows.observeField("rowItemFocused", "onItemFocused")
+    m.rows.observeField("rowItemSelected", "onItemSelected")
+    m.feed = m.global.feed
+    m.hasLiveRow = false
+    build()
+    m.global.observeField("liveIds", "onLiveChanged")
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    m.rows.setFocus(true)
+end sub
+
+sub build()
+    schools = m.feed.schools
+    bySlug = {}
+    for each s in schools
+        bySlug[s.slug] = s
+    end for
+    liveIds = m.global.liveIds
+    if liveIds = invalid then liveIds = {}
+
+    root = CreateObject("roSGNode", "ContentNode")
+
+    live = []
+    for each s in schools
+        for i = 0 to s.live.Count() - 1
+            if liveIds[s.live[i].id] <> invalid then live.Push(LiveTile(s, i, liveIds, true))
+        end for
+    end for
+    m.hasLiveRow = live.Count() > 0
+    if m.hasLiveRow then root.appendChild(NewRow("Live Now", live))
+
+    events = []
+    for each e in m.feed.events
+        s = bySlug[e.school]
+        if s <> invalid then events.Push(EventTile(s, e))
+    end for
+    if events.Count() > 0 then root.appendChild(NewRow("Upcoming Events", events))
+
+    ' Newest videos from every school, taking turns between schools.
+    ' (No rows by sport: many titles don't say the sport, e.g. "Milford vs Clatonia".)
+    root.appendChild(NewRow("Recent Videos", MixedVideos(schools, "", 40)))
+
+    allTiles = []
+    for each s in schools
+        allTiles.Push(SchoolTile(s))
+    end for
+    root.appendChild(NewRow("All Schools", allTiles))
+
+    SetRowContent(m.rows, root)
+    if root.getChildCount() > 0 and root.getChild(0).getChildCount() > 0
+        m.hero.content = root.getChild(0).getChild(0)
+    end if
+end sub
+
+' Called by MainScene when fresh data arrives from striv.tv.
+sub refresh(unused = invalid as Dynamic)
+    m.feed = m.global.feed
+    onLiveChanged()
+end sub
+
+sub onLiveChanged()
+    ' Rebuild, keeping the viewer's place (rows shift by one when "Live Now" appears/disappears).
+    focus = m.rows.rowItemFocused
+    hadLive = m.hasLiveRow
+    hadFocus = m.rows.hasFocus()
+    build()
+    if focus <> invalid and focus.Count() = 2
+        r = focus[0]
+        ' Keep the viewer's place - unless they haven't moved yet (then Live Now shows first).
+        untouched = (focus[0] = 0 and focus[1] = 0)
+        if hadLive and not m.hasLiveRow and not untouched then r = r - 1
+        if not hadLive and m.hasLiveRow and not untouched then r = r + 1
+        if r < 0 then r = 0
+        if r < m.rows.content.getChildCount()
+            row = m.rows.content.getChild(r)
+            c = focus[1]
+            if c >= row.getChildCount() then c = row.getChildCount() - 1
+            if c < 0 then c = 0
+            m.rows.jumpToRowItem = [r, c]
+        end if
+    end if
+    if hadFocus then m.rows.setFocus(true)
+end sub
+
+sub onItemFocused()
+    item = FocusedItem(m.rows)
+    if item <> invalid then m.hero.content = item
+end sub
+
+sub onItemSelected()
+    item = SelectedItem(m.rows)
+    if item <> invalid then m.top.navigate = ActionFor(item)
+end sub
+  ]]></script>
+  <children>
+    <Hero id="hero" translation="[96,148]" />
+    <RowList id="rows" translation="[82,598]" itemSize="[1756,330]" numRows="3"
+      vertFocusAnimationStyle="fixedFocus" />
+  </children>
+</component>

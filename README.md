@@ -20,7 +20,7 @@ Every redesign gets its own folder.
 |:-:|---|---|:-:|
 | 🌐 | [**Website**](website/) | The striv.tv redesign and the *Striv 2026 Demo* WordPress theme | 🟢 Live on staging |
 | 📱 | iPhone app | *Coming soon* | ⚪ |
-| 📺 | Roku app | *Coming soon* | ⚪ |
+| 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
 
 ---
 

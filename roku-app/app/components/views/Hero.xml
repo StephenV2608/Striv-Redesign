@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Featured card at the top of Home (site: dark rounded photo hero).
+  Shows whatever tile is focused. Size 1728x430, placed at [96,148].
+-->
+<component name="Hero" extends="Group">
+  <interface>
+    <field id="content" type="node" onChange="onContent" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.cfg = AppConfig()
+    for each id in ["photo", "image", "ring", "kicker", "kickerBg", "kickerDot", "title", "meta", "b1", "b1Bg", "b2", "b2Bg", "bg", "mask"]
+        m[id] = m.top.findNode(id)
+    end for
+    m.bg.blendColor = m.cfg.heroDark
+    m.mask.blendColor = m.cfg.bg
+    m.b1Bg.blendColor = m.cfg.orange
+    m.top.clippingRect = [0, 0, 1728, 430]
+end sub
+
+sub setPill(lbl as Object, bg as Object, text as String, padL as Float)
+    lbl.text = text
+    bg.visible = (text <> "")
+    lbl.visible = (text <> "")
+    bg.width = lbl.boundingRect().width + padL + 30
+end sub
+
+sub onContent()
+    c = m.top.content
+    if c = invalid then return
+    kicker = ""
+    title = c.title
+    meta = c.subtitle
+    kickColor = m.cfg.orange
+    b1 = "Watch"
+    b2 = ""
+    if c.kind = "live"
+        if c.isLive
+            kicker = "LIVE NOW"
+            kickColor = m.cfg.live
+            b1 = "Watch live"
+        else
+            kicker = "LIVE STREAM"
+        end if
+        title = c.schoolName
+        meta = c.description
+        b2 = "View channel"
+    else if c.kind = "event"
+        kicker = "COMING UP  ·  " + UCase(c.overlay)
+        meta = c.subtitle
+        b1 = "See streams"
+        b2 = c.schoolName
+    else if c.kind = "video"
+        kicker = "ON DEMAND"
+        if c.sportName <> "" and c.sportName <> "Other" then kicker = kicker + "  ·  " + UCase(c.sportName)
+        meta = c.schoolName
+        b1 = "Play"
+    else if c.kind = "school"
+        kicker = "SCHOOL CHANNEL"
+        b1 = "Open channel"
+    end if
+
+    isLive = (c.kind = "live" and c.isLive)
+    m.kickerDot.visible = isLive
+    if isLive
+        m.kicker.translation = [38, 0]
+    else
+        m.kicker.translation = [18, 0]
+    end if
+    m.kicker.text = kicker
+    m.kickerBg.width = m.kicker.translation[0] + m.kicker.boundingRect().width + 18
+    m.kickerBg.blendColor = kickColor
+    m.title.text = title
+    m.meta.text = meta
+    titleH = m.title.boundingRect().height
+    m.meta.translation = [0, 62 + titleH + 10]
+    setPill(m.b1, m.b1Bg, b1, 30)
+    setPill(m.b2, m.b2Bg, b2, 30)
+    m.b2Bg.translation = [m.b1Bg.width + 16, 0]
+    m.b2.translation = [m.b1Bg.width + 16 + 30, 0]
+
+    color = c.color
+    if color = "" then color = m.cfg.orange
+    if (c.kind = "video" or c.kind = "live") and c.image <> ""
+        m.image.uri = c.image
+        m.image.visible = true
+        m.ring.visible = false
+    else
+        m.image.visible = false
+        m.ring.color = color
+        m.ring.uri = c.logo
+        m.ring.visible = true
+    end if
+end sub
+  ]]></script>
+  <children>
+    <Poster id="bg" uri="pkg:/images/ui/card_r28.9.png" width="1728" height="430" />
+    <Poster id="photo" uri="pkg:/images/hero.jpg" width="1728" height="430" loadDisplayMode="scaleToZoom" />
+    <Poster id="image" translation="[628,0]" width="1100" height="430" loadWidth="1100" loadHeight="619" loadDisplayMode="scaleToZoom" visible="false" />
+    <Poster uri="pkg:/images/ui/shade_left.png" width="1728" height="430" loadDisplayMode="scaleToFill" />
+    <LogoRing id="ring" size="300" translation="[1278,65]" />
+
+    <Group translation="[64,56]">
+      <Poster id="kickerBg" uri="pkg:/images/ui/pill_h40.9.png" height="40" />
+      <Poster id="kickerDot" uri="pkg:/images/ui/disc.png" width="10" height="10" translation="[20,15]" visible="false" />
+      <Label id="kicker" height="40" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="20" />
+      </Label>
+      <Label id="title" translation="[0,62]" width="1100" maxLines="2" wrap="true" color="0xFFFFFFFF" lineSpacing="-4">
+        <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="60" />
+      </Label>
+      <Label id="meta" translation="[0,214]" width="1050" wrap="false" color="0xFFFFFFD1">
+        <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="29" />
+      </Label>
+    </Group>
+
+    <Group translation="[64,318]">
+      <Poster id="b1Bg" uri="pkg:/images/ui/pill_h60.9.png" height="60" />
+      <Label id="b1" translation="[30,0]" height="60" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="25" />
+      </Label>
+      <Poster id="b2Bg" uri="pkg:/images/ui/pill_h60.9.png" height="60" blendColor="0xFFFFFF33" />
+      <Label id="b2" height="60" vertAlign="center" color="0xFFFFFFFF">
+        <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="25" />
+      </Label>
+    </Group>
+
+    <Poster id="mask" uri="pkg:/images/ui/mask_r28.9.png" width="1728" height="430" />
+  </children>
+</component>

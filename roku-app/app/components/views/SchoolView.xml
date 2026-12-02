@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A school's channel: live streams, upcoming events, then replays grouped by sport. -->
+<component name="SchoolView" extends="Group">
+  <interface>
+    <field id="slug" type="string" onChange="build" />
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="refresh" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript" uri="pkg:/components/views/RowHelpers.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.cfg = AppConfig()
+    m.top.findNode("bg").color = m.cfg.bg
+    m.top.findNode("bannerBg").blendColor = "0x15151CFF"
+    m.top.findNode("bannerMask").blendColor = m.cfg.bg
+    m.ring = m.top.findNode("ring")
+    m.glow = m.top.findNode("glow")
+    m.bigLogo = m.top.findNode("bigLogo")
+    m.name = m.top.findNode("name")
+    m.chips = m.top.findNode("chips")
+    m.rows = m.top.findNode("rows")
+    StyleRowList(m.rows)
+    m.rows.observeField("rowItemSelected", "onItemSelected")
+    m.feed = m.global.feed
+    m.global.observeField("liveIds", "onLiveChanged")
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    m.rows.setFocus(true)
+end sub
+
+function findSchool(slug as String) as Object
+    for each s in m.feed.schools
+        if s.slug = slug then return s
+    end for
+    return invalid
+end function
+
+sub build()
+    s = findSchool(m.top.slug)
+    if s = invalid then return
+    m.school = s
+    color = SchoolColor(s)
+    m.ring.color = color
+    m.ring.uri = s.logo
+    m.glow.blendColor = color
+    m.bigLogo.uri = s.logo
+    m.name.text = s.name
+
+    liveIds = m.global.liveIds
+    if liveIds = invalid then liveIds = {}
+    root = CreateObject("roSGNode", "ContentNode")
+
+    liveTiles = []
+    anyLive = false
+    for i = 0 to s.live.Count() - 1
+        t = LiveTile(s, i, liveIds, false)
+        if t.isLive
+            anyLive = true
+            t.subtitle = "On air now"
+        else
+            t.subtitle = "Off air"
+        end if
+        if s.live.Count() > 1 then t.subtitle = "Stream " + (i + 1).ToStr() + "  ·  " + t.subtitle
+        liveTiles.Push(t)
+    end for
+    rowTitle = "Watch Live"
+    if liveTiles.Count() > 1 then rowTitle = "Watch Live  ·  " + liveTiles.Count().ToStr() + " streams"
+    if liveTiles.Count() > 0 then root.appendChild(NewRow(rowTitle, liveTiles))
+
+    ev = []
+    for each e in m.feed.events
+        if e.school = s.slug then ev.Push(EventTile(s, e))
+    end for
+    if ev.Count() > 0 then root.appendChild(NewRow("Upcoming", ev))
+
+    vids = s.videos
+    if vids.Count() > 0
+        ' Newest first, in the order the school posted them (no rows by sport:
+        ' many titles don't say the sport).
+        recent = []
+        more = []
+        for i = 0 to vids.Count() - 1
+            if i < 10
+                recent.Push(VideoTile(s, vids[i]))
+            else
+                more.Push(VideoTile(s, vids[i]))
+            end if
+        end for
+        root.appendChild(NewRow("Recent Videos", recent))
+        if more.Count() > 0 then root.appendChild(NewRow("More Videos", more))
+    end if
+
+    chips = []
+    if anyLive then chips.Push({ text: "LIVE NOW", live: true })
+    chips.Push({ text: Plural(s.live.Count(), "live stream") })
+    chips.Push({ text: Plural(vids.Count(), "video") })
+    chips.Push({ text: Plural(ev.Count(), "upcoming game") })
+    showChips(chips)
+
+    SetRowContent(m.rows, root)
+end sub
+
+sub refresh(unused = invalid as Dynamic)
+    m.feed = m.global.feed
+    onLiveChanged()
+end sub
+
+' Pills under the school name, like the site's channel banner.
+sub showChips(chips as Object)
+    m.chips.removeChildrenIndex(m.chips.getChildCount(), 0)
+    x = 0
+    for each c in chips
+        g = m.chips.createChild("Group")
+        g.translation = [x, 0]
+        bg = g.createChild("Poster")
+        bg.uri = "pkg:/images/ui/pill_h42.9.png"
+        bg.height = 42
+        lbl = g.createChild("Label")
+        f = CreateObject("roSGNode", "Font")
+        f.uri = m.cfg.fontBodySemi
+        f.size = 21
+        lbl.font = f
+        lbl.text = c.text
+        lbl.color = "0xFFFFFFFF"
+        lbl.height = 42
+        lbl.vertAlign = "center"
+        padL = 18
+        if c.live = true
+            bg.blendColor = m.cfg.live
+            dot = g.createChild("Poster")
+            dot.uri = "pkg:/images/ui/disc.png"
+            dot.width = 10
+            dot.height = 10
+            dot.translation = [18, 16]
+            padL = 36
+        else
+            bg.blendColor = "0xFFFFFF1F"
+        end if
+        lbl.translation = [padL, 0]
+        w = padL + lbl.boundingRect().width + 18
+        bg.width = w
+        x = x + w + 12
+    end for
+end sub
+
+sub onLiveChanged()
+    if m.school = invalid then return
+    focus = m.rows.rowItemFocused
+    hadFocus = m.rows.hasFocus()
+    build()
+    if focus <> invalid and focus.Count() = 2 and focus[0] < m.rows.content.getChildCount()
+        m.rows.jumpToRowItem = focus
+    end if
+    if hadFocus then m.rows.setFocus(true)
+end sub
+
+sub onItemSelected()
+    item = SelectedItem(m.rows)
+    if item <> invalid then m.top.navigate = ActionFor(item)
+end sub
+  ]]></script>
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" />
+    <!-- dark banner (site: channel hero) -->
+    <Group translation="[96,60]" clippingRect="[0,0,1728,360]">
+      <Poster id="bannerBg" uri="pkg:/images/ui/card_r28.9.png" width="1728" height="360" />
+      <Poster id="glow" uri="pkg:/images/ui/glow.png" width="900" height="900" translation="[-280,-270]" opacity="0.45" />
+      <Poster id="bigLogo" translation="[1108,-60]" width="560" height="560" loadWidth="560" loadHeight="560" loadDisplayMode="scaleToFit" opacity="0.16" />
+      <LogoRing id="ring" size="220" translation="[60,70]" />
+      <Label id="name" translation="[330,70]" width="1300" wrap="false" color="0xFFFFFFFF">
+        <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="66" />
+      </Label>
+      <Group id="chips" translation="[330,178]" />
+      <Label text="Pick a stream below, or scroll down for replays" translation="[330,250]" color="0xFFFFFFB3">
+        <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="23" />
+      </Label>
+      <Poster id="bannerMask" uri="pkg:/images/ui/mask_r28.9.png" width="1728" height="360" />
+    </Group>
+    <RowList id="rows" translation="[82,440]" itemSize="[1756,330]" numRows="2"
+      vertFocusAnimationStyle="fixedFocus" />
+  </children>
+</component>

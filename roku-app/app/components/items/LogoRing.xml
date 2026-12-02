@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- School logo on a white circle with a ring + soft halo in the school color (striv.tv redesign). -->
+<component name="LogoRing" extends="Group">
+  <interface>
+    <field id="uri" type="string" onChange="layout" />
+    <field id="color" type="string" value="0xF98315FF" onChange="layout" />
+    <field id="size" type="float" value="150" onChange="layout" />
+  </interface>
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.halo = m.top.findNode("halo")
+    m.disc = m.top.findNode("disc")
+    m.ring = m.top.findNode("ring")
+    m.logo = m.top.findNode("logo")
+    layout()
+end sub
+
+sub layout()
+    s = m.top.size
+    b = s / 22
+    halo = b * 1.6
+    m.halo.width = s + halo * 2
+    m.halo.height = s + halo * 2
+    m.halo.translation = [-halo, -halo]
+    m.halo.blendColor = m.top.color
+    m.disc.width = s
+    m.disc.height = s
+    m.ring.width = s
+    m.ring.height = s
+    m.ring.blendColor = m.top.color
+    ls = s * 0.68
+    m.logo.width = ls
+    m.logo.height = ls
+    m.logo.loadWidth = ls * 2
+    m.logo.loadHeight = ls * 2
+    m.logo.translation = [(s - ls) / 2, (s - ls) / 2]
+    m.logo.uri = m.top.uri
+end sub
+  ]]></script>
+  <children>
+    <Poster id="halo" uri="pkg:/images/ui/disc.png" opacity="0.14" />
+    <Poster id="disc" uri="pkg:/images/ui/disc.png" />
+    <Poster id="ring" uri="pkg:/images/ui/ring.png" />
+    <Poster id="logo" loadDisplayMode="scaleToFit" />
+  </children>
+</component>

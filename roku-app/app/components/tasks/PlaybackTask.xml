@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resolves a Dacast live/VOD id into a playable HLS URL. -->
+<component name="PlaybackTask" extends="Task">
+  <interface>
+    <field id="request" type="assocarray" />  <!-- {account, kind: "live"|"vod", id} -->
+    <field id="result" type="assocarray" />   <!-- {ok, url, message} -->
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.functionName = "resolve"
+end sub
+
+sub resolve()
+    req = m.top.request
+    r = HttpGet(DacastAccessUrl(req.account, req.kind, req.id))
+    hls = ""
+    if r.code = 200
+        j = ParseJson(r.body)
+        if j <> invalid and j.hls <> invalid then hls = j.hls
+    end if
+    if hls = ""
+        m.top.result = { ok: false, url: "", message: "This video isn't available right now. Please try again later." }
+        return
+    end if
+    if req.kind = "live"
+        p = HttpGet(hls, 10000)
+        if p.code = 200 and not HasSegments(p.body)
+            v = FirstVariantUrl(hls, p.body)
+            if v <> "" then p = HttpGet(v, 10000)
+        end if
+        if p.code <> 200 or not HasSegments(p.body)
+            m.top.result = { ok: false, url: "", message: "This stream isn't live right now. Check the schedule for the next broadcast." }
+            return
+        end if
+    end if
+    m.top.result = { ok: true, url: hls, message: "" }
+end sub
+  ]]></script>
+</component>

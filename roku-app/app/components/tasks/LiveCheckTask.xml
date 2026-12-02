@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Works out which Dacast live streams are on air right now.
+  For each stream: ask Dacast for its HLS URL, then request the playlist.
+  200 = live, 404 = offline (same behaviour the web player relies on).
+-->
+<component name="LiveCheckTask" extends="Task">
+  <interface>
+    <field id="streams" type="array" />      <!-- [{account, id}] -->
+    <field id="liveIds" type="assocarray" /> <!-- {streamId: previewImageUrl} for streams on air -->
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.functionName = "check"
+end sub
+
+sub check()
+    streams = m.top.streams
+    accessUrls = []
+    for each s in streams
+        accessUrls.Push(DacastAccessUrl(s.account, "live", s.id))
+    end for
+    access = HttpGetMany(accessUrls)
+
+    hlsUrls = []
+    hlsOwner = []
+    previews = []
+    for i = 0 to streams.Count() - 1
+        if access[i].code = 200
+            j = ParseJson(access[i].body)
+            if j <> invalid and j.hls <> invalid and j.hls <> ""
+                hlsUrls.Push(j.hls)
+                hlsOwner.Push(streams[i].id)
+                pv = "live"
+                if j.preview <> invalid and j.preview <> "" then pv = j.preview
+                previews.Push(pv)
+            end if
+        end if
+    end for
+
+    ' Master playlist answers even when nothing is broadcasting, so also open the
+    ' first variant playlist and require real video segments (#EXTINF).
+    playlists = HttpGetMany(hlsUrls)
+    varUrls = []
+    varOwner = []
+    varPreview = []
+    for i = 0 to playlists.Count() - 1
+        if playlists[i].code = 200 and Instr(1, playlists[i].body, "#EXTM3U") > 0
+            if HasSegments(playlists[i].body)
+                varUrls.Push(hlsUrls[i])
+            else
+                varUrls.Push(FirstVariantUrl(hlsUrls[i], playlists[i].body))
+            end if
+            varOwner.Push(hlsOwner[i])
+            varPreview.Push(previews[i])
+        end if
+    end for
+    live = {}
+    variants = HttpGetMany(varUrls)
+    for i = 0 to variants.Count() - 1
+        if variants[i].code = 200 and HasSegments(variants[i].body)
+            live[varOwner[i]] = varPreview[i]
+        end if
+    end for
+    m.top.liveIds = live
+end sub
+  ]]></script>
+</component>

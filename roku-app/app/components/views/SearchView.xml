@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search schools and videos. Keyboard on the left, results on the right. -->
+<component name="SearchView" extends="Group">
+  <interface>
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="refresh" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript" uri="pkg:/components/views/RowHelpers.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.hint = m.top.findNode("hint")
+    m.hint.color = AppConfig().textMuted
+    m.keyboard = m.top.findNode("keyboard")
+    m.keyboard.observeField("text", "onQuery")
+    ' white keyboard with dark keys and an orange focus, like the site
+    cfg = AppConfig()
+    m.keyboard.keyColor = cfg.text
+    m.keyboard.focusedKeyColor = "0xFFFFFFFF"
+    m.keyboard.keyboardBitmapUri = "pkg:/images/ui/card_r18.9.png"
+    m.keyboard.focusBitmapUri = "pkg:/images/ui/focus_key.9.png"
+    m.keyboard.textEditBox.textColor = cfg.text
+    m.keyboard.textEditBox.hintTextColor = cfg.textMuted
+    m.keyboard.textEditBox.hintText = "Search schools and videos"
+    m.rows = m.top.findNode("rows")
+    StyleRowList(m.rows)
+    m.rows.observeField("rowItemSelected", "onItemSelected")
+    m.feed = m.global.feed
+    onQuery()
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    m.keyboard.setFocus(true)
+end sub
+
+sub refresh(unused = invalid as Dynamic)
+    m.feed = m.global.feed
+    onQuery()
+end sub
+
+sub onQuery()
+    q = LCase(m.keyboard.text.Trim())
+    root = CreateObject("roSGNode", "ContentNode")
+    if Len(q) < 2
+        m.hint.text = "Type a school, mascot, sport or opponent."
+        SetRowContent(m.rows, root)
+        return
+    end if
+    schools = []
+    videos = []
+    for each s in m.feed.schools
+        sname = LCase(s.name)
+        if Instr(1, sname, q) > 0 or Instr(1, s.slug, q) > 0 then schools.Push(SchoolTile(s))
+        for each v in s.videos
+            if videos.Count() >= 60 then exit for
+            if Instr(1, LCase(v.title), q) > 0 or Instr(1, LCase(v.sport), q) > 0
+                videos.Push(VideoTile(s, v))
+            end if
+        end for
+    end for
+    if schools.Count() > 0 then root.appendChild(NewRow("Schools", schools))
+    if videos.Count() > 0 then root.appendChild(NewRow("Videos", videos))
+    if root.getChildCount() = 0
+        m.hint.text = "No results for """ + m.keyboard.text + """"
+    else
+        m.hint.text = Plural(schools.Count(), "school") + "  ·  " + Plural(videos.Count(), "video")
+    end if
+    SetRowContent(m.rows, root)
+end sub
+
+sub onItemSelected()
+    item = SelectedItem(m.rows)
+    if item <> invalid then m.top.navigate = ActionFor(item)
+end sub
+
+function onKeyEvent(key as String, press as Boolean) as Boolean
+    if not press then return false
+    hasResults = m.rows.content <> invalid and m.rows.content.getChildCount() > 0
+    if key = "right" and m.keyboard.isInFocusChain() and hasResults
+        m.rows.setFocus(true)
+        return true
+    else if key = "left" and m.rows.isInFocusChain()
+        m.keyboard.setFocus(true)
+        return true
+    end if
+    return false
+end function
+  ]]></script>
+  <children>
+    <Label text="Search" translation="[96,150]" color="0x16161FFF">
+      <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="60" />
+    </Label>
+    <MiniKeyboard id="keyboard" translation="[96,300]" />
+    <Label id="hint" translation="[760,248]" width="1060">
+      <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="27" />
+    </Label>
+    <RowList id="rows" translation="[746,290]" itemSize="[1100,330]" numRows="2"
+      vertFocusAnimationStyle="fixedFocus" />
+  </children>
+</component>

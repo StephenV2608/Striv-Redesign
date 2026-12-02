@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Striv hero background</title>
+<!-- Background for the Home hero card (1728x430). Rendered by tools/make_store_art.sh. -->
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1728px; height: 430px; overflow: hidden; background: #111117; }
+  .glow { position: absolute; left: 1040px; top: 215px; width: 1500px; height: 900px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(249,131,21,.38), rgba(249,131,21,.10) 55%, rgba(249,131,21,0)); }
+  .glow2 { position: absolute; left: 260px; top: 520px; width: 900px; height: 500px; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(196,95,0,.22), rgba(196,95,0,0)); }
+  canvas { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); opacity: .10; }
+  .lines { position: absolute; inset: 0;
+    background: repeating-linear-gradient(-12deg, rgba(255,255,255,.025) 0 2px, rgba(255,255,255,0) 2px 26px); }
+</style>
+</head>
+<body>
+  <div class="glow"></div><div class="glow2"></div><div class="lines"></div>
+  <canvas id="logo"></canvas>
+<script>
+  // Big Striv logo, all white (watermark style)
+  const img = new Image();
+  img.onload = () => {
+    const c = document.getElementById("logo"), ctx = c.getContext("2d");
+    const w = 920, h = Math.round(w * img.height / img.width);
+    c.width = w; c.height = h;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h), p = d.data;
+    for (let i = 0; i < p.length; i += 4) { p[i] = p[i + 1] = p[i + 2] = 255; }
+    ctx.putImageData(d, 0, 0);
+    document.title = "READY";
+  };
+  img.src = "striv-logo.png";
+</script>
+</body>
+</html>

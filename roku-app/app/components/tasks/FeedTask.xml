@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Loads Striv content.
+  1. Shows the last saved copy right away (cachefs:, else the copy bundled in the app).
+  2. Then reads striv.tv live: the schools list, every school's channel page
+     (live streams + replays) and the next 14 days of the schedule.
+     A school added on striv.tv appears here automatically.
+  Set skipCache = true for the periodic background refresh.
+-->
+<component name="FeedTask" extends="Task">
+  <interface>
+    <field id="skipCache" type="boolean" value="false" />
+    <field id="feed" type="assocarray" />
+    <field id="source" type="string" />  <!-- cache | bundled | hosted | live -->
+    <field id="error" type="string" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/StrivParse.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.functionName = "load"
+end sub
+
+function CachePath() as String
+    return "cachefs:/striv-feed.json"
+end function
+
+sub publish(feed as Object, source as String)
+    ApplyColors(feed)
+    m.top.source = source
+    m.top.feed = feed
+end sub
+
+' Adds each school's color (same list as the striv.tv redesign: data/school-colors.json)
+' and the team abbreviations/colors for every event.
+sub ApplyColors(feed as Object)
+    if m.colors = invalid
+        m.colors = ParseJson(ReadAsciiFile("pkg:/data/school-colors.json"))
+        if m.colors = invalid then m.colors = { accent: {}, channels: {}, names: {} }
+    end if
+    c = m.colors
+    reLogo = CreateObject("roRegex", "Logo-([^./?]+)\.", "")
+    for each s in feed.schools
+        abbr = c.channels[s.slug]
+        if abbr = invalid then abbr = c.names[LCase(s.name)]
+        if abbr = invalid then abbr = ""
+        s.abbr = abbr
+        s.color = RokuColor(c.accent[abbr])
+    end for
+    bySlug = {}
+    for each s in feed.schools
+        bySlug[s.slug] = s
+    end for
+    for each e in feed.events
+        e.homeAbbr = ""
+        e.awayAbbr = ""
+        if e.homeLogo <> invalid
+            mm = reLogo.Match(e.homeLogo)
+            if mm.Count() > 1 then e.homeAbbr = mm[1]
+        end if
+        if e.awayLogo <> invalid
+            mm = reLogo.Match(e.awayLogo)
+            if mm.Count() > 1 then e.awayAbbr = mm[1]
+        end if
+        e.color = RokuColor(c.accent[UCase(e.homeAbbr)])
+        s = bySlug[e.school]
+        if e.color = "" and s <> invalid then e.color = s.color
+        if e.homeAbbr = "" and s <> invalid then e.homeAbbr = s.abbr
+    end for
+end sub
+
+' "#rrggbb" -> "0xRRGGBBFF" ("" when unknown: the app then uses Striv orange)
+function RokuColor(hex as Dynamic) as String
+    if hex = invalid or Len(hex) <> 7 then return ""
+    return "0x" + UCase(Mid(hex, 2)) + "FF"
+end function
+
+sub load()
+    cfg = AppConfig()
+    if not m.top.skipCache
+        cached = ParseJson(ReadAsciiFile(CachePath()))
+        if cached <> invalid and cached.schools <> invalid and cached.schools.Count() > 0
+            publish(cached, "cache")
+        else
+            bundled = ParseJson(ReadAsciiFile("pkg:/data/feed.json"))
+            if bundled <> invalid then publish(bundled, "bundled")
+        end if
+    end if
+
+    fresh = invalid
+    if cfg.liveFromStriv then fresh = SyncFromStriv()
+    if fresh = invalid and cfg.feedUrl <> ""
+        r = HttpGet(cfg.feedUrl, 20000)
+        if r.code = 200 then fresh = ParseJson(r.body)
+        if fresh <> invalid then m.top.source = "hosted"
+    end if
+
+    if fresh <> invalid and fresh.schools <> invalid and fresh.schools.Count() > 0
+        WriteAsciiFile(CachePath(), FormatJson(fresh))
+        publish(fresh, "live")
+    else if m.top.feed = invalid or m.top.feed.schools = invalid
+        m.top.error = "We couldn't load Striv right now. Check your connection and try again."
+    end if
+end sub
+
+' Builds the whole feed from striv.tv. Returns invalid if the site can't be read.
+function SyncFromStriv() as Object
+    base = StrivBase()
+
+    list = HttpGet(base + "/schools/", 20000)
+    if list.code <> 200 then return invalid
+    schools = ParseSchoolList(list.body)
+    if schools.Count() = 0 then return invalid
+
+    ' Schedule: next 14 days
+    keys = NextDateKeys(AppConfig().scheduleDays)
+    urls = []
+    for each k in keys
+        urls.Push(base + "/upcoming-events/?date=" + k)
+    end for
+    pages = HttpGetMany(urls, 7, 20000)
+    events = []
+    for i = 0 to pages.Count() - 1
+        if pages[i].code = 200
+            for each e in ParseSchedulePage(pages[i].body, keys[i])
+                e.when = FormatEventTime(e.start, keys[i])
+                events.Push(e)
+            end for
+        end if
+    end for
+
+    ' Channel pages
+    urls = []
+    for each s in schools
+        urls.Push(s.url)
+    end for
+    pages = HttpGetMany(urls, 8, 25000)
+    rules = CompiledSportRules()
+    out = []
+    account = ""
+    for i = 0 to schools.Count() - 1
+        if pages[i].code = 200
+            d = ParseChannelPage(pages[i].body, rules)
+            if account = "" then account = d.account
+            out.Push({ slug: schools[i].slug, name: schools[i].name, logo: d.logo, account: d.account, live: d.live, videos: d.videos })
+        end if
+    end for
+    if out.Count() = 0 then return invalid
+    for each s in out
+        if s.account = "" then s.account = account
+    end for
+    out.SortBy("name", "i")
+
+    now = CreateObject("roDateTime")
+    return { version: 2, generated: now.ToISOString(), dacastAccount: account, schools: out, events: events }
+end function
+  ]]></script>
+</component>

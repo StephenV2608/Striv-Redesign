@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Top navigation: logo, tabs (Home / Schedule / Schools / Search) and clock. -->
+<component name="NavBar" extends="Group">
+  <interface>
+    <field id="selected" type="integer" value="0" onChange="render" />
+    <field id="chosen" type="integer" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.cfg = AppConfig()
+    m.tabs = ["Home", "Schedule", "Schools", "Search"]
+    m.labels = []
+    m.focusIndex = 0
+    m.tabGroup = m.top.findNode("tabs")
+    m.underline = m.top.findNode("underline")
+    m.pill = m.top.findNode("pill")
+    m.underline.color = m.cfg.orange
+    m.pill.blendColor = m.cfg.orange
+
+    x = 0
+    for i = 0 to m.tabs.Count() - 1
+        lbl = m.tabGroup.createChild("Label")
+        f = CreateObject("roSGNode", "Font")
+        f.uri = m.cfg.fontHeadSemi
+        f.size = 29
+        lbl.font = f
+        lbl.text = m.tabs[i]
+        lbl.height = 60
+        lbl.vertAlign = "center"
+        w = lbl.boundingRect().width
+        lbl.translation = [x + 26, 0]
+        m.labels.Push({ node: lbl, x: x + 26, w: w })
+        x = x + w + 52 + 12
+    end for
+
+    m.clock = m.top.findNode("clock")
+    m.clockTimer = m.top.findNode("clockTimer")
+    m.clockTimer.observeField("fire", "updateClock")
+    m.clockTimer.control = "start"
+    updateClock()
+
+    m.top.observeField("focusedChild", "render")
+    render()
+end sub
+
+sub updateClock()
+    now = CreateObject("roDateTime")
+    now.ToLocalTime()
+    h = now.GetHours()
+    mins = now.GetMinutes()
+    ampm = "AM"
+    if h >= 12 then ampm = "PM"
+    h12 = h mod 12
+    if h12 = 0 then h12 = 12
+    mm = mins.ToStr()
+    if mins < 10 then mm = "0" + mm
+    m.clock.text = h12.ToStr() + ":" + mm + " " + ampm
+end sub
+
+sub render()
+    focused = m.top.hasFocus()
+    if focused and m.wasFocused <> true then m.focusIndex = m.top.selected
+    m.wasFocused = focused
+    for i = 0 to m.labels.Count() - 1
+        lbl = m.labels[i].node
+        if focused and i = m.focusIndex
+            lbl.color = "0xFFFFFFFF"
+        else if i = m.top.selected
+            lbl.color = m.cfg.text
+        else
+            lbl.color = m.cfg.textMuted
+        end if
+    end for
+    sel = m.labels[m.top.selected]
+    m.underline.translation = [sel.x, 74]
+    m.underline.width = sel.w
+    m.underline.visible = not focused
+    m.pill.visible = focused
+    if focused
+        f = m.labels[m.focusIndex]
+        m.pill.translation = [f.x - 26, 0]
+        m.pill.width = f.w + 52
+    end if
+end sub
+
+function onKeyEvent(key as String, press as Boolean) as Boolean
+    if not press then return false
+    if key = "left" and m.focusIndex > 0
+        m.focusIndex = m.focusIndex - 1
+        render()
+        return true
+    else if key = "right" and m.focusIndex < m.labels.Count() - 1
+        m.focusIndex = m.focusIndex + 1
+        render()
+        return true
+    else if key = "OK"
+        m.top.chosen = m.focusIndex
+        return true
+    end if
+    return false
+end function
+  ]]></script>
+  <children>
+    <Rectangle width="1920" height="116" color="0xFFFFFFFF" />
+    <Rectangle width="1920" height="1" translation="[0,116]" color="0x14142817" />
+    <Rectangle width="1920" height="6" translation="[0,117]" color="0x1414280A" />
+    <Poster uri="pkg:/images/logo-dark.png" width="130" height="48" translation="[96,34]" />
+    <Group translation="[300,28]">
+      <Poster id="pill" uri="pkg:/images/ui/pill_h60.9.png" height="60" visible="false" />
+      <Group id="tabs" />
+      <Rectangle id="underline" height="5" />
+    </Group>
+    <Label id="clock" translation="[1524,28]" width="300" height="60" horizAlign="right" vertAlign="center" color="0x6B6B7DFF">
+      <Font role="font" uri="pkg:/fonts/Outfit-600.ttf" size="28" />
+    </Label>
+    <Timer id="clockTimer" repeat="true" duration="20" />
+  </children>
+</component>

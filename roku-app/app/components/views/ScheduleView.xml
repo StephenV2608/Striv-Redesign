@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Upcoming broadcasts grouped by day. -->
+<component name="ScheduleView" extends="Group">
+  <interface>
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="refresh" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript" uri="pkg:/components/views/RowHelpers.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.findNode("sub").color = AppConfig().textMuted
+    m.rows = m.top.findNode("rows")
+    m.empty = m.top.findNode("empty")
+    StyleRowList(m.rows)
+    m.rows.observeField("rowItemSelected", "onItemSelected")
+    build()
+end sub
+
+sub refresh(unused = invalid as Dynamic)
+    hadFocus = m.rows.hasFocus()
+    build()
+    if hadFocus then takeFocus()
+end sub
+
+sub build()
+    feed = m.global.feed
+    bySlug = {}
+    for each s in feed.schools
+        bySlug[s.slug] = s
+    end for
+
+    root = CreateObject("roSGNode", "ContentNode")
+    days = {}
+    order = []
+    for each e in feed.events
+        s = bySlug[e.school]
+        if s <> invalid
+            key = Left(e.start, 10)
+            if key = "" then key = "zzzz"
+            if days[key] = invalid
+                days[key] = []
+                order.Push(key)
+            end if
+            days[key].Push(EventTile(s, e))
+        end if
+    end for
+    order.Sort()
+    for each key in order
+        root.appendChild(NewRow(DayLabel(key) + "  ·  " + Plural(days[key].Count(), "event"), days[key]))
+    end for
+    m.empty.visible = (order.Count() = 0)
+    SetRowContent(m.rows, root)
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    if m.rows.content <> invalid and m.rows.content.getChildCount() > 0 then m.rows.setFocus(true)
+end sub
+
+sub onItemSelected()
+    item = SelectedItem(m.rows)
+    if item <> invalid then m.top.navigate = ActionFor(item)
+end sub
+  ]]></script>
+  <children>
+    <Label text="Schedule" translation="[96,150]" color="0x16161FFF">
+      <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="60" />
+    </Label>
+    <Label id="sub" text="Next 14 days  ·  All times Central  ·  Live from striv.tv" translation="[96,232]">
+      <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="27" />
+    </Label>
+    <Label id="empty" visible="false" text="No events are scheduled yet. Check back soon!" translation="[96,340]" color="0x16161FFF">
+      <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="32" />
+    </Label>
+    <RowList id="rows" translation="[82,290]" itemSize="[1756,320]" numRows="3"
+      vertFocusAnimationStyle="fixedFocus" />
+  </children>
+</component>

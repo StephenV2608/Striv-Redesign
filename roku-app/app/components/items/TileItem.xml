@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One card used by every RowList / MarkupGrid, styled like the striv.tv redesign.
+  kind = video | live -> white card, 400x320 (16:9 picture + title)
+  kind = event        -> "Coming up" matchup card, 400x236
+  kind = school       -> school card with logo ring, 240x270
+-->
+<component name="TileItem" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="onContent" />
+    <field id="focusPercent" type="float" onChange="onFocus" />
+    <field id="rowFocusPercent" type="float" value="1" onChange="onFocus" />
+    <field id="rowListHasFocus" type="boolean" onChange="onFocus" />
+    <field id="gridHasFocus" type="boolean" onChange="onFocus" />
+  </interface>
+
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/items/TileItem.brs" />
+
+  <children>
+    <Group id="root">
+      <Poster id="shadow" uri="pkg:/images/ui/shadow_r18.9.png" />
+      <Poster id="card" uri="pkg:/images/ui/card_r18.9.png" />
+
+      <!-- video / live -->
+      <Group id="mediaGroup">
+        <Group clippingRect="[0,0,400,225]">
+          <Rectangle id="mediaBg" width="400" height="225" color="0x1B1B22FF" />
+          <Poster id="mediaGlow" uri="pkg:/images/ui/glow.png" width="420" height="300" translation="[-10,-38]" opacity="0.55" />
+          <LogoRing id="mediaRing" size="150" translation="[125,37]" />
+          <Poster id="image" width="400" height="225" loadWidth="400" loadHeight="225" loadDisplayMode="scaleToZoom" />
+        </Group>
+        <Group id="badge" translation="[14,14]">
+          <Poster id="badgeBg" uri="pkg:/images/ui/pill_h36.9.png" height="36" />
+          <Poster id="badgeDot" uri="pkg:/images/ui/disc.png" width="10" height="10" translation="[16,13]" />
+          <Label id="badgeText" height="36" vertAlign="center" color="0xFFFFFFFF">
+            <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="18" />
+          </Label>
+        </Group>
+        <Group id="chip" translation="[14,177]">
+          <Poster id="chipBg" uri="pkg:/images/ui/pill_h34.9.png" height="34" blendColor="0xFFFFFFEB" />
+          <Label id="chipText" height="34" vertAlign="center" translation="[14,0]" color="0x16161FFF">
+            <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="19" />
+          </Label>
+        </Group>
+        <Label id="title" translation="[20,239]" width="360" wrap="false" color="0x16161FFF">
+          <Font role="font" uri="pkg:/fonts/Inter-600.ttf" size="25" />
+        </Label>
+        <Label id="subtitle" translation="[20,274]" width="360" wrap="false" color="0x6B6B7DFF">
+          <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="23" />
+        </Label>
+      </Group>
+
+      <!-- event ("Coming up" card) -->
+      <Group id="eventGroup">
+        <Rectangle id="topBar" width="400" height="7" />
+        <Label id="evDate" translation="[24,22]" color="0x16161FFF">
+          <Font role="font" uri="pkg:/fonts/Outfit-700.ttf" size="24" />
+        </Label>
+        <Label id="evTime" translation="[24,22]" width="352" horizAlign="right" color="0xC45F00FF">
+          <Font role="font" uri="pkg:/fonts/Outfit-700.ttf" size="24" />
+        </Label>
+        <Group id="awayTeam">
+          <Poster id="awayLogo" width="76" height="76" loadWidth="152" loadHeight="152" translation="[27,0]" loadDisplayMode="scaleToFit" />
+          <Label id="awayAbbr" width="130" translation="[0,84]" horizAlign="center" wrap="false" color="0x16161FFF">
+            <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="22" />
+          </Label>
+        </Group>
+        <Label id="evAt" text="at" width="60" height="76" translation="[170,62]" horizAlign="center" vertAlign="center" color="0x6B6B7DFF">
+          <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="20" />
+        </Label>
+        <Group id="homeTeam">
+          <Poster id="homeLogo" width="76" height="76" loadWidth="152" loadHeight="152" translation="[27,0]" loadDisplayMode="scaleToFit" />
+          <Label id="homeAbbr" width="130" translation="[0,84]" horizAlign="center" wrap="false" color="0x16161FFF">
+            <Font role="font" uri="pkg:/fonts/Inter-700.ttf" size="22" />
+          </Label>
+        </Group>
+        <Rectangle width="352" height="1" translation="[24,184]" color="0x14142817" />
+        <Poster id="sportIcon" width="22" height="22" translation="[24,199]" />
+        <Label id="evFoot" translation="[54,194]" width="322" height="32" vertAlign="center" wrap="false" color="0x6B6B7DFF">
+          <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="22" />
+        </Label>
+      </Group>
+
+      <!-- school card -->
+      <Group id="schoolGroup">
+        <LogoRing id="schoolRing" size="124" translation="[58,18]" />
+        <Label id="schoolName" translation="[12,152]" width="216" height="70" horizAlign="center" vertAlign="top" wrap="true" maxLines="2" lineSpacing="0" color="0x16161FFF">
+          <Font role="font" uri="pkg:/fonts/Inter-600.ttf" size="22" />
+        </Label>
+      </Group>
+
+      <!-- rounds every corner against the page background -->
+      <Poster id="mask" uri="pkg:/images/ui/mask_r18.9.png" blendColor="0xEEF0F4FF" />
+      <!-- focus ring last, so the corner mask never covers it -->
+      <Poster id="focusRing" uri="pkg:/images/ui/focus_r18.9.png" opacity="0" />
+    </Group>
+  </children>
+</component>

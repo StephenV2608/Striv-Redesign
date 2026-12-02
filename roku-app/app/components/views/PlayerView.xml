@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen player. Resolves the Dacast HLS URL, then plays it. -->
+<component name="PlayerView" extends="Group">
+  <interface>
+    <field id="item" type="assocarray" onChange="start" />
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="stopPlayback" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    cfg = AppConfig()
+    m.video = m.top.findNode("video")
+    m.status = m.top.findNode("status")
+    m.statusTitle = m.top.findNode("statusTitle")
+    m.statusText = m.top.findNode("statusText")
+    m.statusText.color = cfg.textMuted
+    m.video.observeField("state", "onState")
+    m.video.retrievingBar.filledBarBlendColor = cfg.orange
+    m.video.bufferingBar.filledBarBlendColor = cfg.orange
+    m.video.trickPlayBar.filledBarBlendColor = cfg.orange
+    m.failed = false
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    if m.failed
+        m.top.setFocus(true)
+    else
+        m.video.setFocus(true)
+    end if
+end sub
+
+sub start()
+    it = m.top.item
+    showStatus(it.title, "Loading…")
+    m.task = CreateObject("roSGNode", "PlaybackTask")
+    m.task.request = { account: it.account, kind: it.kind, id: it.id }
+    m.task.observeField("result", "onResolved")
+    m.task.control = "RUN"
+end sub
+
+sub onResolved()
+    r = m.task.result
+    it = m.top.item
+    if not r.ok
+        fail(r.message)
+        return
+    end if
+    content = CreateObject("roSGNode", "ContentNode")
+    content.url = r.url
+    content.streamFormat = "hls"
+    content.title = it.title
+    content.secondaryTitle = it.subtitle
+    content.live = (it.kind = "live")
+    m.video.content = content
+    m.video.visible = true
+    m.video.control = "play"
+    m.video.setFocus(true)
+end sub
+
+sub onState()
+    st = m.video.state
+    if st = "playing"
+        m.status.visible = false
+    else if st = "error"
+        fail("Playback error. " + m.video.errorMsg)
+    else if st = "finished"
+        m.top.navigate = { action: "close" }
+    end if
+end sub
+
+sub showStatus(title as String, text as String)
+    m.statusTitle.text = title
+    m.statusText.text = text
+    m.status.visible = true
+end sub
+
+sub fail(message as String)
+    m.failed = true
+    m.video.control = "stop"
+    m.video.visible = false
+    showStatus(m.top.item.title, message + Chr(10) + Chr(10) + "Press Back to return.")
+    m.top.setFocus(true)
+end sub
+
+sub stopPlayback(unused = invalid as Dynamic)
+    m.video.control = "stop"
+    m.video.content = invalid
+end sub
+  ]]></script>
+  <children>
+    <Rectangle width="1920" height="1080" color="0x000000FF" />
+    <Video id="video" width="1920" height="1080" visible="false" enableUI="true" />
+    <Group id="status" translation="[260,400]">
+      <Poster uri="pkg:/images/logo.png" width="160" height="61" />
+      <Label id="statusTitle" translation="[0,100]" width="1400" wrap="false" color="0xFFFFFFFF">
+        <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="52" />
+      </Label>
+      <Label id="statusText" translation="[0,180]" width="1400" wrap="true" maxLines="4">
+        <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="31" />
+      </Label>
+    </Group>
+  </children>
+</component>

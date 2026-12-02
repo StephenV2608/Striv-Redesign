@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  App shell: loads the feed, keeps live status fresh, owns the nav bar and a
+  stack of detail screens (School, Player) on top of the four tabs.
+-->
+<component name="MainScene" extends="Scene">
+  <interface>
+    <field id="launchArgs" type="assocarray" onChange="onLaunchArgs" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" />
+    <Group id="tabs" />
+    <NavBar id="nav" visible="false" />
+    <Group id="details" />
+    <Group id="loading">
+      <Poster uri="pkg:/images/logo-dark.png" width="222" height="82" translation="[849,440]" />
+      <Label id="loadingText" text="Loading games and replays…" translation="[0,560]" width="1920" horizAlign="center">
+        <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="30" />
+      </Label>
+    </Group>
+    <Timer id="liveTimer" repeat="true" />
+  </children>
+</component>

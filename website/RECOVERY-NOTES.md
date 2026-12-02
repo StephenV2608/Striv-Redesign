@@ -24,12 +24,16 @@ These were your own files or downloads, not code the session wrote:
    (the scoreboard app files)
 2. The redesigned HTML pages in `striv.tv-redesign/` (index.html, schools, channel pages, ...).
    Scripts generated these from your `striv.tv/` copy.
-3. `striv.tv-redesign/redesign/img/`: the hero photo, BroadcastOps photo and logo,
-   and the Striv Education logo
+3. ~~`striv.tv-redesign/redesign/img/`~~ **Recovered 2026-12-02**: the hero photo,
+   BroadcastOps photo and logo, Striv Education logo and site icons were downloaded from
+   the live theme on strivrefreshed. They're identical to what's live.
 4. `dashboard.html`, plus "few 1 - labeled.html" from your Final Project folder
    (made from HTML you pasted into the chat)
 
-`build-wordpress.py` needs items 1–3 before it can build the demo theme zip.
+`build-wordpress.py` builds the **Striv Redesign plugin** (`wordpress-plugin/striv-redesign.zip`)
+and the child theme now; this was tested on 2026-12-02. It then stops with an
+`extract-schools.py` error on the demo theme step, which still needs items 1–2.
+That error doesn't affect the plugin zip, which is already written by then.
 
 ## The live site is safe
 The finished theme is still installed and active on strivrefreshed.wpcomstaging.com

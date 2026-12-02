@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Striv TV poster</title>
+<!--
+  Roku channel poster / app icon art. Rendered by tools/make_store_art.sh at:
+    ?w=540&h=405  (FHD poster + icon)   ?w=290&h=218 (HD icon)
+    ?w=1920&h=1080&splash=1 (splash screen)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { position: relative; background: #0f0f15; font-family: "Inter", system-ui, sans-serif; color: #fff; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; opacity: .42; filter: saturate(.9) blur(3px); transform: scale(1.04); }
+  .shade { position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% 45%, rgba(15,15,21,.25) 0%, rgba(15,15,21,.88) 70%),
+                linear-gradient(180deg, rgba(15,15,21,.15) 0%, rgba(15,15,21,.85) 100%); }
+  .glow { position: absolute; left: 50%; top: 44%; width: 90%; height: 70%; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(249,131,21,.30), rgba(249,131,21,0)); }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  canvas { display: block; }
+  .tag { font: 800 calc(var(--w) * var(--tag, .062) * 1px) "Outfit", sans-serif; letter-spacing: .3px; margin-top: calc(var(--w) * .035px); text-align: center; }
+  .sub { margin-top: calc(var(--w) * .014px); font: 600 calc(var(--w) * .033px) "Inter", sans-serif; color: rgba(255,255,255,.78); letter-spacing: 1.2px; text-transform: uppercase; }
+  .sub b { color: #f98315; font-weight: 600; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--w) * .022px); background: linear-gradient(90deg, #c45f00, #f98315 45%, #fa9a3a); }
+  /* splash: light, like the app */
+  body.splash { background: #eef0f4; color: #16161f; }
+  body.splash .photo, body.splash .shade, body.splash .glow { display: none; }
+  body.splash .tag { font-size: calc(var(--w) * .03px); margin-top: calc(var(--w) * .02px); }
+  body.splash .sub { color: #6b6b7d; font-size: calc(var(--w) * .014px); }
+  body.splash .bar { height: calc(var(--w) * .006px); }
+</style>
+</head>
+<body>
+  <img class="photo" src="hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="glow"></div>
+  <div class="center">
+    <canvas id="logo"></canvas>
+    <div class="tag">Live high school sports</div>
+    <div class="sub">Games <b>·</b> Events <b>·</b> Replays</div>
+  </div>
+  <div class="bar"></div>
+<script>
+  const P = new URLSearchParams(location.search);
+  const W = +(P.get("w") || 540), splash = !!P.get("splash");
+  document.documentElement.style.setProperty("--w", W);
+  if (splash) document.body.classList.add("splash");
+  if (P.get("small")) document.documentElement.style.setProperty("--tag", ".072");
+  // Small sizes (HD icon): drop the second line so the logo stays big
+  const small = W < 400 || !!P.get("small");
+  if (small) document.querySelector(".sub").style.display = "none";
+
+  // Draw the Striv logo; on the dark poster, turn its black lettering white (orange accent stays).
+  const img = new Image();
+  img.onload = () => {
+    const c = document.getElementById("logo"), ctx = c.getContext("2d");
+    const lw = Math.round(W * (splash ? .30 : small ? .74 : .66)), lh = Math.round(lw * img.height / img.width);
+    const dpr = 2; c.width = lw * dpr; c.height = lh * dpr; c.style.width = lw + "px"; c.style.height = lh + "px";
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    if (!splash) {
+      const d = ctx.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (let i = 0; i < p.length; i += 4) {
+        const r = p[i], g = p[i + 1], b = p[i + 2];
+        const orange = r > 150 && r - b > 80;          // keep the orange swoosh/dot
+        if (!orange) { p[i] = 255; p[i + 1] = 255; p[i + 2] = 255; }
+      }
+      ctx.putImageData(d, 0, 0);
+    }
+    document.title = "READY";
+  };
+  img.src = "striv-logo.png";
+</script>
+</body>
+</html>

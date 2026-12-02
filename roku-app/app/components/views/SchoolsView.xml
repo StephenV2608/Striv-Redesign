@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A–Z grid of every school channel. -->
+<component name="SchoolsView" extends="Group">
+  <interface>
+    <field id="navigate" type="assocarray" alwaysNotify="true" />
+    <function name="takeFocus" />
+    <function name="refresh" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/common/Config.brs" />
+  <script type="text/brightscript" uri="pkg:/components/common/Utils.brs" />
+  <script type="text/brightscript"><![CDATA[
+sub init()
+    m.top.findNode("sub").color = AppConfig().textMuted
+    m.grid = m.top.findNode("grid")
+    m.grid.observeField("itemSelected", "onSelected")
+    build()
+end sub
+
+sub refresh(unused = invalid as Dynamic)
+    focus = m.grid.itemFocused
+    build()
+    if focus >= 0 and focus < m.grid.content.getChildCount() then m.grid.jumpToItem = focus
+end sub
+
+sub build()
+    root = CreateObject("roSGNode", "ContentNode")
+    for each s in m.global.feed.schools
+        t = SchoolTile(s)
+        t.padX = 12   ' room on the sides so the selected card isn't clipped by the grid
+        root.appendChild(t)
+    end for
+    m.top.findNode("sub").text = Plural(root.getChildCount(), "school") + " streaming on Striv"
+    m.grid.content = root
+end sub
+
+sub takeFocus(unused = invalid as Dynamic)
+    m.grid.setFocus(true)
+end sub
+
+sub onSelected()
+    item = m.grid.content.getChild(m.grid.itemSelected)
+    if item <> invalid then m.top.navigate = { action: "school", slug: item.schoolSlug }
+end sub
+  ]]></script>
+  <children>
+    <Label text="Schools" translation="[96,150]" color="0x16161FFF">
+      <Font role="font" uri="pkg:/fonts/Outfit-800.ttf" size="60" />
+    </Label>
+    <Label id="sub" translation="[96,232]">
+      <Font role="font" uri="pkg:/fonts/Inter-400.ttf" size="27" />
+    </Label>
+    <MarkupGrid id="grid" translation="[78,284]" itemComponentName="TileItem"
+      numColumns="6" numRows="3" itemSize="[264,252]" itemSpacing="[36,8]"
+      drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+  </children>
+</component>
