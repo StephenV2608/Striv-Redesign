@@ -3,7 +3,7 @@
 Native SwiftUI app for families and fans: find a Nebraska school, watch its games live or on replay, and browse
 the next two weeks of games. Replaces the App Store app `com.striv.mobile` (v3.0.3).
 
-Design: `docs/superpowers/specs/2026-12-02-striv-ios-swiftui-design.md` · Screenshots: `docs/screenshots/`
+Look: matches the redesigned striv.tv website (hero photo and icon come from the site). Design: `docs/superpowers/specs/2026-12-02-striv-ios-swiftui-design.md` · Screenshots: `docs/screenshots/`
 
 ## Run it
 
@@ -46,8 +46,8 @@ copy in the meantime.
 
 - Sign in with the Apple developer account that owns `com.striv.mobile` and set its team in Signing & Capabilities
   (the project currently has team `X7JH69SKX8`).
-- Replace the app icon (`Striv/Assets.xcassets/AppIcon.appiconset/icon-1024.png`) with one made from a high-resolution
-  Striv logo — the only logo files available were ~200 px wide, so the current icon is soft.
+- The app icon is the striv.tv website's icon (Striv logo on white), scaled up from its 512 px original. If a
+  1024 px or vector version of the logo exists, swap it into `Striv/Assets.xcassets/AppIcon.appiconset/icon-1024.png`.
 - Run `docs/device-checklist.md` on a real iPhone.
 - Product → Archive, then upload. Version 4.0.0 (build 1) is higher than the live 3.0.3.
 - App Store Connect will ask why the app uses background audio: it's for picture-in-picture and AirPlay of games.
