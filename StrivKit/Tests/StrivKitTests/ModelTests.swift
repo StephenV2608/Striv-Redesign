@@ -17,6 +17,15 @@ final class ModelTests: XCTestCase {
         )
     }
 
+    func testOldCacheWithoutBannerStillDecodes() throws {
+        var obj = try JSONSerialization.jsonObject(with: JSONEncoder.striv.encode(Self.sampleFeed())) as! [String: Any]
+        var schools = obj["schools"] as! [[String: Any]]
+        schools[0].removeValue(forKey: "banner")
+        obj["schools"] = schools
+        let feed = try JSONDecoder.striv.decode(Feed.self, from: JSONSerialization.data(withJSONObject: obj))
+        XCTAssertNil(feed.schools[0].banner)
+    }
+
     func testFeedJSONRoundTrip() throws {
         let feed = Self.sampleFeed()
         let data = try JSONEncoder.striv.encode(feed)

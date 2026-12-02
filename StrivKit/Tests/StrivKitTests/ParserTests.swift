@@ -39,6 +39,14 @@ final class ParserTests: XCTestCase {
         XCTAssertFalse(c.logo.isEmpty)
     }
 
+    func testChannelBanner() throws {
+        let c = parseChannelPage(try fixture("channel_milford"))
+        XCTAssertEqual(c.banner, "https://striv.tv/wp-content/uploads/2025/10/Latest-1-1800x350.png")
+        let rel = parseChannelPage(#"<div id="title-area" class="cover-photo" style="background-image: url(/wp-content/uploads/2016/06/Default.png);">"#)
+        XCTAssertEqual(rel.banner, "https://striv.tv/wp-content/uploads/2016/06/Default.png")
+        XCTAssertNil(parseChannelPage("<html></html>").banner)
+    }
+
     func testEmptyChannel() {
         let c = parseChannelPage("<html><body><p>Nothing here</p></body></html>")
         XCTAssertTrue(c.live.isEmpty)

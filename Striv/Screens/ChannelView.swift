@@ -52,29 +52,84 @@ struct ChannelView: View {
 
     // MARK: Hero
 
+    @ViewBuilder
     private func hero(_ school: School, color: Color, eventCount: Int, proxy: ScrollViewProxy) -> some View {
-        HeroCard(tint: color) {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
-                    LogoRing(url: school.logo, color: color, size: 72, name: school.name)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("STRIV SCHOOLS NETWORK").font(.inter(10, .bold)).kerning(1.1).foregroundStyle(Palette.orange)
-                        Text(school.name).font(.outfit(26, .heavy)).foregroundStyle(.white)
-                            .lineLimit(2).minimumScaleFactor(0.8)
+        if let banner = school.banner, let url = URL(string: banner) {
+            bannerHeader(school, url: url, color: color, eventCount: eventCount, proxy: proxy)
+        } else {
+            HeroCard(tint: color) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 14) {
+                        LogoRing(url: school.logo, color: color, size: 72, name: school.name)
+                        VStack(alignment: .leading, spacing: 4) {
+                            eyebrow
+                            Text(school.name).font(.outfit(26, .heavy)).foregroundStyle(.white)
+                                .lineLimit(2).minimumScaleFactor(0.8)
+                        }
+                    }
+                    chips(school, eventCount: eventCount, onDark: true)
+                    jumpPills(school, onDark: true, proxy: proxy)
+                }
+            }
+        }
+    }
+
+    /// The school's own striv.tv cover banner, shown whole (it's artwork with the school's name in it),
+    /// with the logo overlapping its bottom edge — like the school's page on striv.tv.
+    private func bannerHeader(_ school: School, url: URL, color: Color, eventCount: Int, proxy: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Color(hex: "#101018")
+                .aspectRatio(1800 / 350, contentMode: .fit)
+                .overlay {
+                    AsyncImage(url: url) { phase in
+                        if let image = phase.image {
+                            image.resizable().scaledToFill()
+                        } else {
+                            LinearGradient(colors: [color.opacity(0.8), Color(hex: "#101018")], startPoint: .leading, endPoint: .trailing)
+                        }
                     }
                 }
-                HStack(spacing: 8) {
-                    PillChip(label: videoCountLabel(school.videos.count).replacingOccurrences(of: "Channel", with: "No videos yet"),
-                             onDark: true, systemImage: "play.rectangle")
-                    PillChip(label: eventCount == 1 ? "1 upcoming game" : "\(eventCount) upcoming games", onDark: true, systemImage: "calendar")
+                .clipped()
+                .accessibilityLabel("\(school.name) banner")
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(alignment: .bottom, spacing: 12) {
+                    LogoRing(url: school.logo, color: color, size: 76, name: school.name)
+                        .background(Circle().fill(Palette.card).padding(-4))
+                        .padding(.top, -38)
+                    VStack(alignment: .leading, spacing: 2) {
+                        eyebrow
+                        Text(school.name).font(.outfit(24, .heavy)).foregroundStyle(Palette.text)
+                            .lineLimit(2).minimumScaleFactor(0.8)
+                    }
+                    .padding(.top, 8)
                 }
-                HStack(spacing: 8) {
-                    ForEach(Section.allCases, id: \.self) { s in
-                        if s != .replays || !school.videos.isEmpty {
-                            PillChip(label: s.rawValue, selected: s == .live, onDark: true) {
-                                withAnimation { proxy.scrollTo(s, anchor: .top) }
-                            }
-                        }
+                chips(school, eventCount: eventCount, onDark: false)
+                jumpPills(school, onDark: false, proxy: proxy)
+            }
+            .padding(16)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .strivCard(radius: 22)
+    }
+
+    private var eyebrow: some View {
+        Text("STRIV SCHOOLS NETWORK").font(.inter(10, .bold)).kerning(1.1).foregroundStyle(Palette.orangeText)
+    }
+
+    private func chips(_ school: School, eventCount: Int, onDark: Bool) -> some View {
+        HStack(spacing: 8) {
+            PillChip(label: school.videos.isEmpty ? "No videos yet" : videoCountLabel(school.videos.count),
+                     onDark: onDark, systemImage: "play.rectangle")
+            PillChip(label: eventCount == 1 ? "1 upcoming game" : "\(eventCount) upcoming games", onDark: onDark, systemImage: "calendar")
+        }
+    }
+
+    private func jumpPills(_ school: School, onDark: Bool, proxy: ScrollViewProxy) -> some View {
+        HStack(spacing: 8) {
+            ForEach(Section.allCases, id: \.self) { s in
+                if s != .replays || !school.videos.isEmpty {
+                    PillChip(label: s.rawValue, selected: s == .live, onDark: onDark) {
+                        withAnimation { proxy.scrollTo(s, anchor: .top) }
                     }
                 }
             }

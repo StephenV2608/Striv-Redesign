@@ -14,6 +14,7 @@ private extension NSRegularExpression {
 }
 
 private let reSchool = re(#"<a class="searchable" href="(https://striv\.tv/channel/([^/"]+)/)"[^>]*>([^<]+)</a>"#)
+private let reBanner = re(#"<div id="title-area"[^>]*background-image:\s*url\(['"]?([^'")]+)['"]?\)"#)
 private let reOGImage = re(#"<meta property="og:image" content="([^"]+)""#)
 private let reIframe = re(#"iframe\.dacast\.com/live/([0-9a-f]{32})/([0-9a-f-]{36})"#)
 private let reBigPlayer = re(#"<div id="big-player">\s*<h2>([^<]*)</h2>([\s\S]*?)<!-- /#big-player -->"#)
@@ -36,9 +37,10 @@ public func parseSchoolList(_ html: String) -> [(slug: String, name: String, url
     return out
 }
 
-/// /channel/<slug>/ -> logo, Dacast account, live cameras and up to 40 replays.
-public func parseChannelPage(_ html: String) -> (logo: String, account: String, live: [LiveStream], videos: [Video]) {
+/// /channel/<slug>/ -> logo, cover banner, Dacast account, live cameras and up to 40 replays.
+public func parseChannelPage(_ html: String) -> (logo: String, banner: String?, account: String, live: [LiveStream], videos: [Video]) {
     let logo = reOGImage.firstGroups(html)?[1] ?? ""
+    let banner = reBanner.firstGroups(html).map { absURL($0[1].trimmingCharacters(in: .whitespaces)) }
     var account = ""
     var live: [LiveStream] = []
     var seen = Set<String>()
@@ -63,7 +65,7 @@ public func parseChannelPage(_ html: String) -> (logo: String, account: String, 
         let title = cleanText(g[2])
         videos.append(Video(id: g[1], title: title, description: cleanText(g[3]), thumb: g[4], sport: sportOf(title)))
     }
-    return (logo, account, live, videos)
+    return (logo, banner, account, live, videos)
 }
 
 /// /upcoming-events/?date=YYYY-MM-DD -> events on that day.

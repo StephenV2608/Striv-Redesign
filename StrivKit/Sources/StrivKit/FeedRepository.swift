@@ -95,7 +95,7 @@ public actor FeedRepository {
                 continue
             }
             let d = parseChannelPage(html)
-            schools.append(School(slug: entry.slug, name: entry.name, url: entry.url, logo: d.logo, account: d.account,
+            schools.append(School(slug: entry.slug, name: entry.name, url: entry.url, logo: d.logo, banner: d.banner, account: d.account,
                                   live: d.live, videos: d.videos, channelFetched: fetchedAt))
         }
         guard !schools.isEmpty else { throw FeedUnavailable() }
@@ -126,6 +126,7 @@ public actor FeedRepository {
         let d = parseChannelPage(html)
         var out = feed
         out.schools[i].logo = d.logo.isEmpty ? out.schools[i].logo : d.logo
+        out.schools[i].banner = d.banner ?? out.schools[i].banner
         out.schools[i].account = d.account.isEmpty ? feed.dacastAccount : d.account
         out.schools[i].live = d.live
         out.schools[i].videos = d.videos

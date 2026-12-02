@@ -22,6 +22,8 @@ public struct School: Codable, Hashable, Sendable, Identifiable {
     public var name: String
     public var url: String
     public var logo: String
+    /// The wide cover banner from the school's striv.tv page (1800×350), if it has one.
+    public var banner: String?
     public var account: String
     public var live: [LiveStream]
     public var videos: [Video]
@@ -29,9 +31,9 @@ public struct School: Codable, Hashable, Sendable, Identifiable {
     public var channelFetched: Date?
     public var id: String { slug }
 
-    public init(slug: String, name: String, url: String, logo: String, account: String,
+    public init(slug: String, name: String, url: String, logo: String, banner: String? = nil, account: String,
                 live: [LiveStream], videos: [Video], channelFetched: Date? = nil) {
-        self.slug = slug; self.name = name; self.url = url; self.logo = logo; self.account = account
+        self.slug = slug; self.name = name; self.url = url; self.logo = logo; self.banner = banner; self.account = account
         self.live = live; self.videos = videos; self.channelFetched = channelFetched
     }
 }
