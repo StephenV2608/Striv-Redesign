@@ -1,0 +1,236 @@
+<?php
+/**
+ * Plugin Name:  Striv Redesign
+ * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone).
+ * Version:      1.0.0
+ * Requires PHP: 7.4
+ * Author:       Striv
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const SRD_VERSION        = '1.0.0';
+const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
+const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
+const SRD_DASHBOARD_PAGE = 1854;             // the Dashboard page (body class page-id-1854)
+const SRD_CHANNEL_TYPE   = 'channels';       // school channel pages (body class single-channels)
+
+/* ======================================================================
+   Who sees the new look
+   ====================================================================== */
+
+function srd_mode() {
+	$mode = get_option( SRD_OPTION, 'staff' );
+	return in_array( $mode, array( 'off', 'staff', 'everyone' ), true ) ? $mode : 'staff';
+}
+
+function srd_is_staff() {
+	return is_user_logged_in() && current_user_can( 'edit_others_posts' );
+}
+
+/**
+ * Off:          old look for everyone (staff can still preview with ?newlook=on).
+ * Staff preview: new look for signed-in Striv staff, plus anyone who opens ?newlook=on.
+ * Everyone:     new look for all visitors; anyone can opt out with ?newlook=off.
+ */
+function srd_is_enabled() {
+	$mode = srd_mode();
+	$pref = isset( $_COOKIE[ SRD_COOKIE ] ) ? sanitize_key( wp_unslash( $_COOKIE[ SRD_COOKIE ] ) ) : '';
+
+	if ( 'off' === $mode ) {
+		$on = srd_is_staff() && 'on' === $pref;
+	} elseif ( 'staff' === $mode ) {
+		$on = 'off' !== $pref && ( srd_is_staff() || 'on' === $pref );
+	} else {
+		$on = 'off' !== $pref;
+	}
+	return (bool) apply_filters( 'srd_is_enabled', $on, $mode, $pref );
+}
+
+/* ?newlook=on / ?newlook=off remembers the visitor's choice for 30 days. */
+add_action( 'init', function () {
+	if ( ! isset( $_GET['newlook'] ) ) {
+		return;
+	}
+	$value = 'off' === sanitize_key( wp_unslash( $_GET['newlook'] ) ) ? 'off' : 'on';
+	setcookie( SRD_COOKIE, $value, time() + 30 * DAY_IN_SECONDS, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+	$_COOKIE[ SRD_COOKIE ] = $value;
+} );
+
+/* The site icon (browser tab, phone home screen): the sharp striv logo while the new look is on. */
+add_filter( 'get_site_icon_url', function ( $url, $size ) {
+	if ( is_admin() || ! srd_is_enabled() ) {
+		return $url;
+	}
+	$file = $size <= 32 ? 32 : ( $size <= 180 ? 180 : ( $size <= 192 ? 192 : ( $size <= 270 ? 270 : 512 ) ) );
+	return plugins_url( 'assets/img/icon/striv-icon-' . $file . '.png', __FILE__ );
+}, 10, 2 );
+
+/* ======================================================================
+   Load the right design files on each page
+   ====================================================================== */
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! srd_is_enabled() ) {
+		return;
+	}
+
+	$assets     = plugins_url( 'assets/', __FILE__ );
+	$is_home    = is_front_page();
+	$is_channel = is_singular( SRD_CHANNEL_TYPE );
+	$is_dash    = is_page( SRD_DASHBOARD_PAGE );
+	$is_schools = is_page( 'schools' );         // the Schools page (/schools/)
+	$signed_in  = is_user_logged_in();
+
+	// Font + shared site styles (every page). Channel styles load first so the shared ones win.
+	wp_enqueue_style( 'srd-font', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null );
+	if ( $is_channel ) {
+		wp_enqueue_style( 'srd-channel', $assets . 'striv-channel.css', array( 'srd-font' ), SRD_VERSION );
+	}
+	wp_enqueue_style( 'srd-site', $assets . 'striv-site.css', array( 'srd-font' ), SRD_VERSION );
+	if ( $is_home ) {
+		wp_enqueue_style( 'srd-home', $assets . 'striv-home.css', array( 'srd-site' ), SRD_VERSION );
+	}
+	if ( $is_about ) {
+		wp_enqueue_style( 'srd-about', $assets . 'striv-about.css', array( 'srd-site' ), SRD_VERSION );
+	}
+	if ( $is_schools ) {
+		wp_enqueue_style( 'srd-schools', $assets . 'striv-schools.css', array( 'srd-site' ), SRD_VERSION );
+	}
+	if ( $is_dash && $signed_in ) {
+		wp_enqueue_style( 'srd-dashboard', $assets . 'dashboard-reskin.css', array( 'srd-site' ), SRD_VERSION );
+	}
+
+	// Scripts (in the footer)
+	if ( $is_home || $is_channel || $is_schools ) {
+		wp_enqueue_script( 'srd-colors', $assets . 'school-colors.js', array(), SRD_VERSION, true );
+	}
+	if ( $is_home ) {
+		wp_enqueue_script( 'srd-home', $assets . 'striv-home.js', array( 'srd-colors' ), SRD_VERSION, true );
+		wp_localize_script( 'srd-home', 'STRIV_REDESIGN', array(
+			'urls' => array(
+				'schools'  => home_url( '/schools/' ),
+				'schedule' => home_url( '/upcoming-events/' ),
+			),
+		) );
+	}
+	if ( $is_about ) {
+		wp_enqueue_script( 'srd-about', $assets . 'striv-about.js', array(), SRD_VERSION, true );
+	}
+	if ( $is_schools ) {
+		wp_enqueue_script( 'srd-schools', $assets . 'striv-schools.js', array( 'srd-colors' ), SRD_VERSION, true );
+	}
+	if ( $is_channel ) {
+		wp_enqueue_script( 'srd-channel', $assets . 'striv-channel.js', array( 'srd-colors' ), SRD_VERSION, true );
+	}
+	if ( $is_dash && $signed_in ) {
+		// Signed-in dashboard: BroadcastOps button + "Switch to classic look" link
+		wp_enqueue_script( 'srd-dashboard', $assets . 'dashboard-reskin.js', array(), SRD_VERSION, true );
+		wp_localize_script( 'srd-dashboard', 'SRD', array(
+			'classicUrl' => esc_url_raw( add_query_arg( 'newlook', 'off' ) ),
+		) );
+	} else {
+		// Everything else (including the dashboard login screen)
+		wp_enqueue_script( 'srd-site', $assets . 'striv-site.js', array(), SRD_VERSION, true );
+	}
+}, 100 );
+
+/* ======================================================================
+   Lock a school's dashboard (Channels -> edit a school -> "Lock this
+   school's dashboard"). Works whether the new look is on or off.
+   ====================================================================== */
+
+if ( ! function_exists( 'striv_lock_boot' ) ) {
+	require_once __DIR__ . '/includes/striv-lock.php';
+}
+striv_lock_boot( plugins_url( 'assets/', __FILE__ ) );
+
+/* ======================================================================
+   Settings → Striv Redesign
+   ====================================================================== */
+
+add_action( 'admin_init', function () {
+	register_setting( 'srd_settings', SRD_OPTION, array(
+		'type'              => 'string',
+		'default'           => 'staff',
+		'sanitize_callback' => function ( $value ) {
+			return in_array( $value, array( 'off', 'staff', 'everyone' ), true ) ? $value : 'staff';
+		},
+	) );
+} );
+
+add_action( 'admin_menu', function () {
+	add_options_page( 'Striv Redesign', 'Striv Redesign', 'manage_options', 'striv-redesign', 'srd_settings_page' );
+} );
+
+function srd_settings_page() {
+	$mode    = srd_mode();
+	$choices = array(
+		'off'      => array( 'Off', 'Everyone sees the old look. Staff can still preview the new look with the link below.' ),
+		'staff'    => array( 'Staff preview', 'Signed-in Striv staff see the new look. Everyone else sees the old look, unless they open the preview link.' ),
+		'everyone' => array( 'Everyone', 'All visitors see the new look. Anyone can switch back with the classic link below.' ),
+	);
+	?>
+	<div class="wrap">
+		<h1>Striv Redesign</h1>
+		<p>Choose who sees the new design. It only adds styles and scripts on top of the Striv theme, so you can switch back at any time and nothing is lost.</p>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'srd_settings' ); ?>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row">Who sees the new look</th>
+					<td>
+						<?php foreach ( $choices as $value => $choice ) : ?>
+							<p>
+								<label>
+									<input type="radio" name="<?php echo esc_attr( SRD_OPTION ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $mode, $value ); ?>>
+									<strong><?php echo esc_html( $choice[0] ); ?></strong>: <?php echo esc_html( $choice[1] ); ?>
+								</label>
+							</p>
+						<?php endforeach; ?>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Preview links</th>
+					<td>
+						<p><a href="<?php echo esc_url( add_query_arg( 'newlook', 'on', home_url( '/' ) ) ); ?>" target="_blank">See the new look</a>
+						&nbsp;·&nbsp;
+						<a href="<?php echo esc_url( add_query_arg( 'newlook', 'off', home_url( '/' ) ) ); ?>" target="_blank">See the classic look</a></p>
+						<p class="description">Your choice is remembered in your browser for 30 days. Share <code>?newlook=on</code> links with anyone who should preview it.</p>
+					</td>
+				</tr>
+			</table>
+			<?php submit_button(); ?>
+		</form>
+	</div>
+	<?php
+}
+
+/* "Settings" link on the Plugins screen */
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=striv-redesign' ) ) . '">Settings</a>' );
+	return $links;
+} );
+
+/* Quick switch in the admin bar for staff: "New look ✓" / "Classic look" */
+add_action( 'admin_bar_menu', function ( $bar ) {
+	if ( ! srd_is_staff() || is_admin() ) {
+		return;
+	}
+	$on = srd_is_enabled();
+	$bar->add_node( array(
+		'id'    => 'srd-toggle',
+		'title' => $on ? 'Striv: New look ✓' : 'Striv: Classic look',
+		'href'  => add_query_arg( 'newlook', $on ? 'off' : 'on' ),
+		'meta'  => array( 'title' => $on ? 'Switch to the classic look' : 'Switch to the new look' ),
+	) );
+}, 100 );
+
+/* Warn if the older dashboard-only plugin is also active (this one replaces it) */
+add_action( 'admin_notices', function () {
+	if ( function_exists( 'sdr_is_enabled' ) && current_user_can( 'activate_plugins' ) ) {
+		echo '<div class="notice notice-warning"><p><strong>Striv Redesign</strong> replaces the older <em>Striv Dashboard Reskin</em> plugin. Please deactivate that one.</p></div>';
+	}
+} );

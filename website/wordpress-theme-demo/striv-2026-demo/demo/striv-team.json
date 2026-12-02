@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Taylor Siebert",
+  "role": "CEO & Founder",
+  "photo": "https://striv.tv/wp-content/uploads/2023/01/Taylor-1-300x300.png",
+  "bio": "Taylor started Striv, Inc. in 2012. He and his wife Jessica met at Doane College and have four children; Beckett, Brock, Quinn and Kanon. They moved back to Henderson in 2010 to start a family and start a business. Growing up he wanted to be a teacher and coach but knew he had a love for business. Starting Striv has been a blessing to bring those two passions together to form a business that helps schools share their story online.",
+  "favorites": [
+   "Swinging a golf club",
+   "Playing and coaching basketball with my boys",
+   "Reading the latest business books"
+  ],
+  "email": "taylor@striv.tv",
+  "twitter": "https://twitter.com/taylorsiebert",
+  "instagram": "https://instagram.com/taylorsiebert",
+  "linkedin": "https://www.linkedin.com/in/taylorsiebert/",
+  "facebook": ""
+ },
+ {
+  "name": "Nathan Ladehoff",
+  "role": "Director of School Success & Support",
+  "photo": "https://striv.tv/wp-content/uploads/2023/01/Hoosier-1-300x300.png",
+  "bio": "Nathan, better known as “Hoosier,” has been involved with Striv since his junior year of high school and officially joined our team in May 2022. He graduated from Sutton in 2021 and was the play-by-play announcer for the Sutton Striv team and became “the voice of the Mustangs and FIllies.” When Hoosier isn’t helping the Support Team, you can find him playing video games, recording a podcast, or watching videos about the latest tech.",
+  "favorites": [],
+  "email": "nathan@striv.tv",
+  "twitter": "https://twitter.com/LadehoffNathan",
+  "instagram": "https://www.instagram.com/nathanladehoff/",
+  "linkedin": "",
+  "facebook": ""
+ },
+ {
+  "name": "Christian Schleif",
+  "role": "Developer",
+  "photo": "https://striv.tv/wp-content/uploads/2021/06/Christian-tall-scaled-e1622555977555-293x300.jpg",
+  "bio": "Christian started work with Striv in 2015 developing the scoreboard app. In 2020 he graduated from the University of Nebraska at Kearney with a degree in Computer Science and Mathematics. In his spare time, he enjoys running, playing the piano, and logic puzzles.",
+  "favorites": [
+   "Reading about psychology",
+   "Listening to podcasts"
+  ],
+  "email": "christian@striv.tv",
+  "twitter": "",
+  "instagram": "",
+  "linkedin": "",
+  "facebook": ""
+ },
+ {
+  "name": "Jessica Siebert",
+  "role": "Bookkeeper",
+  "photo": "https://striv.tv/wp-content/uploads/2021/06/Jess-wide-300x197.jpg",
+  "bio": "Jessica is a mom of four kids who loves to crunch numbers.",
+  "favorites": [],
+  "email": "jessica@striv.tv",
+  "twitter": "",
+  "instagram": "",
+  "linkedin": "",
+  "facebook": ""
+ }
+]

@@ -1,0 +1,409 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#eef0f4;font-family:Inter,system-ui,sans-serif;color:#16161f}
+#stage{position:absolute;inset:0;overflow:hidden;background:#eef0f4}
+#dots{position:absolute;inset:-40px;background-image:radial-gradient(rgba(22,22,31,.09) 1.4px,transparent 1.6px);background-size:30px 30px}
+#blob{position:absolute;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(249,131,21,.18),rgba(249,131,21,0) 65%)}
+.hide{display:none}
+iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+/* before / after sliders */
+.slider{position:absolute;inset:0;overflow:hidden;background:#000}
+.slider iframe{width:1600px;height:900px;transform:scale(1.2)}
+.divider{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 30px rgba(0,0,0,.35)}
+.knob{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#f98315;border:5px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:900}
+.chip{position:absolute;padding:12px 22px;border-radius:999px;font-weight:900;font-size:24px;letter-spacing:.16em;white-space:nowrap}
+.cb{left:60px;top:150px;background:rgba(0,0,0,.7);color:#fff}
+.ca{top:150px;background:#f98315;color:#fff}
+.sltitle{position:absolute;left:60px;bottom:60px;padding:18px 28px;border-radius:20px;background:rgba(14,14,21,.86);color:#fff;font-size:44px;font-weight:900;letter-spacing:-.03em}
+.sltitle b{color:#f98315;font-size:22px;letter-spacing:.18em;display:block;margin-bottom:6px}
+/* kinetic type */
+#kin{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:40px;font-size:170px;font-weight:900;letter-spacing:-.05em}
+#kin span{display:inline-block}
+#kin em{font-style:normal;color:#f98315}
+/* headlines */
+#cap{position:absolute;left:120px;top:64px;width:1700px}
+.cp{position:absolute;left:0;top:0;width:1700px}
+.ch{display:inline-flex;align-items:center;gap:14px;font-size:22px;font-weight:800;letter-spacing:.18em;color:#16161f;margin-bottom:16px}
+.ch b{color:#f98315;font-size:22px}
+.ch i{display:inline-block;width:46px;height:3px;background:#16161f}
+.hl{font-size:80px;line-height:1;font-weight:900;letter-spacing:-.045em}
+.hl em{font-style:normal;color:#f98315}
+.notes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.note{padding:11px 20px;border-radius:999px;background:#fff;border:2px solid rgba(22,22,31,.1);font-size:26px;font-weight:800;color:#16161f;box-shadow:0 8px 22px rgba(22,22,31,.08)}
+.note b{color:#f98315;margin-right:8px}
+/* vertical design notes (school page scene) */
+#vnotes{position:absolute;left:120px;top:330px;width:640px}
+.vn{display:flex;gap:18px;align-items:flex-start;margin-bottom:26px;font-size:34px;line-height:1.18;font-weight:800;letter-spacing:-.02em}
+.vn span{flex:none;width:52px;height:52px;border-radius:16px;background:#f98315;color:#fff;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:-6px}
+/* devices */
+.laptop{position:absolute;left:0;top:0;width:1136px;transform-origin:0 0}
+.lid{background:#16161f;border-radius:26px;padding:18px;box-shadow:0 50px 100px rgba(22,22,31,.25),0 0 0 2px #2a2a36 inset}
+.lscr{width:1100px;height:687.5px;overflow:hidden;position:relative;border-radius:8px;background:#eef0f4}
+.lscr iframe{width:1440px;height:900px;display:none}
+.base{height:22px;margin:0 -64px;background:linear-gradient(#e3e5ea,#b4b7c2);border-radius:2px 2px 26px 26px;position:relative}
+.base:after{content:'';position:absolute;left:50%;top:0;width:180px;height:8px;margin-left:-90px;background:#a3a6b1;border-radius:0 0 10px 10px}
+.phone{position:absolute;left:0;top:0;width:340px;height:704px;border-radius:58px;background:#16161f;padding:14px;transform-origin:0 0;box-shadow:0 40px 80px rgba(22,22,31,.3),0 0 0 2px #2a2a36 inset}
+.pscr{width:312px;height:676px;border-radius:46px;overflow:hidden;position:relative;background:#fff}
+.pscr iframe{width:390px;height:844px;transform:scale(.8)}
+.notch{position:absolute;left:50%;top:24px;width:110px;height:30px;margin-left:-55px;background:#16161f;border-radius:20px;z-index:3}
+.plab{position:absolute;padding:10px 20px;border-radius:999px;font-size:24px;font-weight:900;letter-spacing:.16em;color:#fff;white-space:nowrap}
+/* wall + conveyor */
+.tile{position:absolute;width:820px;height:330px;border-radius:26px;overflow:hidden;box-shadow:0 24px 60px rgba(22,22,31,.18);background:#fff}
+.tile iframe{width:1440px;height:900px;transform:scale(.56944)}
+.card{position:absolute;width:760px;height:475px;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(22,22,31,.18);background:#fff}
+.card iframe{width:1440px;height:900px;transform:scale(.52778)}
+.clab{position:absolute;width:760px;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.clab b{color:#f98315;margin-right:10px}
+/* inversion */
+#inv{position:absolute;inset:0;background:#0e0e15;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#inv1{font-size:110px;font-weight:900;letter-spacing:-.045em}
+#inv2{font-size:200px;font-weight:900;letter-spacing:-.055em;color:#f98315;line-height:1}
+/* tools */
+#tnum{position:absolute;left:112px;top:330px;font-size:300px;font-weight:900;letter-spacing:-.06em;color:#f98315;line-height:1}
+#tof{position:absolute;left:124px;top:640px;font-size:30px;font-weight:800;letter-spacing:.14em;color:#6b6b7d}
+#tname{position:absolute;left:120px;top:700px;width:520px;font-size:56px;line-height:1.02;font-weight:900;letter-spacing:-.035em}
+/* logos */
+.lcard{position:absolute;width:780px;height:440px;border-radius:30px;background:#fff;box-shadow:0 24px 60px rgba(22,22,31,.14);display:flex;align-items:center;justify-content:center;gap:26px}
+.bo{font-size:76px;font-weight:900;letter-spacing:-.04em;color:#16161f}
+/* the switch */
+#wp{position:absolute;left:120px;top:330px;width:880px;border-radius:22px;background:#fff;box-shadow:0 30px 70px rgba(22,22,31,.16);overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+#wpbar{height:54px;background:#1d2327;color:#f0f0f1;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:20px;font-weight:600}
+#wpbar i{width:22px;height:22px;border-radius:50%;border:3px solid #c3c4c7;display:inline-block}
+#wpbody{padding:30px 40px 34px}
+#wpbody h3{font-size:36px;font-weight:600;color:#1d2327;margin-bottom:6px}
+#wpbody p{font-size:22px;color:#50575e;margin-bottom:22px}
+.radio{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:14px;border:2px solid #e2e4e7;margin-bottom:12px;font-size:27px;color:#1d2327;background:#fff}
+.radio u{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #8c8f94;position:relative;text-decoration:none}
+.radio.on{border-color:#f98315;background:#fff7ef}
+.radio.on u{border-color:#f98315}
+.radio.on u:after{content:'';position:absolute;inset:5px;border-radius:50%;background:#f98315}
+.radio s{text-decoration:none;color:#646970;font-size:22px;margin-left:auto}
+#wpsave{display:inline-block;margin-top:10px;padding:14px 28px;border-radius:10px;background:#2271b1;color:#fff;font-size:22px;font-weight:600}
+#wpsaved{display:inline-block;margin-left:16px;font-size:22px;color:#00a32a;font-weight:600}
+#steps{position:absolute;left:1080px;top:330px;width:740px}
+.st{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.st span{flex:none;width:58px;height:58px;border-radius:18px;background:#16161f;color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:-6px}
+.st small{display:block;font-size:24px;font-weight:600;color:#6b6b7d;margin-top:6px;letter-spacing:0}
+#swnote{position:absolute;left:1080px;top:830px;width:740px;padding:22px 28px;border-radius:20px;background:#16161f;color:#fff;font-size:28px;line-height:1.3;font-weight:700}
+#swnote b{color:#f98315}
+#cursor{position:absolute;width:34px;height:44px;z-index:60;display:none;pointer-events:none}
+/* outro */
+#ot{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:132px;font-weight:900;letter-spacing:-.05em}
+#ot em{font-style:normal;color:#f98315}
+#os{position:absolute;left:0;right:0;top:262px;text-align:center;font-size:28px;font-weight:800;letter-spacing:.16em;color:#6b6b7d}
+#op{position:absolute;left:50%;top:330px;padding:20px 42px;border-radius:18px;font-size:32px;font-weight:800;color:#fff;background:#16161f;white-space:nowrap}
+#op b{color:#f98315}
+#ring{position:absolute;width:70px;height:70px;border-radius:50%;border:3px solid #f98315;display:none;z-index:50}
+#tap{position:absolute;width:46px;height:46px;border-radius:50%;background:rgba(22,22,31,.35);border:3px solid #fff;display:none;z-index:50}
+</style></head>
+<body><div id="stage">
+<div id="dots"></div><div id="blob"></div>
+
+<div class="slider hide" id="s1"><iframe id="s1o" src="/striv.tv/index.html"></iframe><iframe id="s1n" src="/striv.tv-redesign/index.html"></iframe>
+  <div class="divider"><div class="knob">⇆</div></div><div class="chip cb">BEFORE</div><div class="chip ca">AFTER</div></div>
+<div class="slider hide" id="s2"><iframe id="s2o" src="/striv.tv/channel/milford/index.html"></iframe><iframe id="s2n" src="/striv.tv-redesign/channel/milford/index.html"></iframe>
+  <div class="divider"><div class="knob">⇆</div></div><div class="chip cb">BEFORE</div><div class="chip ca">AFTER</div>
+  <div class="sltitle"><b>02 · SCHOOL PAGES</b>Every school page, rebuilt.</div></div>
+<div class="slider hide" id="s3"><iframe id="s3o" src="/striv.tv/schools/index.html"></iframe><iframe id="s3n" src="/striv.tv-redesign/schools/index.html"></iframe>
+  <div class="divider"><div class="knob">⇆</div></div><div class="chip cb">BEFORE</div><div class="chip ca">AFTER</div>
+  <div class="sltitle"><b>02 · SCHOOLS PAGE</b>Find your school. Every logo centered.</div></div>
+
+<div id="kin" class="hide"><span id="k1">The</span><span id="k2">new</span><span id="k3"><em>striv.tv.</em></span></div>
+
+<div id="cap"></div>
+
+<div id="vnotes" class="hide">
+  <div class="vn" id="vn0"><span>1</span>In each school's own colors</div>
+  <div class="vn" id="vn1"><span>2</span>“On now” or “Next game” under the player</div>
+  <div class="vn" id="vn2"><span>3</span>All live streams in one place</div>
+  <div class="vn" id="vn3"><span>4</span>8 videos, then one “Show all” button</div>
+</div>
+
+<div id="wall" class="hide">
+  <div class="tile" id="t0"><iframe id="w-mil" src="/striv.tv-redesign/channel/milford/index.html"></iframe></div>
+  <div class="tile" id="t1"><iframe id="w-alm" src="/striv.tv-redesign/channel/alma/index.html"></iframe></div>
+  <div class="tile" id="t2"><iframe id="w-ber" src="/striv.tv-redesign/channel/bergan/index.html"></iframe></div>
+  <div class="tile" id="t3"><iframe id="w-col" src="/striv.tv-redesign/channel/columbus/index.html"></iframe></div>
+</div>
+
+<div id="conv" class="hide"></div>
+
+<div class="laptop hide" id="laptop"><div class="lid"><div class="lscr">
+  <iframe id="l-home" src="/striv.tv-redesign/index.html"></iframe>
+  <iframe id="l-mil" src="/striv.tv-redesign/channel/milford/index.html"></iframe>
+  <iframe id="l-dsh" src="/striv.tv-redesign/dashboard/app.html"></iframe>
+  <iframe id="l-dshm" src="/striv.tv-redesign/dashboard/app.html?school=milford"></iframe>
+  </div></div><div class="base"></div></div>
+
+<div class="phone hide" id="pA"><div class="pscr"><div class="notch"></div><iframe id="p-home" src="/striv.tv-redesign/index.html"></iframe></div></div>
+<div class="phone hide" id="pB"><div class="pscr"><div class="notch"></div><iframe id="p-mil" src="/striv.tv-redesign/channel/milford/index.html"></iframe></div></div>
+<div class="phone hide" id="pC"><div class="pscr"><div class="notch"></div><iframe id="p-dsh" src="/striv.tv-redesign/dashboard/app.html?school=milford"></iframe></div></div>
+<div class="phone hide" id="pO"><div class="pscr"><div class="notch"></div><iframe id="p-old" src="/striv.tv/index.html"></iframe></div></div>
+<div class="phone hide" id="pM"><div class="pscr"><div class="notch"></div><iframe id="p-menu" src="/striv.tv-redesign/index.html"></iframe></div></div>
+<div class="phone hide" id="pS"><div class="pscr"><div class="notch"></div><iframe id="p-sch" src="/striv.tv-redesign/schools/index.html"></iframe></div></div>
+<div class="plab hide" id="labO" style="background:rgba(14,14,21,.8)">BEFORE</div>
+<div class="plab hide" id="labN" style="background:#f98315">AFTER</div>
+
+<div id="tools" class="hide"><div id="tnum">01</div><div id="tof">OF 12 TOOLS</div><div id="tname"></div></div>
+
+<div id="logos" class="hide">
+  <div class="lcard" id="lc1"><img src="striv-education-logo.png" style="width:520px"></div>
+  <div class="lcard" id="lc2"><img src="broadcastops-logo.png" style="width:140px"><span class="bo">BroadcastOps</span></div>
+</div>
+
+<div id="sw" class="hide">
+  <div id="wp"><div id="wpbar"><i></i>Settings &nbsp;›&nbsp; Striv Redesign</div><div id="wpbody">
+    <h3>Striv Redesign</h3><p>Show the new look to:</p>
+    <div class="radio" id="r0"><u></u>Off<s>old look for everyone</s></div>
+    <div class="radio" id="r1"><u></u>Staff preview<s>signed-in staff only</s></div>
+    <div class="radio" id="r2"><u></u>Everyone<s>all visitors</s></div>
+    <span id="wpsave">Save Changes</span><span id="wpsaved">✓ Saved</span>
+  </div></div>
+  <div id="steps">
+    <div class="st" id="st0"><span>1</span><div>Upload the plugin<small>Plugins → Add New → Upload. About 5 minutes.</small></div></div>
+    <div class="st" id="st1"><span>2</span><div>Preview as staff, then Everyone<small>One setting. No code, no downtime.</small></div></div>
+    <div class="st" id="st2"><span>3</span><div>Want the old site back?<small>Choose Off. It's back instantly.</small></div></div>
+  </div>
+  <div id="swnote">Games, schools and videos come from <b>striv.tv itself</b>. Nothing to re-enter.</div>
+</div>
+<svg id="cursor" viewBox="0 0 34 44"><path d="M3 2 L3 34 L11 27 L17 41 L23 38 L17 25 L28 25 Z" fill="#16161f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+
+<div id="outro" class="hide"><div id="ot">The new <em>striv.tv</em></div><div id="os">WEBSITE · SCHOOL PAGES · PHONES · DASHBOARD</div><div id="op">Ready when you are <b>→</b></div></div>
+
+<div id="inv" class="hide"><div id="inv1">And a brand-new</div><div id="inv2">dashboard.</div></div>
+<div id="tap"></div><div id="ring"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-clamp(u),3);
+const eio=u=>{u=clamp(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const back=u=>{u=clamp(u);const c=1.6;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const vis=(el,on,d='block')=>{el.style.display=on?d:'none';};
+
+const PAGES=[['evt','Schedule','/striv.tv-redesign/upcoming-events/index.html'],['prd','Product','/striv.tv-redesign/product/index.html'],
+ ['blg','Blog','/striv.tv-redesign/blog/index.html'],['spn','Sponsors','/striv.tv-redesign/sponsors/index.html'],['sup','Support','/striv.tv-redesign/support/index.html']];
+PAGES.forEach((p,i)=>{const c=document.createElement('div');c.className='card';c.id='cd'+i;c.innerHTML=`<iframe id="c-${p[0]}" src="${p[2]}"></iframe>`;$('conv').appendChild(c);
+  const l=document.createElement('div');l.className='clab';l.id='cl'+i;l.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b>${p[1]}`;$('conv').appendChild(l);});
+
+const TOOLS=[['manage-events','Add / Manage Events'],['scores-form','Post a Score'],['scoreboard-form','Scoreboard App + RCS'],['upload-widget','Upload a Video'],
+ ['manage-videos','Video Manager'],['customize-channel','Customize Channel'],['stream-elements','Broadcast Graphics'],['stream-config','Stream Configuration'],
+ ['upcoming-widget','Upcoming Events Widget'],['wirecast','Wirecast'],['striv-edu-courses','Striv EDU Courses'],['post-update','Post an Update']];
+const T_TOOLS=45.0;
+
+const CAPS=[
+ {s:5.0,e:8.8,ch:['01','WEBSITE'],t:'A new <em>front door</em>.',n:['Photo banner','School search','Live game counts']},
+ {s:9.0,e:11.8,ch:['01','WEBSITE'],t:'Search <em>any school</em>.'},
+ {s:12.0,e:15.8,ch:['01','WEBSITE'],t:'Every section, <em>redesigned</em>.',n:['Coming up','Schools','Striv Education','BroadcastOps']},
+ {s:19.0,e:24.8,ch:['02','SCHOOL PAGES'],t:'Built for fans <em>(and grandparents)</em>.'},
+ {s:25.0,e:27.8,ch:['02','SCHOOL PAGES'],t:'Every school in its <em>own colors</em>.'},
+ {s:31.0,e:33.8,ch:['02','EVERY PAGE'],t:'Every page, <em>one design</em>.'},
+ {s:34.0,e:35.8,ch:['03','PHONES'],t:'Before → <em>after</em>.'},
+ {s:36.0,e:39.8,ch:['03','PHONES'],t:'Made for <em>phones</em>.',n:['Clean menu','Fits every screen','No flash on load']},
+ {s:41.55,e:44.8,ch:['04','DASHBOARD'],t:'Your channel <em>at a glance</em>.'},
+ {s:45.0,e:50.8,ch:['04','DASHBOARD'],t:'Every tool. <em>One dashboard.</em>'},
+ {s:51.0,e:52.8,ch:['04','DASHBOARD'],t:'Themed for <em>every school</em>.'},
+ {s:53.0,e:54.8,ch:['05','BUILT IN'],t:'Striv Education + <em>BroadcastOps</em>, built in.'},
+ {s:55.0,e:61.8,ch:['06','THE SWITCH'],t:'Switching is <em>one click</em>.'},
+];
+const capEls=CAPS.map(c=>{const d=document.createElement('div');d.className='cp';
+  d.innerHTML=`<div class="ch"><b>${c.ch[0]}</b><i></i>${c.ch[1]}</div><div class="hl">${c.t}</div>`+(c.n?`<div class="notes">${c.n.map(x=>`<div class="note"><b>✓</b>${x}</div>`).join('')}</div>`:'');
+  $('cap').appendChild(d);return d;});
+
+const IF={}; document.querySelectorAll('iframe').forEach(f=>IF[f.id]=f);
+const doc=f=>f.contentDocument, win=f=>f.contentWindow;
+let M={};
+function rectOf(el){const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height};}
+
+window.setup=async function(){
+  await document.fonts.ready;
+  await Promise.all(Object.values(IF).map(f=>new Promise(r=>{if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentWindow.location.href!=='about:blank')r();else f.addEventListener('load',r,{once:true});})));
+  const all=['s1','s2','s3','wall','conv','laptop','pA','pB','pC','pO','pM','pS'];
+  all.forEach(id=>vis($(id),true));
+  Object.values(IF).forEach(f=>f.style.display='block');
+  await new Promise(r=>setTimeout(r,12000));
+  for(const f of Object.values(IF)){const d=doc(f);const s=d.createElement('style');
+    s.textContent='*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}html{scrollbar-width:none}::-webkit-scrollbar{display:none}body{opacity:1!important}';
+    d.head.appendChild(s); d.documentElement.classList.add('st-ready'); win(f).scrollTo(0,0);
+    try{win(f).history.replaceState=function(){};win(f).history.pushState=function(){};}catch(e){}}
+  const pd=doc(IF['p-home']); const pi=pd.getElementById('hm-search-input'); M.pin=pi?rectOf(pi):{x:30,y:350,w:320,h:56};
+  M.homeMax=doc(IF['l-home']).documentElement.scrollHeight-900;
+  M.pMax=pd.documentElement.scrollHeight-844;
+  // open the phone menu on its own phone
+  const md=doc(IF['p-menu']); const nav=md.getElementById('primary-nav-container'), nb=md.getElementById('nav_btn');
+  if(nav){nav.classList.add('active'); nav.style.right='0px';} if(nb) nb.classList.add('active');
+  // Milford page on the laptop: scroll so the player and its status line are in view
+  const lm=doc(IF['l-mil']); const bp=lm.getElementById('big-player'); M.milTop=bp?Math.max(0,bp.getBoundingClientRect().top+win(IF['l-mil']).scrollY-110):300;
+  const ps=doc(IF['p-sch']); const g=ps.getElementById('sc-grid'); M.schTop=g?Math.max(0,g.getBoundingClientRect().top+win(IF['p-sch']).scrollY-70):500;
+  const dw=win(IF['l-dsh']);
+  for(const [p] of TOOLS){dw.go(p);await new Promise(r=>setTimeout(r,1200));}
+  dw.go('page-home');
+  all.forEach(id=>vis($(id),false));
+  return M;
+};
+
+function riseFor(f,t0,t){const d=doc(f);const root=d.querySelector('.panel.show')||d;
+  [...root.querySelectorAll('.rise')].forEach((el,i)=>{const u=eo(seg(t,t0+0.05+i*0.04,t0+0.45+i*0.04));
+    el.style.setProperty('opacity',u,'important');el.style.setProperty('transform',`translateY(${(1-u)*16}px)`,'important');});
+  d.querySelectorAll('.spark path.line').forEach(l=>l.style.setProperty('stroke-dashoffset',400*(1-eio(seg(t,t0+0.3,t0+1.5))),'important'));}
+let lastQ=null, panel=null;
+function setQuery(q){if(q===lastQ)return;lastQ=q;const d=doc(IF['p-home']);const i=d.getElementById('hm-search-input');if(!i)return;i.value=q;
+  i.dispatchEvent(new Event('input',{bubbles:true}));const res=d.getElementById('hm-results');if(res){if(q)res.classList.add('open');else res.classList.remove('open');}
+  i.style.setProperty('box-shadow',q?'0 0 0 4px rgba(249,131,21,.35)':'','important');}
+function setPanel(p){if(p===panel)return;panel=p;win(IF['l-dsh']).go(p);}
+function sc(f,y){win(f).scrollTo(0,Math.round(Math.max(0,y)));}
+function lcam(f,x,y,w){const s=1100/w;f.style.transform=`translate(${-x*s}px,${-y*s}px) scale(${s})`;}
+function lshow(id){for(const k of ['l-home','l-mil','l-dsh','l-dshm']) IF[k].style.display=(k===id)?'block':'none';}
+function place(el,x,y,s=1,o=1,r=0){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o;}
+function inout(t,a,b,ain=0.45,bout=0.25){return {i:eo(seg(t,a,a+ain)), o:eio(seg(t,b-bout,b))};}
+
+// before/after slider: old page, then the divider sweeps right-to-left revealing the new page
+function slider(id,t,a,b){const el=$(id); const on=t>=a&&t<b; vis(el,on); if(!on) return;
+  sc(IF[id+'o'],0); sc(IF[id+'n'],0);
+  const dx=lerp(1920,0,eio(seg(t,a+0.35,a+1.65)));
+  IF[id+'n'].style.clipPath=`inset(0 0 0 ${dx}px)`;
+  const dv=el.querySelector('.divider'); dv.style.left=dx+'px'; dv.style.opacity=1-seg(t,a+1.6,a+1.85);
+  el.querySelector('.cb').style.opacity=clamp((dx-420)/200);
+  const ca=el.querySelector('.ca'); ca.style.left=Math.min(1640,dx+40)+'px'; ca.style.opacity=seg(t,a+0.35,a+0.6)*(1-seg(t,a+1.7,a+1.95));
+  IF[id+'o'].style.filter=`grayscale(${seg(t,a,a+0.6)*0.6})`;
+  const st=el.querySelector('.sltitle'); if(st){const u=eo(seg(t,a+1.5,a+1.95)); st.style.opacity=u; st.style.transform=`translateY(${(1-u)*30}px)`;}
+  el.style.opacity=1-eio(seg(t,b-0.2,b));
+}
+
+window.seek=function(t){
+  $('blob').style.transform=`translate(${900+Math.sin(t*.4)*260}px,${-300+Math.cos(t*.33)*160}px)`;
+  $('tap').style.display='none'; $('ring').style.display='none'; $('cursor').style.display='none';
+
+  slider('s1',t,0,3.0); slider('s2',t,16.0,19.0); slider('s3',t,28.0,31.0);
+
+  // ---- kinetic 3.0–5.0
+  vis($('kin'), t>=3.0&&t<5.0,'flex');
+  if(t>=3.0&&t<5.0){
+    [['k1',3.0],['k2',3.25],['k3',3.5]].forEach(([id,a])=>{const u=seg(t,a,a+0.3);const el=$(id);
+      el.style.opacity=u>0?1:0; el.style.transform=`translateY(${(1-back(u))*90}px) scale(${lerp(1.25,1,eo(u))})`;});
+    const out=eio(seg(t,4.8,5.0)); $('kin').style.transform=`translateY(${-out*120}px)`; $('kin').style.opacity=1-out;
+  }
+  // ---- headlines (+ note chips, staggered)
+  CAPS.forEach((c,i)=>{const el=capEls[i];const on=t>=c.s&&t<c.e+0.2;el.style.display=on?'block':'none';
+    if(on){const u=eo(seg(t,c.s,c.s+0.35)),o=seg(t,c.e,c.e+0.2);el.style.opacity=u*(1-o);el.style.transform=`translateY(${(1-u)*36-o*16}px)`;
+      el.querySelectorAll('.note').forEach((n,k)=>{const v=eo(seg(t,c.s+0.4+k*0.25,c.s+0.75+k*0.25)); n.style.opacity=v; n.style.transform=`translateY(${(1-v)*18}px)`;});}});
+
+  // ---- laptop
+  const L=$('laptop'); let lon=false;
+  if(t>=5.0&&t<16.0){ lon=true; const io=inout(t,5.0,16.0,0.55,0.3);
+    place(L,lerp(940,700,io.i)-io.o*260,lerp(400,360,io.i),0.9,io.i*(1-io.o));
+    lshow('l-home'); lcam(IF['l-home'],0,0,1440);
+    let y=0; if(t>=12.0) y=lerp(0,M.homeMax,eio(seg(t,12.2,15.6)));
+    sc(IF['l-home'],y);
+  } else if(t>=19.0&&t<25.0){ lon=true; const io=inout(t,19.0,25.0,0.55,0.3);
+    place(L,lerp(1000,780,io.i)+io.o*240,lerp(380,330,io.i),0.95,io.i*(1-io.o));
+    lshow('l-mil'); lcam(IF['l-mil'],0,0,1440);
+    sc(IF['l-mil'],lerp(0,M.milTop,eio(seg(t,19.6,21.0))));
+  } else if(t>=41.5&&t<53.0){ lon=true; const io=inout(t,41.5,53.0,0.6,0.3);
+    let x=700; if(t>=45.0) x=lerp(700,700,1);
+    place(L,x+io.o*300,lerp(420,320,io.i),1,(t<41.65?seg(t,41.5,41.65):1)*(1-io.o));
+    if(t<45.0){ lshow('l-dsh'); setPanel('page-home'); riseFor(IF['l-dsh'],41.5,t);
+      const z=eio(seg(t,42.1,44.8)); lcam(IF['l-dsh'],lerp(0,180,z),lerp(0,30,z),lerp(1440,1180,z)); }
+    else if(t<51.0){ const i=clamp(Math.floor((t-T_TOOLS)/0.5),0,11); lshow('l-dsh'); setPanel(TOOLS[i][0]); const t0=T_TOOLS+i*0.5; riseFor(IF['l-dsh'],t0,t);
+      const m=doc(IF['l-dsh']).querySelector('.main'); if(m) m.scrollTop=0;
+      lcam(IF['l-dsh'],lerp(0,40,eo(seg(t,t0,t0+0.5))),0,lerp(1440,1390,eo(seg(t,t0,t0+0.5)))); }
+    else { const k=t<52.0?'l-dsh':'l-dshm'; const t0=t<52.0?51.0:52.0;
+      lshow(k); if(k==='l-dsh') setPanel('page-home'); riseFor(IF[k],t0,t); lcam(IF[k],0,0,lerp(1440,1380,eo(seg(t,t0,t0+0.7)))); }
+  }
+  vis(L,lon);
+
+  // ---- school page notes 19–25
+  vis($('vnotes'), t>=19.0&&t<25.0);
+  if(t>=19.0&&t<25.0){ const o=eio(seg(t,24.75,25.0));
+    for(let k=0;k<4;k++){const v=eo(seg(t,19.6+k*0.55,20.0+k*0.55)); place($('vn'+k),(1-v)*-30,0,1,v*(1-o));} }
+
+  // ---- phones
+  const P={A:$('pA'),B:$('pB'),C:$('pC'),O:$('pO'),Mn:$('pM'),S:$('pS')}; const on={};
+  if(t>=5.2&&t<12.0){ on.A=1; const io=inout(t,5.2,12.0,0.6,0.3);
+    let s=0.9; if(t>=9.0&&t<11.8) s=lerp(0.9,1.05,eio(seg(t,8.9,9.3))*(1-eio(seg(t,11.5,11.8))));
+    const py0=lerp(720,420,io.i)-(s-0.9)*240;
+    place(P.A,380-io.o*200,py0,s,io.i*(1-io.o),lerp(4,0,io.i));
+    const typed='Milford'; let q=''; if(t>=9.75&&t<11.8) q=typed.slice(0,clamp(Math.floor((t-9.75)/0.125)+1,0,7)); setQuery(q);
+    sc(IF['p-home'],0);
+    if(t>=9.4&&t<9.85){
+      const px=380+14*s+(M.pin.x+60)*0.8*s, py=py0+14*s+(M.pin.y+M.pin.h/2)*0.8*s;
+      const tp=$('tap'); tp.style.display='block'; tp.style.left=(px-23)+'px'; tp.style.top=(py-23)+'px'; tp.style.opacity=1-seg(t,9.65,9.85);
+      const r=$('ring'); const k2=seg(t,9.5,9.85); r.style.display=k2>0?'block':'none'; const sz=30+k2*70; r.style.width=r.style.height=sz+'px'; r.style.left=(px-sz/2)+'px'; r.style.top=(py-sz/2)+'px'; r.style.opacity=1-k2; }
+  } else setQuery('');
+  // before / after phones 34–36
+  vis($('labO'),false); vis($('labN'),false);
+  if(t>=34.0&&t<36.0){ on.O=1; on.A=1; const o=eio(seg(t,35.8,36.0));
+    const u1=eo(seg(t,34.0,34.5)), u2=eo(seg(t,34.35,34.85));
+    place(P.O,560,lerp(1100,330,u1),0.98,u1*(1-o),lerp(-5,0,u1)); place(P.A,1020,lerp(1100,330,u2),0.98,u2*(1-o),lerp(5,0,u2));
+    sc(IF['p-old'],0); sc(IF['p-home'],0);
+    vis($('labO'),true); vis($('labN'),true);
+    place($('labO'),640,lerp(260,280,u1),1,u1*(1-o)); place($('labN'),1112,lerp(260,280,u2),1,u2*(1-o)); }
+  // three phones 36–40: menu, Milford, schools
+  if(t>=36.0&&t<40.0){ on.Mn=1; on.B=1; on.S=1; const o=eio(seg(t,39.75,40.0));
+    [[P.Mn,1040,36.0],[P.B,1400,36.15],[P.S,1760,36.3]].forEach(([el,x,a])=>{const u=eo(seg(t,a,a+0.55)); place(el,x-340,lerp(1100,330,u),0.98,u*(1-o));});
+    sc(IF['p-menu'],0); sc(IF['p-mil'],lerp(0,520,eio(seg(t,37.0,39.6)))); sc(IF['p-sch'],lerp(0,M.schTop,eio(seg(t,36.8,38.4)))); }
+  if(t>=41.7&&t<45.0){ on.C=1; const io=inout(t,41.7,45.0,0.6,0.3);
+    place(P.C,420-io.o*240,lerp(740,420,io.i),0.9,io.i*(1-io.o),lerp(-4,0,io.i)); sc(IF['p-dsh'],0); riseFor(IF['p-dsh'],41.7,t); }
+  if(t>=62.0){ const xs=[500,831,1162], st=[62.35,62.5,62.65]; [P.A,P.B,P.C].forEach((el,i)=>{const u=eo(seg(t,st[i],st[i]+0.6));
+      place(el,xs[i],lerp(1100,505,u)+(i===1?-14:0),0.76,u,lerp(i===0?-6:i===2?6:0,0,u));});
+    on.A=on.B=on.C=1; sc(IF['p-home'],lerp(0,500,eio(seg(t,63.2,67.0)))); sc(IF['p-mil'],0); sc(IF['p-dsh'],lerp(0,420,eio(seg(t,63.4,67.0))));
+    riseFor(IF['p-dsh'],62.65,t); }
+  vis(P.A,on.A); vis(P.B,on.B); vis(P.C,on.C); vis(P.O,on.O); vis(P.Mn,on.Mn); vis(P.S,on.S);
+
+  // ---- channel wall 25–28
+  vis($('wall'), t>=25.0&&t<28.0);
+  if(t>=25.0&&t<28.0){ const pos=[[120,300],[980,300],[120,660],[980,660]]; const o=eio(seg(t,27.75,28.0));
+    ['w-mil','w-alm','w-ber','w-col'].forEach((id,i)=>{const a=25.0+i*0.25; const u=eo(seg(t,a,a+0.5)); const el=$('t'+i);
+      const push=lerp(1,1.02,seg(t,26.0,27.75)); place(el,pos[i][0],pos[i][1]+(1-u)*80-o*40,lerp(0.9,1,back(u))*push,u*(1-o)); sc(IF[id],0);}); }
+  // ---- conveyor 31–34
+  vis($('conv'), t>=31.0&&t<34.0);
+  if(t>=31.0&&t<34.0){ const off=lerp(1500,-2300,seg(t,31.0,34.0)); const o=eio(seg(t,33.75,34.0));
+    PAGES.forEach((p,i)=>{const x=off+i*820; const u=eo(seg(t,31.0+i*0.08,31.5+i*0.08)); place($('cd'+i),x,lerp(400,320,u),1,u*(1-o)); place($('cl'+i),x+6,822,1,u*(1-o)); sc(IF['c-'+p[0]],0);}); }
+  // ---- inversion 40–41.5
+  vis($('inv'), t>=40.0&&t<41.9,'flex');
+  if(t>=40.0&&t<41.9){ const up=eio(seg(t,41.5,41.9)); $('inv').style.transform=`translateY(${-up*1080}px)`;
+    const u1=eo(seg(t,40.05,40.4)), u2=seg(t,40.5,40.85); $('inv1').style.opacity=u1; $('inv1').style.transform=`translateY(${(1-u1)*40}px)`;
+    $('inv2').style.opacity=u2>0?1:0; $('inv2').style.transform=`scale(${lerp(1.3,1,eo(u2))})`; }
+  // ---- tools counter 45–51
+  vis($('tools'), t>=T_TOOLS&&t<51.0);
+  if(t>=T_TOOLS&&t<51.0){ const i=clamp(Math.floor((t-T_TOOLS)/0.5),0,11), t0=T_TOOLS+i*0.5, u=eo(seg(t,t0,t0+0.18)), o=eio(seg(t,50.75,51.0));
+    $('tnum').textContent=String(i+1).padStart(2,'0'); $('tname').textContent=TOOLS[i][1];
+    $('tnum').style.transform=`translateY(${(1-u)*30}px)`; $('tname').style.transform=`translateY(${(1-u)*16}px)`; $('tname').style.opacity=u;
+    $('tools').style.opacity=eo(seg(t,T_TOOLS,T_TOOLS+0.3))*(1-o); }
+  // ---- logos 53–55
+  vis($('logos'), t>=53.0&&t<55.0);
+  if(t>=53.0&&t<55.0){ const o=eio(seg(t,54.8,55.0)); [['lc1',150,53.05],['lc2',990,53.3]].forEach(([id,x,a])=>{const u=eo(seg(t,a,a+0.5));
+      place($(id),x,lerp(500,360,u)-o*40,lerp(0.92,1,back(u)),u*(1-o));}); }
+  // ---- the switch 55–62
+  vis($('sw'), t>=55.0&&t<62.0);
+  if(t>=55.0&&t<62.0){ const o=eio(seg(t,61.75,62.0));
+    const uw=eo(seg(t,55.2,55.8)); place($('wp'),0,(1-uw)*60,lerp(0.95,1,uw),uw*(1-o));
+    for(let k=0;k<3;k++){const v=eo(seg(t,55.8+k*0.6,56.25+k*0.6)); place($('st'+k),(1-v)*40,0,1,v*(1-o));}
+    const vn=eo(seg(t,58.2,58.7)); place($('swnote'),0,(1-vn)*30,1,vn*(1-o));
+    const sel=t<57.5?0:t<59.0?1:2; for(let k=0;k<3;k++) $('r'+k).classList.toggle('on',k===sel);
+    $('wpsaved').style.opacity=t>=59.5?eo(seg(t,59.5,59.8)):0;
+    // cursor: rests, moves to "Staff preview", clicks, then to "Everyone", clicks, then Save
+    const wr=$('wp').getBoundingClientRect(); const rr=k=>{const r=$('r'+k).getBoundingClientRect();return [r.left+44,r.top+r.height/2];};
+    const sv=$('wpsave').getBoundingClientRect(), svp=[sv.left+sv.width/2,sv.top+sv.height/2];
+    const p0=[wr.left+700,wr.top+120], p1=rr(1), p2=rr(2);
+    let cx,cy; if(t<57.5){const m=eio(seg(t,56.6,57.4));cx=lerp(p0[0],p1[0],m);cy=lerp(p0[1],p1[1],m);}
+    else if(t<59.0){const m=eio(seg(t,58.1,58.9));cx=lerp(p1[0],p2[0],m);cy=lerp(p1[1],p2[1],m);}
+    else {const m=eio(seg(t,59.0,59.45));cx=lerp(p2[0],svp[0],m);cy=lerp(p2[1],svp[1],m);}
+    const cu=$('cursor'); if(t>=56.2&&t<61.7){cu.style.display='block';cu.style.left=(cx-4)+'px';cu.style.top=(cy-3)+'px';
+      const press=[57.5,59.0,59.5].some(c=>t>=c&&t<c+0.12); cu.style.transform=`scale(${press?0.85:1})`; cu.style.transformOrigin='4px 3px';}
+    [57.5,59.0,59.5].forEach(c=>{ if(t>=c&&t<c+0.35){const k2=seg(t,c,c+0.35); const r=$('ring'); r.style.display='block'; const sz=24+k2*60; r.style.width=r.style.height=sz+'px';
+      const pp=c===57.5?p1:c===59.0?p2:svp; r.style.left=(pp[0]-sz/2)+'px'; r.style.top=(pp[1]-sz/2)+'px'; r.style.opacity=1-k2;}});
+  }
+  // ---- outro 62–68
+  vis($('outro'), t>=62.0);
+  if(t>=62.0){ const u1=eo(seg(t,62.0,62.45)),u2=eo(seg(t,62.25,62.65)),u3=seg(t,62.5,62.95);
+    $('ot').style.opacity=u1; $('ot').style.transform=`translateY(${(1-u1)*50}px)`;
+    $('os').style.opacity=u2; $('os').style.transform=`translateY(${(1-u2)*30}px)`;
+    $('op').style.opacity=eo(u3); $('op').style.transform=`translateX(-50%) scale(${lerp(0.85,1,back(u3))})`; }
+};
+</script></body></html>

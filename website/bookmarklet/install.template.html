@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Striv Dashboard Bookmarklet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+  :root { --accent:#f98315; --soft:#fff1e3; --ink:#16161f; --muted:#6b6b7d; --border:#e4e6ec; --bg:#eef0f4; --surface:#fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --soft:#3a2510; --ink:#ECEDF2; --muted:#A0A3B1; --border:#2A2C35; --bg:#121317; --surface:#1B1C22; } }
+  :root[data-theme="dark"] { --soft:#3a2510; --ink:#ECEDF2; --muted:#A0A3B1; --border:#2A2C35; --bg:#121317; --surface:#1B1C22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 16px 72px; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 12px; }
+  .lede { color: var(--muted); font-size: 16px; margin: 0 0 32px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .bm { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #f98315, #ff6a3d); color: #fff; text-decoration: none;
+        font-weight: 800; font-size: 16px; padding: 14px 22px; border-radius: 12px; cursor: grab; box-shadow: 0 6px 18px rgba(249,131,21,.35); }
+  .bm::before { content: ""; width: 14px; height: 18px; background: #fff; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); }
+  .hint { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+  ol { padding-left: 20px; margin: 28px 0 0; }
+  li { margin: 8px 0; }
+  code { background: var(--soft); padding: 1px 6px; border-radius: 5px; font-size: 13.5px; }
+  textarea { width: 100%; height: 72px; margin-top: 8px; font: 12px ui-monospace, monospace; border: 1px solid var(--border); border-radius: 8px; padding: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+  details { margin-top: 24px; font-size: 14px; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Striv TV · Dashboard</p>
+  <h1>New-look dashboard bookmarklet</h1>
+  <p class="lede">Re-skins the real striv.tv dashboard with a light, modern look, only in your browser. It works for whichever school's dashboard you have open, and every form, upload and setting still works and saves normally.</p>
+  <div class="card">
+    <a class="bm" href="__HREF__">Striv Dashboard</a>
+    <p class="hint">Drag this button to your bookmarks bar. It only works on the striv.tv dashboard.</p>
+    <ol>
+      <li>Show the bookmarks bar with <code>⌘ Shift B</code> (Chrome, Safari, Edge, Firefox).</li>
+      <li>Drag the orange button onto the bar.</li>
+      <li>Sign in and open your dashboard at <code>striv.tv/dashboard/</code>, then click the bookmark.</li>
+      <li>Click it again, or reload, to go back to the original look.</li>
+    </ol>
+    <details>
+      <summary>Can't drag? Copy the code instead</summary>
+      <p class="hint">Create a new bookmark and paste this as its URL.</p>
+      <textarea readonly onclick="this.select()">__HREF__</textarea>
+    </details>
+  </div>
+</main>
+</body>
+</html>

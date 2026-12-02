@@ -1,0 +1,187 @@
+/* ======================================================================
+   Striv redesign: home page.
+   Rearranges the existing striv.tv home page into:
+     - hero (headline, intro, stats, school search, floating school logos)
+     - "Coming up" matchup cards (from the events ticker)
+     - school cards with school-color rings (filtered by the search)
+     - education, partners, app download and closing banner (restyled)
+   Uses school-colors.js for the school colors.
+   ====================================================================== */
+(function () {
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  var LOGO = "https://striv.tv/wp-content/uploads/school-logos/Logo-";
+  // Page links: the WordPress plugin passes the real addresses (STRIV_REDESIGN.urls);
+  // the downloaded copy of the site uses its local file names.
+  var URLS = (window.STRIV_REDESIGN && STRIV_REDESIGN.urls) ||
+             { schools: "schools/index.html", schedule: "upcoming-events/index.html" };
+
+  function color(abbr) { return window.StrivColors ? StrivColors.accent(abbr) : null; }
+  function slugOf(href) { return ((href || "").match(/channel\/([^\/]+)/) || [])[1]; }
+
+  function init() {
+    var content = $("#content");
+    var intro = $("#intro-video");
+    if (!intro || $("#hm-hero")) return;
+    document.body.classList.add("hm-redesign");
+
+    /* ---------- Data from the existing page ---------- */
+    var schools = $$("#channels-grid .channel a").map(function (a) {
+      var img = $("img", a), name = ($("h6", a) || {}).textContent || "";
+      var slug = slugOf(a.getAttribute("href"));
+      var full = $$("#channels-list a.searchable").filter(function (x) { return slugOf(x.getAttribute("href")) === slug; })[0];
+      return { href: a.getAttribute("href"), logo: img ? (img.currentSrc || img.getAttribute("src")) : "",
+               name: name.trim(), full: full ? full.textContent.trim() : name.trim(),
+               abbr: (window.STRIV_CHANNEL_ABBR || {})[slug] };
+    });
+    var events = $$("#events-slider .event-detail").map(function (a) {
+      var t = function (c) { return (($("." + c, a) || {}).textContent || "").trim(); };
+      var sport = ($(".eventtype img", a) || {}).title || "";
+      return { href: a.getAttribute("href"), away: t("school1"), home: t("school2"),
+               when: t("datetime"), gender: t("gender"), sport: sport,
+               icon: ($(".eventtype img", a) || {}).getAttribute ? $(".eventtype img", a).getAttribute("src") : "" };
+    });
+    var headline = ($("h2", intro) || {}).textContent || "Broadcast your high school events";
+    var eyebrow = ($("h1", intro) || {}).textContent || "Education-Based Live Streaming";
+    var introText = ($("#channels-grid-container > h3") || {}).textContent || "";
+    var learnHref = ($("#signup-btn", intro) || {}).getAttribute ? $("#signup-btn", intro).getAttribute("href") : "https://striv.tv/features/";
+
+    /* ---------- Hero ---------- */
+    // Hero background photo (darkened in striv-home.css so the text stays readable)
+    var HERO_PHOTO = "https://media.base44.com/images/public/698b6fb63213bff4bbe4ad6e/9c1fff15f_A7R06441.JPG";
+    var hero = document.createElement("section");
+    hero.id = "hm-hero";
+    hero.style.setProperty("--hero-photo", "url('" + HERO_PHOTO + "')");
+    hero.innerHTML =
+      '<div class="hm-hero-text">' +
+        '<p class="hm-eyebrow">' + esc(eyebrow) + '</p>' +
+        '<h1>' + esc(headline) + '</h1>' +
+        (introText ? '<p class="hm-lede">' + esc(introText) + '</p>' : "") +
+        '<div class="hm-search" role="search">' +
+          '<span class="hm-search-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>' +
+          '<input type="text" id="hm-search-input" placeholder="Find your school…" autocomplete="off" aria-label="Find your school">' +
+          '<div class="hm-results" id="hm-results"></div>' +
+        '</div>' +
+        '<div class="hm-chips"><span><b>' + schools.length + '</b> schools</span><span><b>' + events.length + '</b> upcoming events</span><span>Free to watch</span></div>' +
+        '<div class="hm-ctas"><a class="hm-btn" href="#hm-schools">Browse schools</a>' +
+          '<a class="hm-btn ghost" href="' + esc(learnHref) + '">Learn more</a></div>' +
+      '</div>';
+    content.insertBefore(hero, intro);
+    intro.style.display = "none";
+
+    /* ---------- Coming up (events) ---------- */
+    if (events.length) {
+      var up = document.createElement("section");
+      up.id = "hm-upcoming";
+      up.className = "hm-section";
+      up.innerHTML =
+        '<div class="hm-head"><h2>Coming up</h2><div class="hm-head-actions">' +
+          '<button class="hm-arrow" data-dir="-1" aria-label="Previous">‹</button><button class="hm-arrow" data-dir="1" aria-label="Next">›</button>' +
+          '<a class="hm-link" href="' + esc(URLS.schedule) + '">Full schedule →</a></div></div>' +
+        '<div class="hm-events" id="hm-events">' + events.map(function (e) {
+          var c = color(e.home);
+          var team = function (abbr) {
+            var src = (window.STRIV_LOGOS || {})[abbr] || (LOGO + encodeURIComponent(abbr) + ".png");   // a WordPress school's own logo first
+            return abbr ? '<span class="hm-team"><img src="' + esc(src) + '" alt="" onerror="this.style.visibility=\'hidden\'"><b>' + esc(abbr) + '</b></span>'
+                        : '<span class="hm-team"><span class="hm-tbd">TBA</span></span>';
+          };
+          var day = e.when.split("@")[0].trim(), time = (e.when.split("@")[1] || "").trim();
+          return '<a class="hm-event" href="' + esc(e.href) + '"' + (c ? ' style="--school-rgb:' + c.ringRgb + '"' : "") + '>' +
+            '<div class="hm-when"><b>' + esc(day) + '</b>' + (time ? '<span>' + esc(time) + '</span>' : "") + '</div>' +
+            '<div class="hm-match">' + team(e.away) + '<span class="hm-at">at</span>' + team(e.home) + '</div>' +
+            '<div class="hm-meta">' + (e.icon ? '<img src="' + esc(e.icon) + '" alt="">' : "") + esc([e.gender, e.sport].filter(Boolean).join(" · ")) + '</div></a>';
+        }).join("") + '</div>';
+      hero.parentNode.insertBefore(up, hero.nextSibling);
+      $$(".hm-arrow", up).forEach(function (b) {
+        b.onclick = function () { var row = $("#hm-events"); row.scrollBy({ left: +b.getAttribute("data-dir") * row.clientWidth * 0.8, behavior: "smooth" }); };
+      });
+    }
+    var ticker = $("#events-ticker"); if (ticker) ticker.style.display = "none";
+
+    /* ---------- Schools ---------- */
+    var sc = document.createElement("section");
+    sc.id = "hm-schools";
+    sc.className = "hm-section";
+    sc.innerHTML =
+      '<div class="hm-head"><h2>Schools on Striv</h2><span class="hm-count" id="hm-count">' + schools.length + ' schools</span></div>' +
+      '<div class="hm-grid" id="hm-grid">' + schools.map(function (s, i) {
+        var c = color(s.abbr);
+        return '<a class="hm-school" href="' + esc(s.href) + '" data-name="' + esc((s.full + " " + s.name).toLowerCase()) + '"' +
+          ' style="animation-delay:' + Math.min(i * 0.025, 0.5) + 's' + (c ? ';--school-rgb:' + c.ringRgb : "") + '">' +
+          '<span class="hm-ring"><img src="' + esc(s.logo) + '" alt="" loading="lazy"></span>' +
+          '<span class="hm-name">' + esc(s.full) + '</span><span class="hm-go">Watch →</span></a>';
+      }).join("") + '</div>' +
+      '<p class="hm-empty" id="hm-none" hidden>No school matches that search. <a href="' + esc(URLS.schools) + '">See all schools</a></p>' +
+      '<div class="hm-more"><a class="hm-btn" href="' + esc(URLS.schools) + '">View more schools →</a></div>';
+    var gridWrap = $("#channels-grid-container");
+    gridWrap.parentNode.insertBefore(sc, gridWrap);
+    gridWrap.style.display = "none";
+
+    /* ---------- Search: suggestions in the hero + live filter of the grid ---------- */
+    var input = $("#hm-search-input"), results = $("#hm-results");
+    // With no search, show the first few schools (the "View more schools" button goes to the
+    // Schools page). While searching, show every match.
+    var PREVIEW = 10;
+    function run() {
+      var q = input.value.trim().toLowerCase(), shown = 0;
+      $$("#hm-grid .hm-school").forEach(function (card, i) {
+        var hit = q ? card.getAttribute("data-name").indexOf(q) !== -1 : i < PREVIEW;
+        card.style.display = hit ? "" : "none"; if (hit) shown++;
+      });
+      $("#hm-count").textContent = q ? shown + " of " + schools.length + " schools" : schools.length + " schools";
+      $("#hm-none").hidden = shown > 0;
+      var matches = q ? schools.filter(function (s) { return (s.full + " " + s.name).toLowerCase().indexOf(q) !== -1; }).slice(0, 6) : [];
+      results.innerHTML = matches.map(function (s) {
+        return '<a href="' + esc(s.href) + '"><img src="' + esc(s.logo) + '" alt="">' + esc(s.full) + '</a>';
+      }).join("") || (q ? '<div class="hm-noresult">No matches</div>' : "");
+      results.classList.toggle("open", !!q);
+    }
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { var first = $("#hm-results a"); if (first) location.href = first.getAttribute("href"); }
+      if (e.key === "Escape") { input.value = ""; run(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".hm-search")) results.classList.remove("open"); });
+    run();   // apply the short preview on load
+
+    /* ---------- Other sections: label them for styling ---------- */
+    var edu = $("#education-video"); if (edu) edu.classList.add("hm-section", "hm-edu");
+    var sp = $("#sponsors-grid-container"); if (sp) sp.classList.add("hm-section", "hm-partners");
+    var app = $("#app-teaser"); if (app) app.classList.add("hm-section", "hm-app");
+    var cta = $("#call-to-action"); if (cta) cta.classList.add("hm-section", "hm-cta");
+
+    // Striv Education: use the current logo from striv.education above the heading
+    var eduText = edu && $(".education-content", edu);
+    if (eduText && !$(".hm-edu-logo", eduText)) {
+      var logo = document.createElement("img");
+      logo.className = "hm-edu-logo";
+      logo.src = "https://framerusercontent.com/images/tcT8lVLzq5ric24Jnwc1QgXhjo.png?width=640";
+      logo.alt = "Striv Education";
+      eduText.insertBefore(logo, eduText.firstChild);
+    }
+
+    // The box under Striv Education (was the "latest post" box): now a BroadcastOps feature
+    var bops = $("#striv-sports-container");
+    if (bops) {
+      bops.classList.add("hm-section", "hm-bops");
+      bops.style.display = "";
+      bops.innerHTML =
+        '<div class="hm-bops-card">' +
+          '<div class="hm-bops-photo"><img src="https://drive.google.com/thumbnail?id=1SH1Y-dUvmFFSjLDxi1oBocRa6Pedh5aw&sz=w1600" alt="A student running the video switcher during a live broadcast" loading="lazy"></div>' +
+          '<div class="hm-bops-text">' +
+            '<div class="hm-bops-brand"><img src="https://broadcast-ops.com/favicon.ico" alt=""><span>BroadcastOps</span></div>' +
+            '<h3>Run student-led broadcasts without the chaos.</h3>' +
+            '<p>See how BroadcastOps can help your school\'s student broadcast team.</p>' +
+            '<a class="hm-btn hm-bops-btn" href="https://www.broadcast-ops.com/" target="_blank" rel="noopener">Visit BroadcastOps ↗</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // Order: hero, coming up, schools, education, BroadcastOps, partners, app, closing banner
+    [edu, bops, sp, app, cta].forEach(function (n) { if (n) content.appendChild(n); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

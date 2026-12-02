@@ -1,0 +1,269 @@
+/* ======================================================================
+   Striv redesign: home page.
+   Works with striv-home.js (adds body.hm-redesign and the #hm-* sections).
+   Colors and font come from striv-site.css (--st- variables).
+   ====================================================================== */
+
+body.hm-redesign #content { max-width: 1212px; margin: 0 auto !important; padding: 0 16px 20px !important; box-sizing: border-box; float: none !important; width: auto !important; }
+
+/* Shared section heading */
+.hm-section { margin: 46px 0 0 !important; animation: hm-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.hm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.hm-head h2 { margin: 0 !important; padding: 0 !important; font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.5px !important; color: var(--st-text, #16161f) !important; }
+.hm-head-actions { display: flex; align-items: center; gap: 8px; }
+.hm-link { color: var(--st-orange-dark, #c45f00) !important; font-weight: 700; font-size: 14px; text-decoration: none !important; margin-left: 6px; }
+.hm-link:hover { text-decoration: underline !important; }
+.hm-count { color: var(--st-muted, #6b6b7d); font-size: 14px; font-weight: 600; }
+
+/* Buttons */
+.hm-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+  font-size: 15px; font-weight: 700; color: #fff !important; text-decoration: none !important;
+  background: linear-gradient(90deg, var(--st-orange, #f98315), #ff6a3d); box-shadow: 0 8px 22px rgba(249,131,21,.35);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.hm-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(249,131,21,.18), 0 12px 28px rgba(249,131,21,.45); }
+.hm-btn.ghost { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: none; }
+.hm-btn.ghost:hover { background: rgba(255,255,255,.22); }
+
+/* ---------- Hero ---------- */
+/* Hero: full photo background (set by striv-home.js as --hero-photo), darkened on the
+   left where the text sits, with rounded corners */
+#hm-hero {
+  position: relative; overflow: hidden; margin: 24px 0 0; border-radius: 28px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  padding: 64px 56px; min-height: 540px; box-sizing: border-box; color: #fff;
+  background-color: #101018;
+  background-image:
+    linear-gradient(90deg, rgba(10,10,18,.90) 0%, rgba(10,10,18,.78) 38%, rgba(10,10,18,.40) 70%, rgba(10,10,18,.25) 100%),
+    linear-gradient(0deg, rgba(10,10,18,.55) 0%, rgba(10,10,18,0) 45%),
+    var(--hero-photo, none);
+  background-size: cover; background-position: 70% 35%;
+  box-shadow: 0 24px 60px rgba(20,20,40,.22);
+  animation: hm-rise .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.hm-hero-text { max-width: 620px; }
+.hm-hero-text { position: relative; z-index: 2; }
+.hm-eyebrow { margin: 0 0 12px !important; padding: 0 !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--st-orange-2, #ffad5c) !important; }
+#hm-hero h1 {
+  margin: 0 0 16px !important; padding: 0 !important; color: #fff !important; font-size: 52px !important; line-height: 1.04 !important;
+  font-weight: 800 !important; letter-spacing: -1.6px !important; text-transform: none !important; background: none !important;
+}
+.hm-lede { margin: 0 0 26px !important; padding: 0 !important; max-width: 540px; color: rgba(255,255,255,.75) !important; font-size: 17px !important; line-height: 1.55 !important; }
+
+/* Search in the hero */
+.hm-search { position: relative; max-width: 520px; }
+.hm-search input {
+  width: 100% !important; box-sizing: border-box; height: 58px; padding: 0 18px 0 50px !important;
+  border-radius: 16px !important; border: 1px solid rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.96) !important; color: #16161f !important; font-size: 17px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25) !important; outline: none !important; transition: box-shadow .2s;
+}
+.hm-search input:focus { box-shadow: 0 0 0 4px rgba(249,131,21,.45), 0 10px 30px rgba(0,0,0,.25) !important; }
+.hm-search-ico { position: absolute; left: 18px; top: 20px; color: #8a8a9a; z-index: 1; }
+.hm-results {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20;
+  background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); overflow: hidden;
+}
+.hm-results.open { display: block; }
+.hm-results a { display: flex; align-items: center; gap: 12px; padding: 11px 16px; color: #16161f !important; text-decoration: none !important; font-weight: 600; font-size: 15px; }
+.hm-results a:hover, .hm-results a:first-child { background: var(--st-orange-soft, #fff1e3); }
+.hm-results img { width: 30px; height: 30px; object-fit: contain; }
+.hm-noresult { padding: 14px 16px; color: #6b6b7d; font-size: 14px; }
+
+.hm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.hm-chips span { padding: 6px 12px; border-radius: 99px; font-size: 13px; color: rgba(255,255,255,.85); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+.hm-chips b { color: #fff; font-weight: 800; }
+.hm-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+/* Floating school logos */
+.hm-hero-art { position: relative; z-index: 1; height: 360px; }
+.hm-float {
+  position: absolute; display: grid; place-items: center; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 4px rgba(var(--school-rgb, 249,131,21), .95), 0 0 30px rgba(var(--school-rgb, 249,131,21), .55), 0 14px 30px rgba(0,0,0,.35);
+  animation: hm-float 7s ease-in-out infinite alternate; transition: transform .25s;
+}
+.hm-float:hover { transform: scale(1.08) !important; animation-play-state: paused; }
+.hm-float img { width: 72%; height: 72%; object-fit: contain; }
+.hm-float.f0 { width: 120px; height: 120px; left: 34%; top: 32%; animation-delay: 0s; }
+.hm-float.f1 { width: 86px;  height: 86px;  left: 8%;  top: 6%;  animation-delay: -1.2s; }
+.hm-float.f2 { width: 76px;  height: 76px;  left: 70%; top: 4%;  animation-delay: -2.4s; }
+.hm-float.f3 { width: 92px;  height: 92px;  left: 74%; top: 46%; animation-delay: -3.1s; }
+.hm-float.f4 { width: 70px;  height: 70px;  left: 4%;  top: 58%; animation-delay: -4s; }
+.hm-float.f5 { width: 64px;  height: 64px;  left: 44%; top: 0%;  animation-delay: -5s; }
+.hm-float.f6 { width: 78px;  height: 78px;  left: 22%; top: 78%; animation-delay: -1.8s; }
+.hm-float.f7 { width: 66px;  height: 66px;  left: 58%; top: 80%; animation-delay: -2.9s; }
+.hm-float.f8 { width: 58px;  height: 58px;  left: 88%; top: 82%; animation-delay: -3.7s; }
+@keyframes hm-float { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+
+/* ---------- Coming up ---------- */
+.hm-arrow {
+  width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--st-border, rgba(20,20,40,.09)); background: #fff;
+  font-size: 22px; line-height: 1; color: var(--st-text, #16161f); cursor: pointer; transition: border-color .2s, color .2s;
+}
+.hm-arrow:hover { border-color: rgba(249,131,21,.5); color: var(--st-orange-dark, #c45f00); }
+.hm-events {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: thin;
+}
+.hm-event {
+  scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px;
+  background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09)); text-decoration: none !important; color: inherit !important;
+  box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 6px 18px rgba(20,20,40,.05);
+  border-top: 4px solid rgba(var(--school-rgb, 249,131,21), 1);
+  transition: transform .25s, box-shadow .25s;
+}
+.hm-event:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(20,20,40,.12), 0 0 0 4px rgba(var(--school-rgb, 249,131,21), .10); }
+.hm-when { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--st-muted, #6b6b7d); }
+.hm-when b { color: var(--st-text, #16161f); font-size: 15px; }
+.hm-when span { color: var(--st-orange-dark, #c45f00); font-weight: 700; }
+.hm-match { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.hm-team { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; min-width: 0; }
+.hm-team img { width: 46px; height: 46px; object-fit: contain; }
+.hm-team b { font-size: 13px; color: var(--st-text, #16161f); }
+.hm-tbd { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--st-bg, #eef0f4); color: var(--st-muted, #6b6b7d); font-size: 11px; font-weight: 700; }
+.hm-at { color: var(--st-muted, #6b6b7d); font-size: 12px; font-weight: 600; }
+.hm-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--st-muted, #6b6b7d); border-top: 1px solid var(--st-border, rgba(20,20,40,.09)); padding-top: 10px; }
+.hm-meta img { width: 15px; height: 15px; opacity: .7; }
+
+/* ---------- Schools ---------- */
+.hm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.hm-school {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 16px; text-align: center;
+  border-radius: 18px; background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09)); text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 6px 18px rgba(20,20,40,.05);
+  animation: hm-rise .5s cubic-bezier(.2,.7,.2,1) both; transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.hm-school:hover { transform: translateY(-4px); border-color: rgba(var(--school-rgb, 249,131,21), .45); box-shadow: 0 14px 32px rgba(20,20,40,.12); }
+.hm-ring {
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #fff;
+  box-shadow: 0 0 0 3px rgba(var(--school-rgb, 249,131,21), .95), 0 0 18px rgba(var(--school-rgb, 249,131,21), .35);
+  transition: box-shadow .25s;
+}
+.hm-school:hover .hm-ring { box-shadow: 0 0 0 3px rgba(var(--school-rgb, 249,131,21), 1), 0 0 30px rgba(var(--school-rgb, 249,131,21), .6); }
+.hm-ring img { width: 72%; height: 72%; object-fit: contain; }
+.hm-name { font-size: 14px; font-weight: 700; color: var(--st-text, #16161f); line-height: 1.3; }
+.hm-go { font-size: 12px; font-weight: 700; color: var(--st-orange-dark, #c45f00); opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+.hm-school:hover .hm-go { opacity: 1; transform: none; }
+.hm-more { display: flex; justify-content: center; margin-top: 22px; }
+.hm-empty { margin-top: 12px !important; padding: 18px; border-radius: 14px; background: #fff; text-align: center; color: var(--st-muted, #6b6b7d) !important; }
+
+/* The old site forces fixed heights on these sections; let them size to their content */
+body.hm-redesign #education-video, body.hm-redesign #app-teaser, body.hm-redesign #call-to-action,
+body.hm-redesign #sponsors-grid-container { min-height: 0 !important; height: auto !important; }
+/* ...and adds 80px of padding under the button rows */
+body.hm-redesign #app-teaser .buttons, body.hm-redesign #call-to-action .buttons {
+  padding: 0 !important; height: auto !important; min-height: 0 !important; width: auto !important;
+}
+body.hm-redesign #call-to-action .buttons { margin: 0 auto !important; display: flex; justify-content: center; }
+body.hm-redesign #app-teaser .buttons a { margin: 0 !important; }
+
+/* ---------- Education ---------- */
+body.hm-redesign #education-video.hm-edu { background: transparent !important; padding: 0 !important; }
+body.hm-redesign #education-video .container {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px; align-items: center;
+  width: auto !important; max-width: none !important; margin: 0 !important; padding: 36px !important; box-sizing: border-box;
+  background: #fff; border-radius: 24px; border: 1px solid var(--st-border, rgba(20,20,40,.09));
+  box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 10px 30px rgba(20,20,40,.06);
+}
+/* The old site absolutely positions the text and the video; put them back in the grid */
+body.hm-redesign #education-video .education-content, body.hm-redesign #bottom-video-player {
+  position: static !important; top: auto !important; left: auto !important; right: auto !important;
+  width: auto !important; height: auto !important; float: none !important; margin: 0 !important; padding: 0 !important;
+}
+/* Current Striv Education logo (from striv.education) replaces the old text heading */
+body.hm-redesign #education-video .education-content,
+body.hm-redesign #education-video .education-content * { text-align: left !important; }
+body.hm-redesign #education-video .hm-edu-logo { display: block; height: 64px !important; max-height: none !important; width: auto !important; max-width: 100%; margin: 0 0 18px !important; }
+body.hm-redesign #education-video .hm-edu-logo + h2 {
+  position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important;
+}
+body.hm-redesign #education-video h2 { margin: 0 0 8px !important; padding: 0 !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .14em !important; text-transform: uppercase !important; color: var(--st-orange-dark, #c45f00) !important; }
+body.hm-redesign #education-video h3 { margin: 0 0 12px !important; padding: 0 !important; font-size: 30px !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: -.6px !important; color: var(--st-text, #16161f) !important; text-transform: none !important; }
+body.hm-redesign #education-video p { margin: 0 0 22px !important; padding: 0 !important; color: #3c3c4e !important; font-size: 16px !important; line-height: 1.6 !important; }
+body.hm-redesign #bottom-video-player iframe { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; box-shadow: 0 14px 34px rgba(20,20,40,.18); }
+
+/* ---------- BroadcastOps feature (the box under Striv Education) ---------- */
+body.hm-redesign #striv-sports-container.hm-bops {
+  background: transparent !important; padding: 0 !important; min-height: 0 !important; height: auto !important; width: auto !important;
+}
+.hm-bops-card {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 0;
+  border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09));
+  box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 10px 30px rgba(20,20,40,.06);
+}
+.hm-bops-photo { height: 100%; min-height: 320px; }
+.hm-bops-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hm-bops-text { padding: 40px; position: relative; }
+.hm-bops-text::before {                 /* BroadcastOps gradient accent bar */
+  content: ""; position: absolute; left: 40px; top: 0; width: 64px; height: 4px; border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #ffad5c, #e8590c 50%, #c45f00);
+}
+.hm-bops-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: 800; font-size: 15px; color: var(--st-text, #16161f); }
+.hm-bops-brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 2px #9a9a9a, 0 6px 16px rgba(196,95,0,.3); }
+.hm-bops-text h3 { margin: 0 0 12px !important; padding: 0 !important; font-size: 30px !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: -.6px !important; color: var(--st-text, #16161f) !important; text-transform: none !important; }
+.hm-bops-text p { margin: 0 0 22px !important; padding: 0 !important; color: #3c3c4e !important; font-size: 16px !important; line-height: 1.6 !important; }
+.hm-btn.hm-bops-btn {
+  background: linear-gradient(90deg, #ffad5c, #e8590c 50%, #c45f00); background-size: 200% 100%;
+  border: 2px solid #9a9a9a; box-shadow: 0 8px 22px rgba(196,95,0,.3); transition: background-position .6s ease, transform .2s, box-shadow .2s;
+}
+.hm-btn.hm-bops-btn:hover { background-position: 100% 0; box-shadow: 0 10px 28px rgba(232,89,12,.4); }
+
+/* ---------- Partners ---------- */
+body.hm-redesign #sponsors-grid-container.hm-partners { background: transparent !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
+body.hm-redesign #sponsors-grid h3 { font-style: normal !important; border: 0 !important; background: none !important; }
+body.hm-redesign #sponsors-grid h3::before, body.hm-redesign #sponsors-grid h3::after { display: none !important; }
+body.hm-redesign #sponsors-grid { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; text-align: center; }
+body.hm-redesign #sponsors-grid h3 { margin: 0 0 18px !important; padding: 0 !important; font-size: 15px !important; font-weight: 700 !important; color: var(--st-muted, #6b6b7d) !important; text-transform: none !important; letter-spacing: 0 !important; }
+body.hm-redesign #sponsors-grid .logos-wrapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+body.hm-redesign #sponsors-grid .sponsor-logo { float: none !important; width: 220px !important; margin: 0 !important; padding: 18px !important; display: grid; place-items: center; }
+body.hm-redesign #sponsors-grid .sponsor-logo img { max-width: 100%; height: auto; filter: grayscale(1); opacity: .75; transition: filter .25s, opacity .25s; }
+body.hm-redesign #sponsors-grid .sponsor-logo:hover img { filter: none; opacity: 1; }
+body.hm-redesign #sponsors-grid .clear { display: none; }
+
+/* ---------- App download band ---------- */
+body.hm-redesign #app-teaser.hm-app {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  padding: 28px 34px !important; border-radius: 24px; color: #fff; width: auto !important; box-sizing: border-box;
+  background: radial-gradient(60% 120% at 100% 0%, rgba(249,131,21,.35), transparent 60%), linear-gradient(160deg, #1b1b26, #101018) !important;
+  box-shadow: 0 18px 44px rgba(20,20,40,.18);
+}
+body.hm-redesign #app-teaser h4 { margin: 0 !important; padding: 0 !important; color: #fff !important; font-size: 22px !important; font-weight: 800 !important; letter-spacing: -.3px; text-transform: none !important; }
+body.hm-redesign #app-teaser .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 !important; }
+body.hm-redesign #app-teaser .buttons a { display: block; transition: transform .2s; }
+body.hm-redesign #app-teaser .buttons a:hover { transform: translateY(-2px); }
+body.hm-redesign #app-teaser .buttons img { height: 46px !important; width: auto !important; display: block; }
+
+/* ---------- Closing banner ---------- */
+body.hm-redesign #call-to-action.hm-cta {
+  text-align: center; padding: 46px 24px !important; border-radius: 24px; margin-bottom: 30px !important; width: auto !important; box-sizing: border-box;
+  background: linear-gradient(120deg, #f98315, #ff6a3d 55%, #e8590c) !important; box-shadow: 0 18px 44px rgba(249,131,21,.3);
+}
+body.hm-redesign #call-to-action h4 { margin: 0 0 6px !important; padding: 0 !important; color: #fff !important; font-size: 30px !important; font-weight: 800 !important; letter-spacing: -.6px; text-transform: none !important; }
+body.hm-redesign #call-to-action p { margin: 0 0 20px !important; padding: 0 !important; color: rgba(255,255,255,.88) !important; font-size: 16px !important; }
+body.hm-redesign #call-to-action #signup-btn { background: #fff !important; color: #c45f00 !important; box-shadow: 0 10px 24px rgba(0,0,0,.18) !important; padding: 12px 24px !important; }
+
+/* ---------- Animation ---------- */
+@keyframes hm-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 980px) {
+  #hm-hero { padding: 44px 28px; min-height: 0; }
+  #hm-hero h1 { font-size: 40px !important; }
+  body.hm-redesign #education-video .container { grid-template-columns: 1fr; padding: 24px !important; }
+  .hm-bops-card { grid-template-columns: 1fr; }
+  .hm-bops-photo { min-height: 220px; height: 240px; }
+  .hm-bops-text { padding: 28px 24px; }
+  .hm-bops-text::before { left: 24px; }
+}
+@media (max-width: 600px) {
+  #hm-hero { padding: 30px 20px; border-radius: 22px; background-position: 75% 30%; }
+  #hm-hero { background-image: linear-gradient(0deg, rgba(10,10,18,.92) 0%, rgba(10,10,18,.75) 60%, rgba(10,10,18,.55) 100%), var(--hero-photo, none); }
+  #hm-hero h1 { font-size: 32px !important; letter-spacing: -1px !important; }
+  .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.hm-redesign #app-teaser.hm-app { padding: 22px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hm-hero, .hm-section, .hm-school, .hm-float { animation: none !important; }
+}

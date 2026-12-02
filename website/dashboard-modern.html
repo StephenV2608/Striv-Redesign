@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Striv Dashboard</title>
+<!-- BASE URL: makes /wp-content/... image paths load from striv.tv -->
+<base href="https://striv.tv/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ====================================================================== */
+/* THEME COLORS                                                           */
+/* ====================================================================== */
+:root {
+  --bg: #eef0f4;                          /* light white-grey background */
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-hover: rgba(20, 20, 40, 0.05);
+  --border: rgba(20, 20, 40, 0.09);
+  --text: #16161f;
+  --muted: #6b6b7d;
+  --orange: #f98315;      /* Striv orange */
+  --orange-2: #ffad5c;
+  --pink: #ff3d6e;
+  --purple: #7b4dff;
+  --green: #2fd68a;
+  --red: #ff5a6a;
+  --radius: 18px;
+  --sidebar-w: 248px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Inter", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* ====================================================================== */
+/* BACKGROUND: soft color glow + faint grid                               */
+/* Fast version: the glow is drawn once with gradients (no blur filter,   */
+/* no animation), which is what was making the page lag.                 */
+/* ====================================================================== */
+.bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(45vw 45vw at 15% 0%, rgba(249,131,21,0.13), transparent 70%),
+    radial-gradient(50vw 50vw at 100% 100%, rgba(123,77,255,0.11), transparent 70%);
+}
+.blob { display: none; }                          /* old animated blobs, no longer used */
+.grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(20,20,40,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,20,40,0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ====================================================================== */
+/* LAYOUT: top bar + sidebar + main content                               */
+/* ====================================================================== */
+.app {
+  position: relative; z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: 64px 1fr;
+}
+
+/* Glass panel style used everywhere */
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  /* no backdrop blur: it re-blurs the whole background on every scroll and was a big cause of lag */
+  box-shadow: 0 1px 2px rgba(20,20,40,0.04), 0 6px 18px rgba(20,20,40,0.05);
+}
+
+/* ====================================================================== */
+/* TOP BAR                                                                */
+/* ====================================================================== */
+.topbar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 18px;
+  padding: 0 22px;
+  border-width: 0 0 1px 0;
+}
+.topbar .logo { height: 30px; }
+.topbar h1 { font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
+.topbar h1 b { color: var(--text); font-weight: 700; }
+.live-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px; border-radius: 99px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: #fff; background: rgba(255, 61, 110, 0.15);
+  border: 1px solid rgba(255, 61, 110, 0.45);
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--pink);
+  box-shadow: 0 0 0 0 rgba(255,61,110,0.7);
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255,61,110,0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(255,61,110,0); }
+}
+.topbar .spacer { flex: 1; }
+.search {
+  display: flex; align-items: center; gap: 8px;
+  width: 280px; padding: 9px 14px; border-radius: 12px;
+  color: var(--muted); font-size: 14px;
+}
+.search input { all: unset; flex: 1; color: var(--text); }
+.icon-btn {
+  position: relative;
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.icon-btn:hover { background: var(--panel-hover); box-shadow: 0 0 18px rgba(249,131,21,0.35); }
+.icon-btn img { height: 18px; }
+.icon-btn .badge {
+  position: absolute; top: 6px; right: 6px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 8px var(--orange);
+}
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff center / cover no-repeat url(/wp-content/uploads/2020/06/Striv-Sports-Black-orange-260x260-1.png);
+  border: 2px solid rgba(249,131,21,0.6);
+  box-shadow: 0 0 14px rgba(249,131,21,0.45);
+}
+
+/* ====================================================================== */
+/* SIDEBAR                                                                */
+/* ====================================================================== */
+.sidebar {
+  display: flex; flex-direction: column;
+  padding: 18px 14px;
+  border-width: 0 1px 0 0;
+  overflow-y: auto;
+}
+.nav-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--muted); padding: 14px 12px 8px;
+}
+.nav a, .nav .group-toggle {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; margin-bottom: 4px;
+  border-radius: 12px;
+  font-size: 14px; font-weight: 500; color: #3c3c4e;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.nav a:hover, .nav .group-toggle:hover { background: var(--panel-hover); color: var(--text); }
+.nav a.active {
+  color: var(--text);
+  background: linear-gradient(90deg, rgba(249,131,21,0.22), rgba(249,131,21,0.02));
+  box-shadow: inset 0 0 0 1px rgba(249,131,21,0.35), 0 0 22px rgba(249,131,21,0.18);
+}
+.nav a.active::before {           /* glowing bar on the active item */
+  content: ""; position: absolute; left: -14px; top: 10px; bottom: 10px;
+  width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--orange); box-shadow: 0 0 12px var(--orange);
+}
+.nav-ico {
+  width: 30px; height: 30px; flex-shrink: 0;
+  border-radius: 9px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--border);
+}
+.nav-ico img { width: 18px; height: 18px; object-fit: contain; }
+.nav-ico svg { width: 17px; height: 17px; }
+.chev { margin-left: auto; transition: transform 0.25s; opacity: 0.6; }
+.group.open .chev { transform: rotate(90deg); }
+.sub {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.group.open .sub { grid-template-rows: 1fr; }
+.sub > div { overflow: hidden; }
+.sub a { padding: 9px 12px 9px 54px; font-size: 13px; color: var(--muted); }
+
+/* BroadcastOps button at the very bottom of the sidebar */
+.bops-btn {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, var(--orange-2), var(--pink) 50%, var(--purple));
+  background-size: 200% 100%;
+  border: 2px solid #9a9a9a;
+  color: #fff; font-weight: 700; font-size: 15px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  box-shadow: 0 6px 24px rgba(123,77,255,0.35);
+  transition: background-position 0.6s ease, transform 0.2s, box-shadow 0.2s;
+}
+.bops-btn:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,61,110,0.45);
+}
+.bops-btn img {
+  width: 34px; height: 34px; border-radius: 50%;
+  object-fit: cover; background: #fff; border: 2px solid #fff;
+}
+.bops-btn span { flex: 1; text-align: center; white-space: nowrap; }
+
+/* ====================================================================== */
+/* MAIN CONTENT                                                           */
+/* ====================================================================== */
+.main { overflow-y: auto; padding: 30px 34px 60px; }
+.panel { display: none; }
+.panel.show { display: block; }
+
+.hello h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+.hello h2 .grad {                                 /* static gradient, no shimmer */
+  background: linear-gradient(90deg, var(--orange-2), var(--orange));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hello p { color: var(--muted); margin-top: 6px; }
+
+/* Entrance animation: things rise and fade in one after another */
+.rise { opacity: 0; transform: translateY(14px); animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Stat row ---------- */
+.stats {
+  display: grid; gap: 18px; margin-top: 26px;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+}
+.stat {
+  border-radius: var(--radius); padding: 20px;
+  position: relative; overflow: hidden;
+}
+.stat .label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat .value { font-size: 34px; font-weight: 800; margin-top: 8px; letter-spacing: -1px; }
+.stat .delta { font-size: 13px; font-weight: 700; margin-left: 8px; }
+.up { color: var(--green); } .down { color: var(--red); }
+.spark { width: 100%; height: 46px; margin-top: 10px; }
+.spark path.line { fill: none; stroke-width: 2.2; stroke-linecap: round;
+  stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.6s ease forwards 0.4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Striv Score gauge card */
+.score-card { display: flex; align-items: center; gap: 18px; }
+.gauge { width: 132px; height: 132px; flex-shrink: 0; }
+.gauge .track { stroke: rgba(20,20,40,0.08); }
+.gauge .meter {
+  stroke: url(#gaugeGrad); stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(249,131,21,0.45));
+  transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1);
+}
+.gauge text { fill: var(--text); font-weight: 800; font-size: 26px; }
+.gauge text.sub { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.score-card .rank { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.score-card .rank b { color: var(--orange); }
+
+/* ---------- Section heading ---------- */
+.section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 38px 0 14px;
+}
+.section-title h3 { font-size: 18px; font-weight: 700; }
+.section-title span { font-size: 13px; color: var(--muted); }
+
+/* ---------- Shortcut cards (glow follows the mouse) ---------- */
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card {
+  --x: 50%; --y: 50%;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px; border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+}
+.card::before {                       /* mouse-follow glow */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(220px circle at var(--x) var(--y), rgba(249,131,21,0.10), transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover { transform: translateY(-2px); border-color: rgba(249,131,21,0.3);
+  box-shadow: 0 10px 26px rgba(20,20,40,0.10); }
+.card:hover::before { opacity: 1; }
+.card .c-ico {
+  position: relative; width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 14px; display: grid; place-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.25s;
+}
+.card:hover .c-ico { box-shadow: 0 0 12px rgba(249,131,21,0.3); }
+.card .c-ico img { width: 28px; height: 28px; object-fit: contain; }
+.card .c-txt { position: relative; min-width: 0; }
+.card .c-title { font-weight: 700; font-size: 15px; }
+.card .c-call { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.35; }
+.card .arrow {
+  position: relative; margin-left: auto; opacity: 0; transform: translateX(-6px);
+  transition: opacity 0.25s, transform 0.25s; color: var(--orange);
+}
+.card:hover .arrow { opacity: 1; transform: none; }
+.card.ext .arrow { opacity: 0.5; transform: none; }
+
+/* ---------- Upcoming events list ---------- */
+.two-col { display: grid; gap: 18px; grid-template-columns: 1.4fr 1fr; margin-top: 18px; }
+.box { border-radius: var(--radius); padding: 20px; }
+.box h4 { font-size: 15px; margin-bottom: 14px; }
+.event {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px; border-radius: 12px; transition: background 0.2s;
+}
+.event:hover { background: var(--panel-hover); }
+.event .date {
+  width: 52px; text-align: center; border-radius: 10px; padding: 6px 0;
+  background: rgba(249,131,21,0.12); border: 1px solid rgba(249,131,21,0.35);
+}
+.event .date b { display: block; font-size: 18px; }
+.event .date small { font-size: 10px; letter-spacing: 1px; color: var(--orange); font-weight: 700; }
+.event .e-name { font-weight: 600; font-size: 14px; }
+.event .e-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tag {
+  margin-left: auto; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+  background: rgba(123,77,255,0.15); border: 1px solid rgba(123,77,255,0.4); color: #5a33d6;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  background: linear-gradient(90deg, var(--orange), #ff6a3d);
+  box-shadow: 0 0 0 0 rgba(249,131,21,0.5), 0 6px 20px rgba(249,131,21,0.35);
+  transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: 0; color: #fff;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(249,131,21,0.18), 0 10px 28px rgba(249,131,21,0.45); }
+.btn.ghost { background: var(--panel); border: 1px solid var(--border); box-shadow: none; color: var(--text); }
+
+/* Leaderboard */
+.leader { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.leader:last-child { border-bottom: 0; }
+.leader .pos { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; background: rgba(20,20,40,0.06); }
+.leader:nth-child(1) .pos { background: linear-gradient(135deg, #ffd36b, #f98315); color: #1b1000; box-shadow: 0 0 12px rgba(249,131,21,0.6); }
+.leader:nth-child(2) .pos { background: #d9d9e3; color: #111; }
+.leader:nth-child(3) .pos { background: #c98b5a; color: #111; }
+.leader .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leader .pts { font-weight: 700; color: var(--orange); }
+.leader.me { background: rgba(249,131,21,0.08); border-radius: 10px; padding-left: 8px; }
+.leader .logo-sm { width: 22px; height: 22px; object-fit: contain; border-radius: 4px; background: #fff; }
+
+/* Live data status + score breakdown bars */
+.live-note { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.live-note .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.live-note.err .dot { background: var(--red); box-shadow: none; }
+.metric { margin-bottom: 14px; }
+.metric .m-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+.metric .m-top span:last-child { color: var(--muted); }
+.metric .bar { height: 8px; border-radius: 99px; background: rgba(20,20,40,0.08); overflow: hidden; }
+.metric .bar i { display: block; height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, var(--orange-2), var(--orange));
+  transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* Placeholder panel for the other sections */
+.placeholder { border-radius: var(--radius); padding: 40px; max-width: 720px; }
+.placeholder h2 { font-size: 26px; font-weight: 800; }
+.placeholder p { color: var(--muted); margin: 10px 0 22px; line-height: 1.5; }
+
+/* ====================================================================== */
+/* RESPONSIVE                                                             */
+/* ====================================================================== */
+@media (max-width: 1150px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body { overflow: auto; }
+  .app { grid-template-columns: 1fr; grid-template-rows: 64px auto 1fr; height: auto; }
+  .sidebar { border-width: 0 0 1px 0; }
+  .search, .topbar h1 { display: none; }
+  .stats { grid-template-columns: 1fr; }
+  .main { padding: 22px 16px 60px; overflow: visible; }
+}
+
+/* Respect "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rise { opacity: 1; transform: none; }
+  .spark path.line { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+
+<body>
+<!-- ANIMATED BACKGROUND -->
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grid"></div>
+</div>
+
+<div class="app">
+
+  <!-- ==================================================================== -->
+  <!-- TOP BAR                                                              -->
+  <!-- ==================================================================== -->
+  <header class="topbar glass">
+    <img class="logo" src="/wp-content/themes/striv/style/img/logo.png" alt="Striv" />
+    <h1><b>Striv Sports</b> Dashboard</h1>
+    <div class="spacer"></div>
+    <label class="search glass">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="Search events, videos..." />
+    </label>
+    <div class="icon-btn glass" title="Upload Video" data-go="upload-widget"><img src="/wp-content/themes/striv/style/img/dash-icons/upload_video-03.png" alt=""></div>
+    <div class="icon-btn glass" title="Notifications"><img src="/wp-content/themes/striv/style/img/dash-icons/notification-bell-fill-inverted.png" alt="" style="filter: invert(1) brightness(0.3)"><span class="badge"></span></div>
+    <div class="avatar" title="Settings"></div>
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- SIDEBAR                                                              -->
+  <!-- ==================================================================== -->
+  <aside class="sidebar glass">
+    <nav class="nav">
+      <div class="nav-label">MAIN</div>
+      <a class="active" data-go="page-home"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+      <a data-go="support-form"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/support-03.png" alt=""></span>Support</a>
+
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/events-03.png" alt=""></span>Events
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="manage-events">Add/Manage Events</a>
+          <a data-go="scores-form">Post Score</a>
+        </div></div>
+      </div>
+
+      <a data-go="scoreboard-form"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/scoreboard-03.png" alt=""></span>Scoreboard</a>
+
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/videos-03.png" alt=""></span>Videos
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="upload-widget">Upload</a>
+          <a data-go="manage-videos">Manage</a>
+          <a data-go="dc-analytics">Analytics</a>
+        </div></div>
+      </div>
+
+      <a data-go="education"><span class="nav-ico"><img src="/wp-content/themes/striv/style/img/dash-icons/fre-logo.png" alt=""></span>Education</a>
+
+      <div class="nav-label">ACCOUNT</div>
+      <div class="group">
+        <div class="group-toggle"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Settings
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></div>
+        <div class="sub"><div>
+          <a data-go="customize-channel">Customize Channel</a>
+          <a data-go="upcoming-widget">Upcoming Widget</a>
+          <a data-go="stream-config">Stream Config</a>
+          <a data-go="account-details">Account Details</a>
+          <a data-go="wirecast">Wirecast</a>
+          <a data-go="striv-edu-courses">Striv EDU Courses</a>
+        </div></div>
+      </div>
+    </nav>
+
+    <!-- BROADCASTOPS BUTTON (bottom of sidebar) -->
+    <a class="bops-btn" href="https://www.broadcast-ops.com/" target="_blank" rel="noopener">
+      <img src="https://broadcast-ops.com/favicon.ico" alt="" /><span>BroadcastOps</span>
+    </a>
+  </aside>
+
+  <!-- ==================================================================== -->
+  <!-- MAIN CONTENT                                                         -->
+  <!-- ==================================================================== -->
+  <main class="main">
+
+    <!-- HOME PANEL -->
+    <section class="panel show" id="page-home">
+      <div class="hello rise">
+        <h2>Welcome back, <span class="grad">Striv Sports</span></h2>
+        <p>Here's how your channel is doing this week.</p>
+        <p class="live-note" id="liveNote"><span class="dot"></span><span id="liveText">Loading live stats…</span></p>
+      </div>
+
+      <!-- STAT ROW: Striv Score + 3 analytics -->
+      <div class="stats">
+        <div class="stat glass score-card rise" style="animation-delay:.08s" data-go="dc-analytics">
+          <svg class="gauge" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffad5c"/><stop offset=".5" stop-color="#f98315"/><stop offset="1" stop-color="#ff3d6e"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="70" cy="70" r="58" fill="none" stroke-width="12"/>
+            <circle class="meter" id="gaugeMeter" cx="70" cy="70" r="58" fill="none" stroke-width="12"
+                    transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+            <text x="70" y="72" text-anchor="middle" id="gaugeNum">–</text>
+            <text x="70" y="92" text-anchor="middle" class="sub">OUT OF 8</text>
+          </svg>
+          <div>
+            <div class="label">Striv Score · 30 days</div>
+            <div class="rank" id="rankLine">Loading…</div>
+            <div class="rank" id="boostLine"></div>
+          </div>
+        </div>
+
+        <!-- LIVE ANALYTICS: last 7 days vs the 7 days before -->
+        <div class="stat glass rise" style="animation-delay:.16s" id="stat-users">
+          <div class="label">Web &amp; Mobile Users <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#f98315" d=""/></svg>
+        </div>
+        <div class="stat glass rise" style="animation-delay:.24s" id="stat-plays">
+          <div class="label">Web &amp; Mobile Plays <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#ff3d6e" d=""/></svg>
+        </div>
+        <div class="stat glass rise" style="animation-delay:.32s" id="stat-ott">
+          <div class="label">OTT (Roku + Fire) <span class="muted">· 7 days</span></div>
+          <div class="value"><span class="count">–</span><span class="delta"></span></div>
+          <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path class="line" stroke="#7b4dff" d=""/></svg>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="section-title rise" style="animation-delay:.36s"><h3>Quick actions</h3><span>Everything you need for game day</span></div>
+      <div class="cards" id="cards"></div>
+
+      <!-- UPCOMING EVENTS + LEADERBOARD -->
+      <div class="two-col">
+        <div class="box glass rise" style="animation-delay:.5s">
+          <!-- LIVE SCORE BREAKDOWN: points earned per metric this month -->
+          <h4>Score breakdown <span class="muted">· this month</span></h4>
+          <div id="breakdown"><p class="muted">Loading…</p></div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <a class="btn" data-go="manage-events">+ Add event</a>
+            <a class="btn ghost" data-go="scoreboard-form">Open scoreboard</a>
+          </div>
+        </div>
+        <div class="box glass rise" style="animation-delay:.58s">
+          <!-- LIVE LEADERBOARD: top 5 + your school -->
+          <h4>Leaderboard</h4>
+          <div id="leaderboard"><p class="muted">Loading…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEHOLDER PANEL: shown for every other section -->
+    <section class="panel" id="placeholder">
+      <div class="placeholder glass rise">
+        <h2 id="ph-title">Section</h2>
+        <p>This redesign is a front-end preview. The real tools for this section live on the current Striv dashboard.</p>
+        <a class="btn" id="ph-link" target="_blank" rel="noopener">Open on striv.tv →</a>
+        <a class="btn ghost" data-go="page-home" style="margin-left:8px">Back to Home</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ====================================================================== */
+/* HOME CARDS (same shortcuts as the original dashboard)                  */
+/* ====================================================================== */
+var ICON = "/wp-content/themes/striv/style/img/dash-icons/";
+var CARDS = [
+  { t: "Events",            c: "View or schedule an event",               i: ICON + "events-03.png",       go: "manage-events" },
+  { t: "Manage Videos",     c: "View and edit videos on your channel",    i: ICON + "videos-03.png",       go: "manage-videos" },
+  { t: "Upload Video",      c: "Upload a video to your channel page",     i: ICON + "upload_video-03.png", go: "upload-widget" },
+  { t: "Analytics",         c: "Run reports on video or channel analytics", i: ICON + "analytics.png",     go: "dc-analytics" },
+  { t: "Post Update",       c: "Post an update to your channel",          i: ICON + "post_update-03.png",  go: "post-update" },
+  { t: "Scoreboard + RCS",  c: "Create a scoreboard to use RCS",          i: ICON + "scoreboard-03.png",   go: "scoreboard-form" },
+  { t: "Support",           c: "Contact support through this form",       i: ICON + "support-03.png",      go: "support-form" },
+  { t: "Broadcast Graphics", c: "Upgrade the look of your next stream",   i: ICON + "web-design.png",      go: "stream-elements" },
+  { t: "Customize Channel", c: "Edit stream names, social handles, and more", i: ICON + "icon-channel.png", go: "customize-channel" },
+  { t: "Striv Education Community", c: "Access our community & curriculum", i: ICON + "fre-logo.png", href: "https://www.futurereadyeducators.com/" },
+  { t: "Striv Channel",     c: "Go to your Striv channel page",           i: "/wp-content/uploads/school-logos/Logo-STRV.png", href: "https://striv.tv/channel/striv-sports/" },
+  { t: "Equipment",         c: "View our list of suggested equipment",    i: "/wp-content/themes/striv/style/img/strivavthumb.png", href: "https://strivav.com/strivschools/" },
+  { t: "Knowledge Base",    c: "Quick how-tos and refreshers",            i: ICON + "knowledge-base.png",  href: "https://knowledge.striv.education/knowledge" },
+  { t: "Student Engagement Plan", c: "Build a better broadcast crew",     i: ICON + "sep.png",             href: "https://certifications.striv.education/courses/striv-tv-student-engagement-plan-course/" },
+  { t: "BroadcastOps",      c: "Run student-led broadcasts without the chaos", i: "https://broadcast-ops.com/favicon.ico", href: "https://www.broadcast-ops.com/" }
+];
+
+var wrap = document.getElementById("cards");
+CARDS.forEach(function (c, n) {
+  var el = document.createElement(c.href ? "a" : "div");
+  el.className = "card glass rise" + (c.href ? " ext" : "");
+  el.style.animationDelay = (0.4 + n * 0.04) + "s";
+  if (c.href) { el.href = c.href; el.target = "_blank"; el.rel = "noopener"; }
+  else el.setAttribute("data-go", c.go);
+  el.innerHTML =
+    '<div class="c-ico"><img src="' + c.i + '" alt=""></div>' +
+    '<div class="c-txt"><div class="c-title">' + c.t + '</div><div class="c-call">' + c.c + '</div></div>' +
+    '<span class="arrow">' + (c.href ? "↗" : "→") + '</span>';
+  wrap.appendChild(el);
+});
+
+/* Mouse-follow glow on cards: updates at most once per frame */
+var glowQueued = false, lastMove = null;
+document.addEventListener("pointermove", function (e) {
+  lastMove = e;
+  if (glowQueued) return;
+  glowQueued = true;
+  requestAnimationFrame(function () {
+    glowQueued = false;
+    var card = lastMove.target.closest && lastMove.target.closest(".card");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--x", (lastMove.clientX - r.left) + "px");
+    card.style.setProperty("--y", (lastMove.clientY - r.top) + "px");
+  });
+}, { passive: true });
+
+/* ====================================================================== */
+/* NAVIGATION: sidebar groups + switching panels                          */
+/* ====================================================================== */
+var NAMES = {
+  "support-form": "Support", "manage-events": "Add/Manage Events", "scores-form": "Post a Score",
+  "scoreboard-form": "Scoreboard App + RCS", "upload-widget": "Upload a Video", "manage-videos": "Video Manager",
+  "dc-analytics": "Analytics", "education": "Education", "customize-channel": "Customize Channel",
+  "upcoming-widget": "Upcoming Widget", "stream-config": "Stream Config", "account-details": "Account Details",
+  "wirecast": "Wirecast", "striv-edu-courses": "Striv EDU Courses", "post-update": "Post Update",
+  "stream-elements": "Broadcast Graphics"
+};
+
+document.querySelectorAll(".group-toggle").forEach(function (t) {
+  t.addEventListener("click", function () { t.parentElement.classList.toggle("open"); });
+});
+
+function go(id) {
+  document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("show"); });
+  if (id === "page-home") {
+    document.getElementById("page-home").classList.add("show");
+  } else {
+    document.getElementById("ph-title").textContent = NAMES[id] || "Section";
+    document.getElementById("ph-link").href = "https://striv.tv/dashboard/#" + id;
+    var ph = document.getElementById("placeholder");
+    ph.classList.add("show");
+    var box = ph.querySelector(".rise");          /* replay entrance animation */
+    box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
+  }
+  document.querySelectorAll(".nav a[data-go]").forEach(function (a) {
+    a.classList.toggle("active", a.getAttribute("data-go") === id);
+  });
+  document.querySelector(".main").scrollTop = 0;
+}
+
+document.addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest("[data-go]");
+  if (!t) return;
+  e.preventDefault();
+  go(t.getAttribute("data-go"));
+});
+
+/* ====================================================================== */
+/* ANIMATED NUMBERS: Striv Score gauge + stat counters                    */
+/* ====================================================================== */
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el, to, decimals, ms) {
+  if (reduce) { el.textContent = to.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); return; }
+  var start = performance.now();
+  (function step(now) {
+    var p = Math.min(1, (now - start) / ms);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = (to * eased).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+
+/* ====================================================================== */
+/* LIVE DATA from Striv (public endpoints that allow this page to read)   */
+/* ====================================================================== */
+var POST_ID = "6068";                       /* your channel's ID on striv.tv */
+var MAX = 8, CIRC = 364.4;
+var SCORE_URL = "https://ws.striv.tv/points/build-threshold-report.php";
+var THRESH_URL = "https://ws.striv.tv/points/get-threshold-report.php";
+var ANALYTICS_URL = "https://striv.tv/wp-content/themes/striv/apis/analytics/get-analytics.php";
+
+function getJSON(url) {
+  return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                   .then(function (t) { return JSON.parse(t); });
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+function ymd(d) { return d.toISOString().split("T")[0]; }
+
+/* --- Striv Score gauge, rank, breakdown, leaderboard --- */
+function loadScore() {
+  return Promise.all([getJSON(SCORE_URL + "?pid=" + POST_ID), getJSON(SCORE_URL), getJSON(THRESH_URL)])
+  .then(function (res) {
+    var me = res[0], board = res[1], thresholds = (res[2] && res[2].thresholds) || [];
+    var score = +me.SCOREover30 || 0;
+
+    // Gauge + rank
+    document.getElementById("gaugeMeter").style.strokeDashoffset = CIRC * (1 - Math.min(score, MAX) / MAX);
+    countUp(document.getElementById("gaugeNum"), score, 2, 1600);
+    document.getElementById("rankLine").innerHTML = "Rank <b>#" + esc(me.rank) + "</b> of " + board.length + " schools";
+
+    // Breakdown bars (metric IDs match the original dashboard)
+    var FIELDS = { 1: "LIVESCORE", 2: "OVERLAYSCORE", 3: "VIEWERSCORE", 4: "LOGINSCORE", 5: "EVENTSCORE", 6: "RCSSCORE" };
+    var rows = [], best = null;
+    thresholds.forEach(function (t) {
+      var f = FIELDS[t.ID]; if (!f) return;
+      var max = +t.DefaultValue || 1, got = +me[f] || 0, pct = Math.min(100, got / max * 100);
+      rows.push('<div class="metric"><div class="m-top"><span>' + esc(t.Name) + '</span><span>' +
+        got.toFixed(2) + ' / ' + max.toFixed(2) + '</span></div><div class="bar"><i data-w="' + pct + '"></i></div></div>');
+      var gap = max - got;
+      if (!best || gap > best.gap) best = { gap: gap, name: t.Name };
+    });
+    var bd = document.getElementById("breakdown");
+    bd.innerHTML = rows.join("") || '<p class="muted">No breakdown available.</p>';
+    setTimeout(function () { bd.querySelectorAll(".bar i").forEach(function (i) { i.style.width = i.dataset.w + "%"; }); }, 100);
+    if (best && best.gap > 0.01) document.getElementById("boostLine").innerHTML = "Biggest boost: <b>" + esc(best.name) + "</b>";
+
+    // Leaderboard: top 5, plus your school if you're not in it
+    var top = board.slice(0, 5);
+    var inTop = top.some(function (s) { return s.PostID == me.PostID; });
+    var lb = top.map(function (s, n) { return leaderRow(n + 1, s, s.PostID == me.PostID); });
+    if (!inTop) lb.push(leaderRow(me.rank, me, true));
+    document.getElementById("leaderboard").innerHTML = lb.join("");
+  });
+}
+function leaderRow(pos, s, isMe) {
+  return '<div class="leader' + (isMe ? ' me' : '') + '"><span class="pos">' + esc(pos) + '</span>' +
+    '<img class="logo-sm" src="/wp-content/uploads/school-logos/Logo-' + esc(s.Abbreviation) + '.png" alt="" onerror="this.style.visibility=\'hidden\'">' +
+    '<span class="nm">' + esc(s.SchoolName) + '</span><span class="pts">' + (+s.SCOREover30 || 0).toFixed(2) + '</span></div>';
+}
+
+/* --- Analytics: last 14 days, this week vs last week --- */
+function loadMetric(metric, extra) {
+  var end = new Date(), start = new Date(end.getTime() - 13 * 864e5);
+  var q = "?metric=" + encodeURIComponent(metric) + "&post_id=" + POST_ID +
+          "&start_date=" + ymd(start) + "&end_date=" + ymd(end) + (extra || "");
+  return getJSON(ANALYTICS_URL + q).then(function (rows) {
+    var byDay = {};
+    (rows || []).forEach(function (r) { byDay[r.date] = (byDay[r.date] || 0) + (+r.value || 0); });
+    var days = [];
+    for (var i = 13; i >= 0; i--) days.push(byDay[ymd(new Date(end.getTime() - i * 864e5))] || 0);
+    return days;                              // 14 numbers, oldest first
+  });
+}
+function showStat(id, days) {
+  var box = document.getElementById(id);
+  var last = days.slice(0, 7), now = days.slice(7);
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+  var a = sum(last), b = sum(now);
+  countUp(box.querySelector(".count"), b, 0, 1200);
+
+  var delta = box.querySelector(".delta");
+  if (a > 0) {
+    var pct = Math.round((b - a) / a * 100);
+    delta.className = "delta " + (pct >= 0 ? "up" : "down");
+    delta.textContent = (pct >= 0 ? "▲ " : "▼ ") + Math.abs(pct) + "%";
+  } else { delta.textContent = ""; }
+
+  // Sparkline of the last 7 days
+  var max = Math.max.apply(null, now.concat([1]));
+  var d = now.map(function (v, i) { return (i ? "L" : "M") + (i * 200 / 6).toFixed(1) + " " + (42 - v / max * 36).toFixed(1); }).join(" ");
+  var path = box.querySelector("path.line");
+  path.setAttribute("d", d);
+  path.style.animation = "none"; path.getBoundingClientRect(); path.style.animation = "";
+}
+function failStat(id) { document.getElementById(id).querySelector(".count").textContent = "–"; }
+
+function loadAnalytics() {
+  var jobs = [
+    loadMetric("ga4:impressions")
+      .then(function (d) { showStat("stat-users", d); }, function () { failStat("stat-users"); }),
+    loadMetric("dacast:visitorsperperiod")
+      .then(function (d) { showStat("stat-plays", d); }, function () { failStat("stat-plays"); }),
+    Promise.all([loadMetric("roku:visitorsperperiod"), loadMetric("fire:visitorsperperiod")])
+      .then(function (r) { showStat("stat-ott", r[0].map(function (v, i) { return v + r[1][i]; })); }, function () { failStat("stat-ott"); })
+  ];
+  return Promise.all(jobs);
+}
+
+/* --- Load everything, then refresh every 5 minutes --- */
+function refresh() {
+  var note = document.getElementById("liveNote"), text = document.getElementById("liveText");
+  Promise.all([loadScore(), loadAnalytics()]).then(function () {
+    note.classList.remove("err");
+    text.textContent = "Live · updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }).catch(function () {
+    note.classList.add("err");
+    text.textContent = "Couldn't reach Striv. Check your internet connection.";
+  });
+}
+refresh();
+setInterval(refresh, 5 * 60 * 1000);
+</script>
+</body>
+</html>

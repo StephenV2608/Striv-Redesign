@@ -1,0 +1,10 @@
+/*
+Theme Name:   Striv 2026 Demo
+Description:  A standalone demo of the new Striv look, for a test or Local WordPress site. It shows a saved copy of the redesigned striv.tv pages (home, schools, school channel pages, events and more) and doesn't need the original Striv theme. The pages are a snapshot: signing in, saving and new schools or events don't work. Do not use it on the live striv.tv; use the Striv 2026 child theme or the Striv Redesign plugin there.
+Version:      1.1.0
+Requires PHP: 7.4
+Author:       Striv
+Text Domain:  striv-2026-demo
+*/
+
+/* The pages live in site/ and are served by functions.php. */

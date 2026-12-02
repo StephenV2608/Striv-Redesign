@@ -1,0 +1,11 @@
+/*
+Theme Name:   Striv 2026
+Description:  The new Striv look, as a child theme of the Striv theme. It keeps all of Striv's pages, templates and features, and adds the new design on top: site-wide styles, the new home page, the new school channel pages and the dashboard reskin. To go back, activate the original Striv theme.
+Template:     striv
+Version:      1.0.0
+Requires PHP: 7.4
+Author:       Striv
+Text Domain:  striv-2026
+*/
+
+/* The design lives in assets/ and is loaded by functions.php. */

@@ -1,0 +1,104 @@
+/* ======================================================================
+   Striv redesign: Schools page (/schools/).
+   Works with striv-schools.js (adds body.sc-redesign and the #sc-* parts).
+   Same look as the home page: photo banner with search, then school cards
+   with the logo in a ring of the school's color. Colors and font come from
+   striv-site.css (--st- variables).
+   ====================================================================== */
+
+body.sc-redesign #content { max-width: 1212px; margin: 0 auto !important; padding: 0 16px 40px !important; box-sizing: border-box; float: none !important; width: auto !important; }
+body.sc-redesign #innercontent { padding: 0 !important; margin: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; width: auto !important; float: none !important; }
+body.sc-redesign .pagetext.fullwidth { padding: 0 !important; margin: 0 !important; width: auto !important; float: none !important; background: none !important; box-shadow: none !important; }
+body.sc-redesign .pagetext.fullwidth > h1,
+body.sc-redesign #channel-search,
+body.sc-redesign #channels-grid { display: none !important; }
+
+/* Banner: the home page's photo look, shorter */
+#sc-hero {
+  position: relative; overflow: hidden; margin: 24px 0 0; border-radius: 28px;
+  padding: 56px 56px 48px; box-sizing: border-box; color: #fff;
+  background-color: #101018;
+  background-image:
+    linear-gradient(90deg, rgba(10,10,18,.92) 0%, rgba(10,10,18,.80) 40%, rgba(10,10,18,.45) 75%, rgba(10,10,18,.30) 100%),
+    var(--sc-photo, none);
+  background-size: cover; background-position: 70% 35%;
+  box-shadow: 0 24px 60px rgba(20,20,40,.22);
+  animation: sc-rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+#sc-hero .sc-eyebrow { margin: 0 0 12px !important; padding: 0 !important; font-size: 13px !important; font-weight: 800 !important; letter-spacing: .14em; text-transform: uppercase; color: var(--st-orange-2, #ffad5c) !important; }
+#sc-hero h1 {
+  margin: 0 0 14px !important; padding: 0 !important; color: #fff !important; font-size: 46px !important; line-height: 1.05 !important;
+  font-weight: 800 !important; letter-spacing: -1.4px !important; text-transform: none !important; background: none !important;
+}
+#sc-hero .sc-lede { margin: 0 0 24px !important; padding: 0 !important; max-width: 560px; color: rgba(255,255,255,.75) !important; font-size: 17px !important; line-height: 1.55 !important; }
+.sc-search { position: relative; max-width: 560px; }
+.sc-search input {
+  width: 100% !important; box-sizing: border-box; height: 58px; padding: 0 18px 0 50px !important;
+  border-radius: 16px !important; border: 1px solid rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.96) !important; color: #16161f !important; font-size: 17px !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25) !important; outline: none !important; transition: box-shadow .2s;
+}
+.sc-search input:focus { box-shadow: 0 0 0 4px rgba(249,131,21,.45), 0 10px 30px rgba(0,0,0,.25) !important; }
+.sc-search svg { position: absolute; left: 18px; top: 19px; color: #8a8a9a; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sc-chips span { padding: 6px 12px; border-radius: 99px; font-size: 13px; color: rgba(255,255,255,.85); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+.sc-chips b { color: #fff; font-weight: 800; }
+
+/* List */
+#sc-list { margin-top: 40px; }
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.sc-head h2 { margin: 0 !important; padding: 0 !important; font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.5px !important; color: var(--st-text, #16161f) !important; }
+.sc-count { color: var(--st-muted, #6b6b7d); font-size: 14px; font-weight: 600; }
+.sc-letters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.sc-letters button {
+  min-width: 34px; height: 34px; padding: 0 8px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--st-border, rgba(20,20,40,.09)); background: #fff; color: var(--st-text, #16161f);
+  font: 700 14px/1 inherit; transition: border-color .2s, background .2s;
+}
+.sc-letters button:hover { border-color: rgba(249,131,21,.5); }
+.sc-letters button[aria-pressed="true"] { background: var(--st-orange, #f98315); border-color: var(--st-orange, #f98315); color: #fff; }
+
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.sc-school {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 12px 16px; text-align: center;
+  border-radius: 18px; background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09)); text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(20,20,40,.04), 0 6px 18px rgba(20,20,40,.05);
+  animation: sc-rise .45s cubic-bezier(.2,.7,.2,1) both; transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.sc-school:hover { transform: translateY(-4px); border-color: rgba(var(--school-rgb, 249,131,21), .45); box-shadow: 0 14px 32px rgba(20,20,40,.12); }
+.sc-ring {
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #fff;
+  box-shadow: 0 0 0 3px rgba(var(--school-rgb, 249,131,21), .95), 0 0 18px rgba(var(--school-rgb, 249,131,21), .35);
+  transition: box-shadow .25s;
+}
+.sc-school:hover .sc-ring { box-shadow: 0 0 0 3px rgba(var(--school-rgb, 249,131,21), 1), 0 0 30px rgba(var(--school-rgb, 249,131,21), .6); }
+.sc-ring img { width: 72%; height: 72%; object-fit: contain; }
+.sc-name { font-size: 14px; font-weight: 700; color: var(--st-text, #16161f); line-height: 1.3; }
+.sc-go { font-size: 12px; font-weight: 700; color: var(--st-orange-dark, #c45f00); opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; }
+.sc-school:hover .sc-go, .sc-school:focus-visible .sc-go { opacity: 1; transform: none; }
+.sc-empty { margin-top: 12px !important; padding: 22px; border-radius: 14px; background: #fff; border: 1px solid var(--st-border, rgba(20,20,40,.09)); text-align: center; color: var(--st-muted, #6b6b7d) !important; }
+
+@keyframes sc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 980px) {
+  #sc-hero { padding: 40px 28px; }
+  #sc-hero h1 { font-size: 38px !important; }
+}
+@media (max-width: 600px) {
+  #sc-hero { padding: 28px 20px; border-radius: 22px; background-image: linear-gradient(0deg, rgba(10,10,18,.92) 0%, rgba(10,10,18,.78) 60%, rgba(10,10,18,.6) 100%), var(--sc-photo, none); }
+  #sc-hero h1 { font-size: 30px !important; letter-spacing: -1px !important; }
+  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-letters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sc-hero, .sc-school { animation: none !important; }
+}
+
+/* Phones: compact school cards, no hidden "Watch" gap */
+@media (max-width: 600px) {
+  .sc-grid { gap: 10px; }
+  .sc-school { padding: 16px 8px 14px; gap: 8px; border-radius: 16px; }
+  .sc-ring { width: 64px; height: 64px; }
+  .sc-name { font-size: 13px; }
+  .sc-go { display: none; }
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "slug": "york",
+  "name": "York Dukes",
+  "abbr": "YORK",
+  "saved": false,
+  "plan": "gold",
+  "silver": true,
+  "logo": "https://striv.tv/wp-content/uploads/2013/06/York-Dukes_260x260.png",
+  "cover": "https://striv.tv/wp-content/uploads/2020/10/Sportmanship-Background-1152x350.png",
+  "color1": "#001166",
+  "color2": "#c0c0c0",
+  "website": "http://www.yorkpublic.org/",
+  "facebook": "",
+  "twitter": "YorkDukesLIVE",
+  "instagram": "",
+  "youtube": "UCEEPFfHRzeRiBJzjHIX4KMQ",
+  "streams": [
+   {
+    "name": "YORK DUKES LIVE",
+    "id": "9d2c3cca-7d8e-8229-c9dd-0c53674c6f4e"
+   }
+  ],
+  "striv_id": "15"
+ }
+]
