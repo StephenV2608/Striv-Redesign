@@ -1,9 +1,82 @@
-# Striv Redesign
+<div align="center">
 
-All of the Striv redesign projects, one folder per project.
+# 🏟️ Striv Redesign
 
-| Folder | What it is |
-|---|---|
-| [`website/`](website/) | The striv.tv website redesign and the "Striv 2026 Demo" WordPress theme. See `website/RECOVERY-NOTES.md`. |
+**A fresh look for Striv: live high-school sports, made easy to watch.**
 
-Add new projects (the iPhone app, the Roku app, and so on) as their own folders next to `website/`.
+![Status](https://img.shields.io/badge/status-in%20progress-orange)
+![Platform](https://img.shields.io/badge/platform-WordPress-21759B?logo=wordpress&logoColor=white)
+![Private](https://img.shields.io/badge/repo-private-555)
+
+</div>
+
+---
+
+## 📦 Projects
+
+Every redesign gets its own folder.
+
+| | Project | What it is | Status |
+|:-:|---|---|:-:|
+| 🌐 | [**Website**](website/) | The striv.tv redesign and the *Striv 2026 Demo* WordPress theme | 🟢 Live on staging |
+| 📱 | iPhone app | *Coming soon* | ⚪ |
+| 📺 | Roku app | *Coming soon* | ⚪ |
+
+---
+
+## 🌐 Website at a glance
+
+The new striv.tv runs as a WordPress theme. Each school manages its own page.
+
+- 🔴 **Live Now**: games streaming right now, with a stripe in both teams' colors
+- 📅 **Schedule**: schools add, edit and delete their own events, which show up on the homepage
+- 🏫 **School pages**: each school gets its own colors, logo, cover photo and sponsors
+- 🧮 **Scoreboard**: the Striv scoreboard, wired to each school's teams
+- 👥 **About, Contact and policies**: team members can be added, edited and removed in WordPress
+- 🔒 **School lock**: shows a "contact us" screen when a school's subscription ends
+- 📱 **Mobile-first**: every page fits a phone screen with even margins
+
+**Preview:** [strivrefreshed.wpcomstaging.com](https://strivrefreshed.wpcomstaging.com)
+
+---
+
+## 🛠️ Quick start
+
+```bash
+# 1. Put the website folder where the scripts expect it
+cp -r website ~/Desktop/"Striv Dashboard"
+
+# 2. Build the theme and plugin zips
+cd ~/Desktop/"Striv Dashboard"
+python3 build-wordpress.py
+```
+
+Then upload `wordpress-theme-demo/striv-2026-demo.zip` in **WordPress → Appearance → Themes → Add New → Upload Theme**.
+
+> [!NOTE]
+> The build also needs your saved copy of striv.tv and the site images.
+> See [`website/RECOVERY-NOTES.md`](website/RECOVERY-NOTES.md) for what to copy back and where.
+
+---
+
+## 🗂️ Inside `website/`
+
+```
+website/
+├── striv.tv-redesign/redesign/   🎨 styles and scripts for every page
+├── wordpress-theme-demo/         🧩 the Striv 2026 Demo theme (what's live)
+├── wordpress-theme/              🧩 the earlier child-theme version
+├── wordpress-plugin/             🔌 Striv Redesign and Dashboard Reskin plugins
+├── wordpress-shared/             🔁 code shared by the theme and plugins
+├── bookmarklet/                  🔖 one-click dashboard reskin
+├── undo/                         ⏪ backups from before each change
+└── build-wordpress.py            ⚙️ builds everything
+```
+
+---
+
+<div align="center">
+
+Made for **Striv** · Built by [@StephenV2608](https://github.com/StephenV2608)
+
+</div>
