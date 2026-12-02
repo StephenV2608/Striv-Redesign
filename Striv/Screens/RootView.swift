@@ -18,6 +18,18 @@ struct RootView: View {
         .tint(Palette.orange)
         .fullScreenCover(item: $nav.playing) { req in PlayerView(request: req) }
         .sheet(isPresented: $nav.showMore) { MoreView() }
+        #if DEBUG
+        .task(id: store.feed?.generated) {
+            // Screenshot helper: -autoplay vod|live opens the first replay / first camera.
+            guard let mode = UserDefaults.standard.string(forKey: "autoplay"), nav.playing == nil,
+                  let feed = store.feed else { return }
+            if mode == "vod", let s = feed.schools.first(where: { !$0.videos.isEmpty }) {
+                nav.playing = PlayRequest(account: s.account, kind: "vod", id: s.videos[0].id, title: s.videos[0].title)
+            } else if mode == "live", let s = feed.schools.first(where: { !$0.live.isEmpty }) {
+                nav.playing = PlayRequest(account: s.account, kind: "live", id: s.live[0].id, title: s.live[0].label)
+            }
+        }
+        #endif
     }
 
     private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {

@@ -14,7 +14,7 @@ public final class FeedStore {
     public let prefs: Prefs
 
     @ObservationIgnored let repository: FeedRepository
-    @ObservationIgnored let dacast: Dacast
+    @ObservationIgnored public let dacast: Dacast
     @ObservationIgnored let now: () -> Date
     @ObservationIgnored private var liveLoop: Task<Void, Never>?
     @ObservationIgnored private var started = false
