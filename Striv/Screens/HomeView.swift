@@ -20,6 +20,7 @@ struct HomeView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
+        .defaultScrollAnchor(.top)
         .refreshable { await store.refresh(force: true) }
         .toolbar {
             ToolbarItem(placement: .principal) { StrivWordmark(height: 22) }

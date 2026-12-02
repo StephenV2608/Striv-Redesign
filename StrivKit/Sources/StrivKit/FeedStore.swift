@@ -11,6 +11,10 @@ public final class FeedStore {
     public var status: LoadStatus = .loading
     public var liveIDs: Set<String> = []
     public var isRefreshing = false
+    #if DEBUG
+    /// Debug only: stream IDs to show as live regardless of Dacast (for previewing the live look).
+    public var forcedLive: Set<String> = []
+    #endif
     public let prefs: Prefs
 
     @ObservationIgnored let repository: FeedRepository
@@ -71,6 +75,9 @@ public final class FeedStore {
     /// Asks Dacast (not striv.tv) which cameras are on air.
     public func checkLive() async {
         guard let feed else { return }
+        #if DEBUG
+        defer { liveIDs.formUnion(forcedLive) }
+        #endif
         let streams = feed.schools.flatMap { s in s.live.map { (account: s.account, id: $0.id) } }
         guard !streams.isEmpty else { liveIDs = []; return }
         liveIDs = await dacast.liveStreamIDs(streams)

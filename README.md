@@ -40,7 +40,7 @@ copy in the meantime.
 
 ## Debug launch arguments (Debug builds only)
 
-`-offline` (every request fails), `-tab schools|schedule`, `-school <slug>`, `-search <text>`, `-autoplay vod|live`.
+`-offline` (every request fails), `-fakelive milford,crete` (show those schools as live, for previews), `-tab schools|schedule`, `-school <slug>`, `-search <text>`, `-autoplay vod|live`.
 
 ## Before releasing to the App Store
 

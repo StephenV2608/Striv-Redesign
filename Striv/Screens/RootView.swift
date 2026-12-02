@@ -20,6 +20,12 @@ struct RootView: View {
         .sheet(isPresented: $nav.showMore) { MoreView() }
         #if DEBUG
         .task(id: store.feed?.generated) {
+            // Preview helper: -fakelive milford,crete shows those schools' cameras as live.
+            if let slugs = UserDefaults.standard.string(forKey: "fakelive"), let feed = store.feed {
+                let wanted = Set(slugs.split(separator: ",").map(String.init))
+                store.forcedLive = Set(feed.schools.filter { wanted.contains($0.slug) }.flatMap { $0.live.prefix(1).map(\.id) })
+                store.liveIDs.formUnion(store.forcedLive)
+            }
             // Screenshot helper: -autoplay vod|live opens the first replay / first camera.
             guard let mode = UserDefaults.standard.string(forKey: "autoplay"), nav.playing == nil,
                   let feed = store.feed else { return }
