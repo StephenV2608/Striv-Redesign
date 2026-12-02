@@ -1,0 +1,6 @@
+build/
+xcuserdata/
+.build/
+.DS_Store
+.superpowers/
+*.xcresult
