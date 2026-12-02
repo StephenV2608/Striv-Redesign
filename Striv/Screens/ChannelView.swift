@@ -34,6 +34,7 @@ struct ChannelView: View {
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
         }
+        .background(Palette.bg.ignoresSafeArea())
         .refreshable { await store.refresh(force: true); await store.openSchool(slug) }
         .task(id: slug) { await store.openSchool(slug) }
         .navigationTitle(school.name)
