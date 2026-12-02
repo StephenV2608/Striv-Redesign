@@ -11,8 +11,9 @@ that session was replayed in order: 14 of 14 edits applied cleanly.
 - `app/data/feed.json`: re-downloaded from striv.tv on 2026-12-02. It's the built-in
   backup copy; the app reads striv.tv live when it opens.
 - `app/fonts/`: Outfit and Inter, re-downloaded from Google Fonts
-- `app/images/`: icons and splash screens re-rendered from `store/art/poster.html`; the
-  photo and logos re-downloaded from striv.tv and the staging site
+- `app/images/`: icons and splash screens re-rendered from `store/art/poster.html`, and the
+  top-banner background (`hero.jpg`) re-rendered from `store/art/hero-bg.html`; logos
+  re-downloaded from striv.tv
 - `preview/`: the browser preview of the app
 - `store/`: Channel Store description, poster and splash art
 - `tools/`: feed, color, image, install and screenshot scripts
