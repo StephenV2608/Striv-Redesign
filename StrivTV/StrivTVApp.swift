@@ -12,7 +12,10 @@ struct StrivTVApp: App {
         // `-offline` launch argument makes every request fail (to check the offline screens).
         let offline = ProcessInfo.processInfo.arguments.contains("-offline")
         let client = URLSessionHTTPClient(forceOffline: offline)
-        let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("striv-feed.json")
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        // v2: copies saved before 2026-12-03 9:45 PM could hold games from the redesign site; start over from striv.tv.
+        try? FileManager.default.removeItem(at: caches.appendingPathComponent("striv-feed.json"))
+        let cache = caches.appendingPathComponent("striv-feed-v2.json")
         _store = State(initialValue: FeedStore(repository: FeedRepository(client: client, cacheURL: cache),
                                                dacast: Dacast(client: client), prefs: Prefs(),
                                                refreshInterval: 15 * 60))   // re-read striv.tv every 15 minutes, like the Roku app
