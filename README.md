@@ -47,6 +47,9 @@ they're rebuilt whenever the schedule or stars change. Toggle in ☰ → Notific
 someone pulls to refresh; opening a school re-reads that one page if it's over 5 minutes old. The "who's live" check
 every 90 seconds goes to Dacast, not striv.tv. The Apple TV app re-reads the site every 15 minutes instead of every
 hour (like the Roku app), so new games show up sooner; a refresh where some pages failed is retried 15 minutes later.
+Games schools add on the redesigned site (`StrivKit.redesignScheduleURL`, one extra page per refresh) are merged
+into striv.tv's schedule, without listing a game twice. Both apps get them. When the redesign replaces striv.tv,
+point that URL at striv.tv.
 
 ## If striv.tv's HTML changes
 

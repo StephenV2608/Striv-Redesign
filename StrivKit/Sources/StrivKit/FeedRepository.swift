@@ -82,6 +82,10 @@ public actor FeedRepository {
         }
         try Task.checkCancellation()
 
+        // Games schools added on the redesigned site (one page). If it's down, striv.tv's games still show.
+        let redesignHTML = await page(StrivKit.redesignScheduleURL.absoluteString, timeout: 20)
+        try Task.checkCancellation()
+
         let urls = list.map(\.url)
         let channelPages = await concurrentMap(urls, limit: 8) { url -> String? in
             guard let u = URL(string: url), let (code, body) = try? await client.get(u, timeout: 25), code == 200 else { return nil }
@@ -113,6 +117,11 @@ public actor FeedRepository {
                 complete = false
                 events += (previous?.events ?? []).filter { e in e.start.map { dateKey(of: $0) == key } ?? false }
             }
+        }
+
+        if let redesignHTML {
+            let known = Set(schools.map(\.slug))
+            events = mergeEvents(events, redesign: parseRedesignEvents(redesignHTML).filter { known.contains($0.school) })
         }
 
         let generated = complete ? fetchedAt : fetchedAt.addingTimeInterval(-(StrivKit.fullRefreshInterval - StrivKit.incompleteRetryInterval))
