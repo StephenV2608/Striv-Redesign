@@ -16,6 +16,19 @@ Tests for the data layer (parsing, Dacast, caching, refresh rules):
 cd StrivKit && swift test
 ```
 
+## Apple TV app
+
+`StrivTV/` is a native tvOS app (scheme **Striv TV**, tvOS 17+) built on the same `StrivKit` data layer: Home (hero,
+Live now, My schools, Coming up, all schools), Schools grid, Schedule (a row per day), Search, a page per school
+(watch-live buttons, star, replays, upcoming games) and Apple’s tvOS player. Styled like the striv.tv redesign (light page, white cards, orange gradient buttons, dark photo headers; `StrivTV/Theme/SiteStyle.swift`). Pick an Apple TV simulator
+and press Run. The icon is the striv.tv logo on white; the Top Shelf banner is the white Striv logo on a dark-purple-to-orange gradient (`StrivTV/Assets.xcassets`).
+There's no vector logo, so `tools/tv-artwork/hqlogo.swift` rebuilds a crisp, large logo from the 1024 px icon
+(`swiftc -O hqlogo.swift -o hqlogo && ./hqlogo icon-1024.png out.png 6 [dark]`); `topshelf.swift` makes the banners from it.
+
+`Theme.swift`, `SchoolColors.swift`, `Formatting.swift`, `PlayerController.swift`, the fonts and `school-colors.json`
+are copies of the iPhone app's files — change both when you change one. Debug launch arguments: `-tab
+schools|schedule|search`, `-school <slug>`, `-fakelive <slugs>`, `-autoplay vod|live`, `-offline`.
+
 ## How it's built
 
 - `StrivKit/` — Swift package, no UI. Reads striv.tv pages (there is no API), resolves Dacast video, caches the feed
