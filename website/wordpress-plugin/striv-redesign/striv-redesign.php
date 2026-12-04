@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Striv Redesign
  * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone).
- * Version:      1.0.0
+ * Version:      1.1.0
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.0.0';
+const SRD_VERSION        = '1.1.0';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
 const SRD_DASHBOARD_PAGE = 1854;             // the Dashboard page (body class page-id-1854)

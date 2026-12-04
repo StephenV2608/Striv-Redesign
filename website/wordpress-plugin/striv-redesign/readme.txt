@@ -1,5 +1,5 @@
 === Striv Redesign ===
-Version: 1.0.0
+Version: 1.1.0
 Requires PHP: 7.4
 
 The new Striv look as a plugin: switch between the old and new design in one click.
