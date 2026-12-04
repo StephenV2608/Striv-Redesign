@@ -22,8 +22,10 @@ cd StrivKit && swift test
 Live now, My schools, Coming up, all schools), Schools grid, Schedule (a row per day), Search, a page per school
 (watch-live buttons, star, replays, upcoming games) and Apple’s tvOS player. Styled like the striv.tv redesign (light page, white cards, orange gradient buttons, dark photo headers; `StrivTV/Theme/SiteStyle.swift`). Pick an Apple TV simulator
 and press Run. The icon is the striv.tv logo on white; the Top Shelf banner is the white Striv logo on a dark-purple-to-orange gradient (`StrivTV/Assets.xcassets`).
-There's no vector logo, so `tools/tv-artwork/hqlogo.swift` rebuilds a crisp, large logo from the 1024 px icon
-(`swiftc -O hqlogo.swift -o hqlogo && ./hqlogo icon-1024.png out.png 6 [dark]`); `topshelf.swift` makes the banners from it.
+The logo artwork comes from Striv's Canva logo file (a 5378 px logo inside an SVG):
+`tools/tv-artwork/combine.swift` turns its two embedded images (color + mask) into clean transparent logos,
+`iconlayers.swift` makes the app icon's logo layers and `topshelf.swift` the banners. (`hqlogo.swift` is the older
+fallback that rebuilt the logo from the 1024 px icon.)
 
 `Theme.swift`, `SchoolColors.swift`, `Formatting.swift`, `PlayerController.swift`, the fonts and `school-colors.json`
 are copies of the iPhone app's files — change both when you change one. Debug launch arguments: `-tab
