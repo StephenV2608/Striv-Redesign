@@ -115,17 +115,23 @@ function SyncFromStriv() as Object
 
     ' Schedule: next 14 days
     keys = NextDateKeys(AppConfig().scheduleDays)
+    ' A unique tag per refresh, so striv.tv's page cache can't hand back an older copy of the schedule.
+    tag = "&_=" + CreateObject("roDateTime").AsSeconds().ToStr()
     urls = []
     for each k in keys
-        urls.Push(base + "/upcoming-events/?date=" + k)
+        urls.Push(base + "/upcoming-events/?date=" + k + tag)
     end for
     pages = HttpGetMany(urls, 7, 20000)
     events = []
     for i = 0 to pages.Count() - 1
         if pages[i].code = 200
             for each e in ParseSchedulePage(pages[i].body, keys[i])
-                e.when = FormatEventTime(e.start, keys[i])
-                events.Push(e)
+                ' Games that have started or finished show LIVE/FINAL instead of a time on striv.tv:
+                ' leave them out (live ones are in the Live Now row).
+                if e.start <> ""
+                    e.when = FormatEventTime(e.start, keys[i])
+                    events.Push(e)
+                end if
             end for
         end if
     end for
