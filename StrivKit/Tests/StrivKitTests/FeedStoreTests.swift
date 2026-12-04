@@ -19,10 +19,59 @@ final class FeedStoreTests: XCTestCase {
         try JSONEncoder.striv.encode(feed).write(to: cacheURL)
     }
 
-    func makeStore(_ client: StubHTTPClient) -> FeedStore {
+    func makeStore(_ client: StubHTTPClient, refreshInterval: TimeInterval = StrivKit.fullRefreshInterval,
+                   clock: (@Sendable () -> Date)? = nil) -> FeedStore {
         let now = self.now
-        return FeedStore(repository: FeedRepository(client: client, cacheURL: cacheURL, now: { now }),
-                         dacast: Dacast(client: client), prefs: Prefs(defaults: defaults), now: { now })
+        let clock: @Sendable () -> Date = clock ?? { now }
+        return FeedStore(repository: FeedRepository(client: client, cacheURL: cacheURL, now: clock),
+                         dacast: Dacast(client: client), prefs: Prefs(defaults: defaults),
+                         refreshInterval: refreshInterval, now: clock)
+    }
+
+    func stubFullSite(_ c: StubHTTPClient) throws {
+        c.on("https://striv.tv/schools/", body: try fixture("schools"))
+        c.onPrefix("https://striv.tv/channel/", body: try fixture("channel_milford"))
+        c.onPrefix("https://striv.tv/upcoming-events/", body: try fixture("upcoming"))
+    }
+
+    func schoolListRequests(_ c: StubHTTPClient) -> Int { c.requested.filter { $0 == "https://striv.tv/schools/" }.count }
+
+    // Apple TV re-reads striv.tv every 15 minutes (like the Roku app); the iPhone keeps the hourly default.
+    func testShorterRefreshIntervalFetchesSooner() async throws {
+        try writeCache(generated: now.addingTimeInterval(-20 * 60))
+        let hourly = StubHTTPClient(); try stubFullSite(hourly)
+        await makeStore(hourly).start()
+        XCTAssertEqual(schoolListRequests(hourly), 0)
+
+        try writeCache(generated: now.addingTimeInterval(-20 * 60))
+        let quarter = StubHTTPClient(); try stubFullSite(quarter)
+        await makeStore(quarter, refreshInterval: 15 * 60).start()
+        XCTAssertEqual(schoolListRequests(quarter), 1)
+    }
+
+    func testShortIntervalFreshCacheSkipsNetwork() async throws {
+        try writeCache(generated: now.addingTimeInterval(-10 * 60))
+        let c = StubHTTPClient(); try stubFullSite(c)
+        await makeStore(c, refreshInterval: 15 * 60).start()
+        XCTAssertEqual(schoolListRequests(c), 0)
+    }
+
+    // A refresh where some pages failed is due again 15 minutes later, never on every 90-second tick.
+    func testIncompleteRefreshIsNotRetriedRightAway() async throws {
+        let c = StubHTTPClient()
+        c.on("https://striv.tv/channel/milford/", status: 500, body: "err")
+        try stubFullSite(c)
+        final class Clock: @unchecked Sendable { var t: Date; init(_ t: Date) { self.t = t } }
+        let clock = Clock(now)
+        let store = makeStore(c, refreshInterval: 15 * 60, clock: { clock.t })
+        await store.refresh(force: true)
+        XCTAssertEqual(schoolListRequests(c), 1)
+        clock.t = now.addingTimeInterval(90)
+        await store.refresh(force: false)
+        XCTAssertEqual(schoolListRequests(c), 1)
+        clock.t = now.addingTimeInterval(15 * 60 + 1)
+        await store.refresh(force: false)
+        XCTAssertEqual(schoolListRequests(c), 2)
     }
 
     func strivRequests(_ c: StubHTTPClient) -> [String] { c.requested.filter { $0.hasPrefix("https://striv.tv") } }

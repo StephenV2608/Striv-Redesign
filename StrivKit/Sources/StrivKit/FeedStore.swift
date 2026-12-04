@@ -20,14 +20,20 @@ public final class FeedStore {
     @ObservationIgnored let repository: FeedRepository
     @ObservationIgnored public let dacast: Dacast
     @ObservationIgnored let now: () -> Date
+    /// How old the saved site copy may get before it's re-read (an hour on iPhone, 15 minutes on Apple TV).
+    @ObservationIgnored public let refreshInterval: TimeInterval
+    /// When the last full read of striv.tv finished (complete or not), so a partial one isn't retried every tick.
+    @ObservationIgnored private var lastFetched: Date?
     @ObservationIgnored private var liveLoop: Task<Void, Never>?
     @ObservationIgnored private var started = false
 
-    public init(repository: FeedRepository, dacast: Dacast, prefs: Prefs, now: @escaping () -> Date = { Date() }) {
+    public init(repository: FeedRepository, dacast: Dacast, prefs: Prefs,
+                refreshInterval: TimeInterval = StrivKit.fullRefreshInterval, now: @escaping () -> Date = { Date() }) {
         self.repository = repository; self.dacast = dacast; self.prefs = prefs; self.now = now
+        self.refreshInterval = refreshInterval
     }
 
-    /// Show the cache at once, then refresh if it's over an hour old.
+    /// Show the cache at once, then refresh if it's older than `refreshInterval`.
     public func start() async {
         guard !started else { return }
         started = true
@@ -41,13 +47,19 @@ public final class FeedStore {
 
     /// `force` = pull-to-refresh / Retry. Otherwise only fetches when the feed is stale.
     public func refresh(force: Bool) async {
-        if !force, let feed, !feed.isStale(now: now()) { return }
+        if !force, let feed {
+            if !feed.isStale(now: now(), interval: refreshInterval) { return }
+            // A partial refresh comes back already "stale"; wait before trying again.
+            let retry = min(refreshInterval, StrivKit.incompleteRetryInterval)
+            if let lastFetched, now().timeIntervalSince(lastFetched) < retry { return }
+        }
         if isRefreshing { return }
         isRefreshing = true
         defer { isRefreshing = false }
         if feed == nil { status = .loading }
         do {
             feed = try await repository.fetchFull(previous: feed)
+            lastFetched = now()
             status = .ready
         } catch is CancellationError {
             // Interrupted (e.g. the app went to the background): not a failure. Try again next time.
