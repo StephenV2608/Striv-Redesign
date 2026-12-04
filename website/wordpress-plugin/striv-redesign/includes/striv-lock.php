@@ -89,16 +89,9 @@ function striv_lock_page( $channel_id, $html, $assets_url ) {
 
 	$logout = add_query_arg( 'logout', 'true', get_permalink( STRIV_LOCK_DASHBOARD ) );
 
-	ob_start();
-	?><!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title><?php echo esc_html( $name ? $name . ' · Striv' : 'Striv' ); ?></title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
-<style>
+	// Built as a string, not with ob_start(): this runs inside the dashboard's output
+	// buffer handler, and PHP forbids starting a buffer there (it's a fatal error).
+	$css = <<<'CSS'
 html, body { margin: 0; min-height: 100%; background: #f4f5f8; font-family: "Inter", system-ui, -apple-system, Arial, sans-serif; color: #16161f; }
 .lock { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; box-sizing: border-box; }
 .box { max-width: 520px; width: 100%; text-align: center; }
@@ -113,44 +106,40 @@ p { font-size: 16px; line-height: 1.6; color: #4a4a5a; margin: 0 0 22px; }
 .contact a:hover { text-decoration: underline; }
 .school { margin-top: 26px; font-size: 13px; font-weight: 600; color: #8a8a99; letter-spacing: .04em; text-transform: uppercase; }
 .logout { display: inline-block; margin-top: 18px; font-size: 14px; color: #4a4a5a; }
-</style>
-</head>
-<body>
-<main class="lock" id="lock">
-	<div class="box">
-		<?php if ( $logo ) : ?>
-			<div class="logo" role="img" aria-label="<?php echo esc_attr( $name . ' logo' ); ?>" style="background-image:url('<?php echo esc_url( $logo ); ?>')"></div>
-		<?php endif; ?>
-		<h1><?php echo esc_html( $s['title'] ); ?></h1>
-		<p><?php echo esc_html( $s['message'] ); ?></p>
-		<?php if ( $s['contacts'] ) : ?>
-			<div class="contacts">
-				<?php foreach ( $s['contacts'] as $c ) : ?>
-					<div class="contact"><strong><?php echo esc_html( $c['name'] ); ?></strong>
-						<?php if ( $c['email'] ) : ?><a href="mailto:<?php echo esc_attr( $c['email'] ); ?>"><?php echo esc_html( $c['email'] ); ?></a><?php endif; ?>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
-		<?php if ( $name ) : ?><div class="school"><?php echo esc_html( $name ); ?></div><?php endif; ?>
-		<a class="logout" href="<?php echo esc_url( $logout ); ?>">Log out</a>
-	</div>
-</main>
-<?php if ( $abbr ) : ?>
-<script src="<?php echo esc_url( $assets_url . 'school-colors.js' ); ?>"></script>
-<script>
-(function () {
-	var c = window.StrivColors && StrivColors.accent(<?php echo wp_json_encode( $abbr ); ?>);
-	if (!c) return;
-	var el = document.getElementById("lock");
-	el.style.setProperty("--ring", c.ring); el.style.setProperty("--rgb", c.ringRgb); el.style.setProperty("--text", c.text);
-})();
-</script>
-<?php endif; ?>
-</body>
-</html>
-	<?php
-	return ob_get_clean();
+CSS;
+	$o  = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n";
+	$o .= "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\">\n";
+	$o .= '<title>' . esc_html( $name ? $name . ' · Striv' : 'Striv' ) . "</title>\n";
+	$o .= "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap\">\n";
+	$o .= "<style>\n" . $css . "</style>\n</head>\n<body>\n<main class=\"lock\" id=\"lock\">\n\t<div class=\"box\">\n";
+	if ( $logo ) {
+		$o .= "\t\t<div class=\"logo\" role=\"img\" aria-label=\"" . esc_attr( $name . ' logo' ) . "\" style=\"background-image:url('" . esc_url( $logo ) . "')\"></div>\n";
+	}
+	$o .= "\t\t<h1>" . esc_html( $s['title'] ) . "</h1>\n";
+	$o .= "\t\t<p>" . esc_html( $s['message'] ) . "</p>\n";
+	if ( $s['contacts'] ) {
+		$o .= "\t\t<div class=\"contacts\">\n";
+		foreach ( $s['contacts'] as $c ) {
+			$o .= "\t\t\t<div class=\"contact\"><strong>" . esc_html( $c['name'] ) . '</strong>';
+			if ( $c['email'] ) {
+				$o .= ' <a href="mailto:' . esc_attr( $c['email'] ) . '">' . esc_html( $c['email'] ) . '</a>';
+			}
+			$o .= "</div>\n";
+		}
+		$o .= "\t\t</div>\n";
+	}
+	if ( $name ) {
+		$o .= "\t\t<div class=\"school\">" . esc_html( $name ) . "</div>\n";
+	}
+	$o .= "\t\t<a class=\"logout\" href=\"" . esc_url( $logout ) . "\">Log out</a>\n\t</div>\n</main>\n";
+	if ( $abbr ) {
+		$o .= '<script src="' . esc_url( $assets_url . 'school-colors.js' ) . "\"></script>\n<script>\n(function () {\n";
+		$o .= "\tvar c = window.StrivColors && StrivColors.accent(" . wp_json_encode( $abbr ) . ");\n\tif (!c) return;\n";
+		$o .= "\tvar el = document.getElementById(\"lock\");\n";
+		$o .= "\tel.style.setProperty(\"--ring\", c.ring); el.style.setProperty(\"--rgb\", c.ringRgb); el.style.setProperty(\"--text\", c.text);\n})();\n</script>\n";
+	}
+	$o .= "</body>\n</html>\n";
+	return $o;
 }
 
 function striv_lock_boot( $assets_url ) {
