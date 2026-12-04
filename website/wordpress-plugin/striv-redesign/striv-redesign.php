@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Striv Redesign
  * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone).
- * Version:      1.1.0
+ * Version:      1.2.0
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.1.0';
+const SRD_VERSION        = '1.2.0';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
 const SRD_DASHBOARD_PAGE = 1854;             // the Dashboard page (body class page-id-1854)
@@ -151,16 +151,6 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'srd-site', $assets . 'striv-site.js', array(), SRD_VERSION, true );
 	}
 }, 100 );
-
-/* ======================================================================
-   Lock a school's dashboard (Channels -> edit a school -> "Lock this
-   school's dashboard"). Works whether the new look is on or off.
-   ====================================================================== */
-
-if ( ! function_exists( 'striv_lock_boot' ) ) {
-	require_once __DIR__ . '/includes/striv-lock.php';
-}
-striv_lock_boot( plugins_url( 'assets/', __FILE__ ) );
 
 /* ======================================================================
    Settings → Striv Redesign

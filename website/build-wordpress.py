@@ -54,9 +54,12 @@ for parent, name in PACKAGES:
         shutil.copy2(src, assets / dest)
     # Bundled images (hero photo, BroadcastOps photo and logo, Striv Education logo)
     shutil.copytree(design / "img", assets / "img", dirs_exist_ok=True)
-    # Lock-a-school code, shared by the theme and the plugin
-    (folder / "includes").mkdir(exist_ok=True)
-    shutil.copy2(root / "wordpress-shared" / "striv-lock.php", folder / "includes" / "striv-lock.php")
+    # Lock-a-school code: the child theme only (it was removed from the plugin in 1.2.0)
+    if name == "striv-2026":
+        (folder / "includes").mkdir(exist_ok=True)
+        shutil.copy2(root / "wordpress-shared" / "striv-lock.php", folder / "includes" / "striv-lock.php")
+    else:
+        shutil.rmtree(folder / "includes", ignore_errors=True)
     zip_path = parent / f"{name}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(folder.rglob("*")):

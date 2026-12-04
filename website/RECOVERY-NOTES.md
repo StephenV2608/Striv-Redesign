@@ -50,6 +50,8 @@ check, and the plugin's page loading was tested on simulated pages with no warni
 ## What the plugin includes
 The **Striv Redesign** plugin is what goes on the real striv.tv. It restyles the home
 page, school channel pages, Schools page, About, Contact, the two policies and the
-dashboard, and adds the BroadcastOps button on the dashboard and the school lock. It
+dashboard, and adds the BroadcastOps button on the dashboard. (The school lock was
+removed from the plugin in version 1.2.0; the child theme and the demo theme still have
+their own.) It
 doesn't include the demo theme's own admin tools (scheduler, sponsors, About team editor,
 Site images, scoreboard team manager). Those exist only in the demo theme.

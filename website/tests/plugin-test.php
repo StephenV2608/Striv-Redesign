@@ -1,12 +1,12 @@
 <?php
 /* Behaviour test for the Striv Redesign plugin with a stubbed WordPress.
-   usage: php plugtest.php <plugin dir> <real dashboard html>
+   usage: php plugin-test.php <plugin dir>
    Any PHP notice or warning fails the run. */
 error_reporting( E_ALL );
 set_error_handler( function ( $no, $str, $file, $line ) { throw new ErrorException( "$str ($file:$line)", 0, $no, $file, $line ); } );
 
 $PLUG = rtrim( $argv[1], '/' );
-$DASH = file_get_contents( $argv[2] );
+
 $pass = 0; $fail = 0;
 function check( $name, $ok, $detail = '' ) { global $pass, $fail; if ( $ok ) { $pass++; echo "  ok   $name\n"; } else { $fail++; echo "  FAIL $name $detail\n"; } }
 
@@ -118,41 +118,17 @@ $STATE['user'] = 'staff'; $STATE['admin'] = false; $OPT = array( 'srd_mode' => '
 check( 'staff get the admin bar switch', count( $bar->nodes ) === 1 && $bar->nodes[0]['title'] === 'Striv: New look ✓' );
 $STATE['user'] = 'school'; $bar = new Bar(); run_hook( 'admin_bar_menu', $bar ); check( 'school users do not', ! $bar->nodes );
 
-/* ---------- 5. School lock, on York's real dashboard page ---------- */
-echo "School lock (York's real dashboard)\n";
-$york = striv_lock_channel_from_html( $DASH );
-check( "finds York's school id in the page ($york)", $york === 15 );
-function render_dashboard( $html ) { // like WordPress: the page is printed, then the buffers are flushed at the end
-	global $STATE; $STATE['page'] = 'dashboard'; ob_start(); $lvl = ob_get_level(); run_hook( 'template_redirect' ); echo $html; while ( ob_get_level() > $lvl ) { ob_end_flush(); } return ob_get_clean(); }
-$STATE['user'] = 'school';
-check( 'not locked: York sees its normal dashboard', render_dashboard( $DASH ) === $DASH );
-$META[15]['_striv_lock'] = '1';
-$out = render_dashboard( $DASH );
-check( 'locked: York users get the lock screen', strpos( $out, 'Your Striv payment has ended' ) !== false && strpos( $out, 'York Dukes' ) !== false && strlen( $out ) < 20000 );
-check( 'lock screen lists Nathan and Taylor with email links', strpos( $out, 'mailto:nathan@striv.education' ) !== false && strpos( $out, 'mailto:taylor@striv.education' ) !== false );
-check( 'lock screen shows the York logo and school colors', strpos( $out, 'class="logo"' ) !== false && strpos( $out, 'StrivColors.accent("YORK")' ) !== false );
-file_put_contents( __DIR__ . '/lock-screen.html', $out );
-$STATE['user'] = 'staff'; $out = render_dashboard( $DASH );
-check( 'locked: Striv staff still see the dashboard, with a red reminder bar', strpos( $out, 'This school is locked' ) !== false && strlen( $out ) > strlen( $DASH ) );
-$STATE['user'] = 'visitor'; check( 'signed out: the login page is never touched', render_dashboard( $DASH ) === $DASH );
-// forms from a locked school are refused
+/* ---------- 5. No school lock, and no database writes ---------- */
+echo "No school lock (removed in 1.2.0)\n";
+check( 'the lock code is not in the plugin', ! is_dir( "$PLUG/includes" ) && ! function_exists( 'striv_lock_boot' ) );
+foreach ( array( 'template_redirect', 'add_meta_boxes_channels', 'save_post_channels', 'manage_channels_posts_columns', 'manage_channels_posts_custom_column' ) as $hook ) {
+	check( "nothing hooks into $hook", empty( $H[ $hook ] ) );
+}
 $STATE['user'] = 'school'; $GLOBALS['pagenow'] = 'admin-post.php'; $_POST = array( 'channel_id' => '15' ); $DIED = null;
 try { run_hook( 'admin_init' ); } catch ( RuntimeException $e ) {}
-check( 'a locked school cannot save dashboard forms (403)', $DIED && $DIED[1] === 403 );
-$_POST = array( 'channel_id' => '3132' ); $DIED = null; try { run_hook( 'admin_init' ); } catch ( RuntimeException $e ) {}
-check( 'an unlocked school (Milford) still can', $DIED === null );
+check( "a school's dashboard forms always go through", $DIED === null );
 unset( $GLOBALS['pagenow'] ); $_POST = array();
-// lock box: staff only, and saving
-$STATE['user'] = 'school'; $BOXES = array(); run_hook( 'add_meta_boxes_channels' ); check( 'school users do not see the lock box', ! $BOXES );
-$STATE['user'] = 'staff'; run_hook( 'add_meta_boxes_channels' ); check( 'staff see the "Lock this school\'s dashboard" box', count( $BOXES ) === 1 );
-ob_start(); striv_lock_meta_box( (object) array( 'ID' => 15 ) ); $box = ob_get_clean(); check( 'the box renders with its checkbox', strpos( $box, 'striv_lock' ) !== false );
-$_POST = array( 'striv_lock_nonce' => 'nonce-striv_lock_save', 'striv_lock_title' => 'Season pass expired', 'striv_lock_contacts' => "Taylor | taylor@striv.education" );
-run_hook( 'save_post_channels', 3132 );
-check( 'saving the box unchecked unlocks, and keeps custom text', ! isset( $META[3132]['_striv_lock'] ) && $META[3132]['_striv_lock_title'] === 'Season pass expired' );
-$_POST['striv_lock'] = '1'; run_hook( 'save_post_channels', 3132 ); check( 'saving it checked locks the school', ( $META[3132]['_striv_lock'] ?? '' ) === '1' );
-$_POST['striv_lock_nonce'] = 'forged'; unset( $_POST['striv_lock'] ); run_hook( 'save_post_channels', 3132 ); check( 'a save without the security code changes nothing', ( $META[3132]['_striv_lock'] ?? '' ) === '1' );
-$STATE['user'] = 'school'; $_POST = array( 'striv_lock_nonce' => 'nonce-striv_lock_save' ); run_hook( 'save_post_channels', 3132 ); check( 'school users cannot unlock themselves', ( $META[3132]['_striv_lock'] ?? '' ) === '1' );
-$cols = run_hook( 'manage_channels_posts_columns', array() ); check( 'Channels list gets a "Locked" column', isset( $cols['striv_lock'] ) );
+check( 'nothing was written to any school (Channel)', ! $META );
 
 echo "\n$pass passed, $fail failed\n";
 exit( $fail ? 1 : 0 );

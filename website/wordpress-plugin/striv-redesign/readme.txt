@@ -1,5 +1,5 @@
 === Striv Redesign ===
-Version: 1.1.0
+Version: 1.2.0
 Requires PHP: 7.4
 
 The new Striv look as a plugin: switch between the old and new design in one click.
@@ -36,11 +36,3 @@ plugin replaces it.
 
 The design files are edited in Striv Dashboard/striv.tv-redesign/redesign/.
 Run build-plugin.py (next to this folder) to copy them in and rebuild the zip.
-
-== Locking a school ==
-
-Channels -> edit the school -> "Lock this school's dashboard" box (Striv staff
-only) -> tick Locked -> Update. That school's users then see a lock screen with
-the school logo, the message and the contacts instead of their dashboard.
-Untick it to unlock. The Channels list shows a "Locked" column. This works
-whether the new look is on or off, and the Striv 2026 theme does the same.
