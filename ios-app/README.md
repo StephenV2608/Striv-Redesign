@@ -45,7 +45,8 @@ they're rebuilt whenever the schedule or stars change. Toggle in ☰ → Notific
 
 **Load on striv.tv:** the app downloads the whole site (~40 pages) only when its saved copy is over an hour old or
 someone pulls to refresh; opening a school re-reads that one page if it's over 5 minutes old. The "who's live" check
-every 90 seconds goes to Dacast, not striv.tv.
+every 90 seconds goes to Dacast, not striv.tv. The Apple TV app re-reads the site every 15 minutes instead of every
+hour (like the Roku app), so new games show up sooner; a refresh where some pages failed is retried 15 minutes later.
 
 ## If striv.tv's HTML changes
 

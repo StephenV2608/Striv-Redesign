@@ -14,7 +14,8 @@ struct StrivTVApp: App {
         let client = URLSessionHTTPClient(forceOffline: offline)
         let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("striv-feed.json")
         _store = State(initialValue: FeedStore(repository: FeedRepository(client: client, cacheURL: cache),
-                                               dacast: Dacast(client: client), prefs: Prefs()))
+                                               dacast: Dacast(client: client), prefs: Prefs(),
+                                               refreshInterval: 15 * 60))   // re-read striv.tv every 15 minutes, like the Roku app
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         #if DEBUG
         // Screenshot helpers: -tab schools|schedule|search, -school <slug>

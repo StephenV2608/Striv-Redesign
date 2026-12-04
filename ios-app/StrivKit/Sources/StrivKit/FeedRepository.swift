@@ -3,8 +3,10 @@ import Foundation
 public struct FeedUnavailable: Error {}
 
 public extension Feed {
-    /// Full refresh is due when the feed is older than an hour.
-    func isStale(now: Date) -> Bool { now.timeIntervalSince(generated) > StrivKit.fullRefreshInterval }
+    /// Full refresh is due when the feed is older than `interval` (an hour unless the app asks for less).
+    func isStale(now: Date, interval: TimeInterval = StrivKit.fullRefreshInterval) -> Bool {
+        now.timeIntervalSince(generated) > interval
+    }
 }
 
 public extension School {
@@ -113,7 +115,7 @@ public actor FeedRepository {
             }
         }
 
-        let generated = complete ? fetchedAt : fetchedAt.addingTimeInterval(-(StrivKit.fullRefreshInterval - 15 * 60))
+        let generated = complete ? fetchedAt : fetchedAt.addingTimeInterval(-(StrivKit.fullRefreshInterval - StrivKit.incompleteRetryInterval))
         let feed = Feed(generated: generated, dacastAccount: account, schools: schools, events: events)
         save(feed)
         return feed
