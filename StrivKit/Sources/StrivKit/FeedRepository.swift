@@ -75,8 +75,10 @@ public actor FeedRepository {
         var complete = true
 
         let keys = nextDateKeys(StrivKit.scheduleDays, from: fetchedAt)
+        // A unique tag per refresh, so striv.tv's page cache can't hand back an older copy of the schedule.
+        let cacheTag = "&_=\(Int(fetchedAt.timeIntervalSince1970))"
         let schedulePages = await concurrentMap(keys, limit: 7) { key -> [Event]? in
-            guard let u = URL(string: base + "/upcoming-events/?date=" + key),
+            guard let u = URL(string: base + "/upcoming-events/?date=" + key + cacheTag),
                   let (code, body) = try? await client.get(u, timeout: 20), code == 200 else { return nil }
             return parseSchedulePage(body, dateKey: key)
         }
