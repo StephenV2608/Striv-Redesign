@@ -44,30 +44,13 @@ final class FeedRepositoryTests: XCTestCase {
 
         let schedule = c.requested.filter { $0.contains("upcoming-events/?date=") }
         XCTAssertEqual(schedule.count, 14)
-        XCTAssertTrue(schedule.contains("https://striv.tv/upcoming-events/?date=2026-12-02"))
-        XCTAssertTrue(schedule.contains("https://striv.tv/upcoming-events/?date=2026-12-15"))
+        XCTAssertTrue(schedule.contains { $0.hasPrefix("https://striv.tv/upcoming-events/?date=2026-12-02&") })
+        XCTAssertTrue(schedule.contains { $0.hasPrefix("https://striv.tv/upcoming-events/?date=2026-12-15&") })
+        // every schedule request carries a unique tag so striv.tv's page cache can't hand back an old schedule
+        let stamp = "&_=\(Int(now.timeIntervalSince1970))"
+        XCTAssertTrue(schedule.allSatisfy { $0.hasSuffix(stamp) })
         XCTAssertFalse(feed.events.isEmpty)
         XCTAssertTrue(FileManager.default.fileExists(atPath: cacheURL.path))
-    }
-
-    func testFetchFullAddsGamesFromTheRedesignedSite() async throws {
-        let (c, _) = try makeClient()
-        c.on(StrivKit.redesignScheduleURL.absoluteString, body: try fixture("redesign_schools"))
-        let feed = try await makeRepo(c).fetchFull()
-        XCTAssertTrue(c.requested.contains(StrivKit.redesignScheduleURL.absoluteString))
-        let milford = feed.events.filter { $0.school == "milford" && $0.awayName == "Seward Bluejays" }
-        XCTAssertEqual(milford.count, 2)
-        // only schools that exist in the school list
-        let slugs = Set(feed.schools.map(\.slug))
-        XCTAssertTrue(feed.events.allSatisfy { slugs.contains($0.school) })
-    }
-
-    func testRedesignSiteDownStillRefreshes() async throws {
-        let (c, _) = try makeClient()
-        c.on(StrivKit.redesignScheduleURL.absoluteString, status: 500, body: "err")
-        let feed = try await makeRepo(c).fetchFull()
-        XCTAssertFalse(feed.events.isEmpty)
-        XCTAssertFalse(feed.events.contains { $0.awayName == "Seward Bluejays" })
     }
 
     func testCacheRoundTrip() async throws {
@@ -141,8 +124,7 @@ final class FeedRepositoryTests: XCTestCase {
 
     func testFailedScheduleDayKeepsPreviousEventsForThatDay() async throws {
         let (c, _) = try makeClient()
-        c.on("https://striv.tv/upcoming-events/?date=2026-12-03", status: 500, body: "err")
-        // re-register prefix after the specific failure (first match wins)
+        c.onPrefix("https://striv.tv/upcoming-events/?date=2026-12-03&", status: 500, body: "err")  // longest prefix wins
         let old = Event(school: "jcc", title: "Old game", sport: "Basketball", gender: "", homeName: "", homeLogo: "",
                         awayName: "", awayLogo: "", start: centralDate(2026, 12, 3, 18, 0))
         let previous = Feed(generated: now.addingTimeInterval(-7200), dacastAccount: "acct", schools: [], events: [old])

@@ -8,25 +8,29 @@ final class StubHTTPClient: HTTPClient, @unchecked Sendable {
     private let lock = NSLock()
     private var routes: [(match: (String) -> Bool, status: Int, body: String?, exact: Bool)] = []
     private(set) var requested: [String] = []
+    private var prefixLengths: [Int] = []   // per route; 0 for exact and failAll
     /// Seconds every request waits before answering (to test cancellation).
     var delay: Double = 0
 
     func on(_ url: String, status: Int = 200, body: String?) {
-        lock.withLock { routes.append(({ $0 == url }, status, body, true)) }
+        lock.withLock { routes.append(({ $0 == url }, status, body, true)); prefixLengths.append(0) }
     }
     func onPrefix(_ prefix: String, status: Int = 200, body: String?) {
-        lock.withLock { routes.append(({ $0.hasPrefix(prefix) }, status, body, false)) }
+        lock.withLock { routes.append(({ $0.hasPrefix(prefix) }, status, body, false)); prefixLengths.append(prefix.count) }
     }
-    func failAll() { lock.withLock { routes.append(({ _ in true }, 0, nil, false)) } }
+    func failAll() { lock.withLock { routes.append(({ _ in true }, 0, nil, false)); prefixLengths.append(0) } }
 
     var requestCount: Int { lock.withLock { requested.count } }
 
     func get(_ url: URL, timeout: TimeInterval) async throws -> (Int, String) {
         let s = url.absoluteString
-        // Exact URLs win over prefixes; otherwise first registered wins.
+        // Exact URLs win; then the longest matching prefix; failAll() matches last.
         let route: (match: (String) -> Bool, status: Int, body: String?, exact: Bool)? = lock.withLock {
             requested.append(s)
-            return routes.first { $0.exact && $0.match(s) } ?? routes.first { $0.match(s) }
+            if let exact = routes.first(where: { $0.exact && $0.match(s) }) { return exact }
+            let prefixes = routes.indices.filter { !routes[$0].exact && routes[$0].match(s) }
+            guard let best = prefixes.max(by: { prefixLengths[$0] < prefixLengths[$1] }) else { return nil }
+            return routes[best]
         }
         if delay > 0 { try await Task.sleep(for: .seconds(delay)) }
         guard let route else { return (404, "") }
