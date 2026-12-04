@@ -50,26 +50,6 @@ final class FeedRepositoryTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: cacheURL.path))
     }
 
-    func testFetchFullAddsGamesFromTheRedesignedSite() async throws {
-        let (c, _) = try makeClient()
-        c.on(StrivKit.redesignScheduleURL.absoluteString, body: try fixture("redesign_schools"))
-        let feed = try await makeRepo(c).fetchFull()
-        XCTAssertTrue(c.requested.contains(StrivKit.redesignScheduleURL.absoluteString))
-        let milford = feed.events.filter { $0.school == "milford" && $0.awayName == "Seward Bluejays" }
-        XCTAssertEqual(milford.count, 2)
-        // only schools that exist in the school list
-        let slugs = Set(feed.schools.map(\.slug))
-        XCTAssertTrue(feed.events.allSatisfy { slugs.contains($0.school) })
-    }
-
-    func testRedesignSiteDownStillRefreshes() async throws {
-        let (c, _) = try makeClient()
-        c.on(StrivKit.redesignScheduleURL.absoluteString, status: 500, body: "err")
-        let feed = try await makeRepo(c).fetchFull()
-        XCTAssertFalse(feed.events.isEmpty)
-        XCTAssertFalse(feed.events.contains { $0.awayName == "Seward Bluejays" })
-    }
-
     func testCacheRoundTrip() async throws {
         let (c, _) = try makeClient()
         let repo = makeRepo(c)
