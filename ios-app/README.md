@@ -20,7 +20,7 @@ cd StrivKit && swift test
 
 `StrivTV/` is a native tvOS app (scheme **Striv TV**, tvOS 17+) built on the same `StrivKit` data layer: Home (hero,
 Live now, My schools, Coming up, all schools), Schools grid, Schedule (a row per day), Search, a page per school
-(watch-live buttons, star, replays, upcoming games) and Apple’s tvOS player. Styled like the striv.tv redesign (light page, white cards, orange gradient buttons, dark photo headers; `StrivTV/Theme/SiteStyle.swift`). Pick an Apple TV simulator
+(watch-live buttons, star, replays, upcoming games) and Apple’s tvOS player. Styled like the striv.tv redesign (light page, white cards, orange gradient buttons, Striv logo on a brand-gradient header; `StrivTV/Theme/SiteStyle.swift`). Pick an Apple TV simulator
 and press Run. The icon is the striv.tv logo on white; the Top Shelf banner is the white Striv logo on a dark-purple-to-orange gradient (`StrivTV/Assets.xcassets`).
 The logo artwork comes from Striv's Canva logo file (a 5378 px logo inside an SVG):
 `tools/tv-artwork/combine.swift` turns its two embedded images (color + mask) into clean transparent logos,

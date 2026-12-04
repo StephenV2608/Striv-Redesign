@@ -122,16 +122,37 @@ struct HeroChip: View {
     }
 }
 
-/// Rounded dark photo card at the top of a page, like the site's page heroes.
+/// The brand gradient behind headers and the Top Shelf banner: dark purple, near-black, Striv orange.
+struct BrandGradient: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(stops: [.init(color: Color(hex: "#111117"), location: 0),
+                                   .init(color: Color(hex: "#1E1412"), location: 0.45),
+                                   .init(color: Color(hex: "#5A2A10"), location: 1)],
+                           startPoint: .leading, endPoint: .trailing)
+            RadialGradient(colors: [Color(hex: "#F98315").opacity(0.75), Color(hex: "#F98315").opacity(0.18), .clear],
+                           center: UnitPoint(x: 1, y: 0), startRadius: 0, endRadius: 900)
+            RadialGradient(colors: [Color(hex: "#7B4DFF").opacity(0.35), .clear],
+                           center: .bottomLeading, startRadius: 0, endRadius: 700)
+        }
+    }
+}
+
+/// Rounded header card at the top of a page: brand gradient with the Striv logo on the right.
 struct SiteHero<Content: View>: View {
     var height: CGFloat = 470
     @ViewBuilder let content: () -> Content
     var body: some View {
         ZStack(alignment: .leading) {
-            Image("Hero").resizable().scaledToFill()
-                .frame(height: height).frame(maxWidth: .infinity).clipped()
-                .overlay(LinearGradient(colors: [Site.heroDark.opacity(0.94), Site.heroDark.opacity(0.7), Site.heroDark.opacity(0.25)],
-                                        startPoint: .leading, endPoint: .trailing))
+            BrandGradient()
+            Image("LogoWhite").resizable().scaledToFit()
+                .frame(height: min(165, height * 0.4))
+                .shadow(color: .black.opacity(0.35), radius: 24, x: 0, y: 10)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 80)
+                .accessibilityHidden(true)
+            // keep the text readable over the brighter right side
+            LinearGradient(colors: [Color(hex: "#111117").opacity(0.55), .clear], startPoint: .leading, endPoint: .center)
             VStack(alignment: .leading, spacing: 18) { content() }
                 .padding(.horizontal, 64)
         }

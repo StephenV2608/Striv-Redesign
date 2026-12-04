@@ -19,7 +19,6 @@ struct SchoolsView: View {
                             .buttonStyle(SitePillButtonStyle(kind: .white))
                         HeroChip(text: "schools", bold: "\(store.schools.count)")
                         HeroChip(text: "Free to watch")
-                        HeroChip(text: "Live and on demand")
                     }
                     .padding(.top, 8)
                 }
