@@ -7,6 +7,7 @@
 ![Status](https://img.shields.io/badge/status-in%20progress-orange)
 ![Platform](https://img.shields.io/badge/platform-WordPress-21759B?logo=wordpress&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-000?logo=apple&logoColor=white)
+![tvOS](https://img.shields.io/badge/tvOS-17%2B-000?logo=apple&logoColor=white)
 ![Private](https://img.shields.io/badge/repo-private-555)
 
 </div>
@@ -21,6 +22,7 @@ Every redesign gets its own folder.
 |:-:|---|---|:-:|
 | 🌐 | [**Website**](website/) | The striv.tv redesign and the *Striv 2026 Demo* WordPress theme | 🟢 Live on staging |
 | 📱 | [**iPhone app**](ios-app/) | Native SwiftUI app (v4.0.0): live streams, replays, schedule, game reminders and dark mode, read live from striv.tv | 🟡 Running on device |
+| 🍎 | [**Apple TV app**](ios-app/StrivTV/) | Native tvOS app in the iPhone app's project: live cameras, replays, schedule and search, styled like the website | 🟡 Running in the simulator |
 | 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
 
 ---
@@ -57,6 +59,20 @@ Open `ios-app/Striv.xcodeproj` in Xcode and press ⌘R. See [`ios-app/README.md`
 
 > [!NOTE]
 > Publishing the update needs the Apple developer account that owns the current Striv app (`com.striv.mobile`).
+
+---
+
+## 🍎 Apple TV app at a glance
+
+Lives next to the iPhone app (`ios-app/StrivTV/`, scheme **Striv TV**) and shares its striv.tv reader.
+
+- 🏠 **Home**: Live now, My schools, Coming up and every school, in big remote-friendly rows
+- 🏫 **School pages**: the school's banner, watch-live buttons, on-demand videos and upcoming games
+- 📅 **Schedule** by day and 🔎 **Search** with the Apple TV keyboard or dictation
+- ▶️ Apple's TV player, and replays resume where you left off
+- 🎨 Styled like the website, with a Striv logo-on-gradient Top Shelf banner
+
+Open `ios-app/Striv.xcodeproj`, pick **Striv TV** and an Apple TV simulator, and press ⌘R.
 
 ---
 
