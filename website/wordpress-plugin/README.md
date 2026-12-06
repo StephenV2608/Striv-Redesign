@@ -1,5 +1,7 @@
 # Striv Redesign plugin: guide for the striv.tv developer
 
+Prepared for Christian Schleif (Striv Developer), with Taylor Siebert (CEO & Founder) and Nathan Ladehoff (President of Striv Education).
+
 The new Striv look as a WordPress plugin for **striv.tv**. It adds stylesheets and
 scripts on top of Striv's existing theme. It doesn't edit the theme or touch the
 database apart from one setting, and turning it off brings the old look straight back.
