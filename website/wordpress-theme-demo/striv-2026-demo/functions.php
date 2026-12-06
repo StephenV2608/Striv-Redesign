@@ -123,11 +123,11 @@ function s26d_resolve( $dir, $rel ) {
 /**
  * Dark mode, the same files the Striv Redesign plugin uses (site/redesign/striv-dark*):
  * follows the visitor's device, with a sun / moon button in the top bar that remembers
- * their choice. Only on the redesigned pages and the demo dashboard; Striv's older pages
- * (Schedule, Product, Support, Sponsors, Blog) keep their own light colors.
+ * their choice. On the redesigned pages, Schedule, Sponsors, Support and the demo dashboard;
+ * Product and the Blog keep their own light colors.
  */
 function s26d_dark_tags( $html, $rel, $is_wp_page = false ) {
-	$redesigned = array( 'index.html', 'schools/index.html', 'our-team/index.html', 'contact/index.html', 'privacy-policy/index.html', 'terms-of-service/index.html', 'dashboard/app.html' );
+	$redesigned = array( 'index.html', 'schools/index.html', 'our-team/index.html', 'contact/index.html', 'privacy-policy/index.html', 'terms-of-service/index.html', 'dashboard/app.html', 'upcoming-events/index.html', 'sponsors/index.html', 'support/index.html' );
 	if ( $is_wp_page || ! ( in_array( $rel, $redesigned, true ) || 0 === strpos( $rel, 'channel/' ) ) ) {
 		return $html;
 	}

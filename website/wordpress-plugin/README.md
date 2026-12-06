@@ -8,8 +8,8 @@ database apart from one setting, and turning it off brings the old look straight
 
 | | |
 |---|---|
-| **Download** | [`dist/striv-redesign-1.4.0.zip`](dist/striv-redesign-1.4.0.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.0.zip)) |
-| **Current version** | 1.4.0 |
+| **Download** | [`dist/striv-redesign-1.4.1.zip`](dist/striv-redesign-1.4.1.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.1.zip)) |
+| **Current version** | 1.4.1 |
 | **Needs** | WordPress with Striv's own `striv` theme active, PHP 7.4 or newer |
 | **Source** | [`striv-redesign/`](striv-redesign/) in this folder |
 | **Preview of the design** | strivrefreshed.wpcomstaging.com (runs a standalone demo theme, not this plugin) |
@@ -42,8 +42,10 @@ database apart from one setting, and turning it off brings the old look straight
    Dark mode follows the visitor's device (`prefers-color-scheme`) until they press the
    button; their choice is then kept in their browser (`localStorage` key `srd-theme`).
    Pressing it back to what the device says clears the choice, so it follows the device again.
-   It only runs on the redesigned pages (`srd_is_redesigned_page()`): Striv's older pages
-   (Product, Support, Sponsors, Blog...) use the old theme's own colors and stay light.
+   It runs on the redesigned pages and on Schedule (`upcoming-events`), Sponsors and Support
+   (`srd_is_redesigned_page()`). Product (built with Elementor) and the Blog use their own colors
+   and stay light. On Support, the HubSpot form draws inside its own frame, so `striv-dark.js`
+   adds its dark rules inside that frame.
    Sites can override it with the `srd_dark_enabled` filter.
 
 5. `?newlook=on` / `?newlook=off` on any URL is remembered in a `srd_newlook` cookie for 30 days.
@@ -124,7 +126,7 @@ All of these are read-only and already used by striv.tv or the demo:
 - [ ] Save something real on a dashboard form (an event, a score), and upload a video.
 - [ ] Check a phone: on the dashboard the menu button opens the sidebar.
 - [ ] Dark mode: set your device (or browser) to dark, or press the sun / moon button next to
-      Dashboard. Check the same pages and the school dashboard, then switch Dark mode to Everyone
+      Dashboard. Check the same pages, Schedule, Sponsors, the Support form and the school dashboard, then switch Dark mode to Everyone
       or Off in Settings when you're happy.
 - [ ] `?newlook=off` brings back the old look. Setting it to Off in Settings does the same for everyone.
 

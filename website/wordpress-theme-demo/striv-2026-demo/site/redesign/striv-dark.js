@@ -32,6 +32,30 @@
   function apply(dark) {
     root.setAttribute("data-srd-theme", dark ? "dark" : "light");
     paint();
+    frames();
+  }
+
+  // Forms that draw inside their own frame (HubSpot's form on Support): dark rules copied in
+  var FRAME_RULES = [
+    'html[data-srd-theme="dark"] body { color: #ececf1 !important; }',
+    'html[data-srd-theme="dark"] h1, html[data-srd-theme="dark"] h2, html[data-srd-theme="dark"] h3, html[data-srd-theme="dark"] .hs-richtext, html[data-srd-theme="dark"] .hs-richtext * { color: #ececf1 !important; }',
+    'html[data-srd-theme="dark"] label, html[data-srd-theme="dark"] legend, html[data-srd-theme="dark"] .hs-form-field > label span { color: #c9c9d6 !important; }',
+    'html[data-srd-theme="dark"] .hs-input, html[data-srd-theme="dark"] input, html[data-srd-theme="dark"] select, html[data-srd-theme="dark"] textarea { background-color: #23242e !important; color: #ececf1 !important; border-color: rgba(255,255,255,.14) !important; }',
+    'html[data-srd-theme="dark"] ::placeholder { color: #8a8a9c !important; }',
+    'html[data-srd-theme="dark"] .hs-button.primary { background: #f98315 !important; border-color: #f98315 !important; color: #fff !important; }',
+    'html[data-srd-theme="dark"] .hs-error-msg, html[data-srd-theme="dark"] .hs-error-msgs label { color: #ff7a85 !important; }'
+  ].join("\n");
+  function frames() {
+    var list = document.querySelectorAll("iframe.hs-form-iframe");
+    if (!list.length) return;
+    Array.prototype.forEach.call(list, function (f) {
+      var d; try { d = f.contentDocument; } catch (e) { return; }
+      if (!d || !d.documentElement) return;
+      d.documentElement.setAttribute("data-srd-theme", isDark() ? "dark" : "light");
+      if (!d.getElementById("srd-dark-frame") && d.head) {
+        var st = d.createElement("style"); st.id = "srd-dark-frame"; st.textContent = FRAME_RULES; d.head.appendChild(st);
+      }
+    });
   }
   function toggle() {
     var dark = !isDark();
@@ -84,6 +108,21 @@
       if (!login && !header) document.body.appendChild(makeButton("srd-theme-float"));
     }
     paint();
+
+    // HubSpot adds its form frame after the page loads: style it when it appears
+    if (window.MutationObserver) {
+      new MutationObserver(function (list) {
+        list.forEach(function (m) {
+          Array.prototype.forEach.call(m.addedNodes, function (n) {
+            if (n.nodeType !== 1) return;
+            var fs = n.matches && n.matches("iframe.hs-form-iframe") ? [n] : (n.querySelectorAll ? n.querySelectorAll("iframe.hs-form-iframe") : []);
+            Array.prototype.forEach.call(fs, function (f) { f.addEventListener("load", frames); });
+            if (fs.length) setTimeout(frames, 50);
+          });
+        });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    frames(); setTimeout(frames, 1200); setTimeout(frames, 3500);   // HubSpot may rewrite its frame while loading
 
     // Follow the device while there's no saved choice
     if (media) {

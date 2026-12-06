@@ -29,7 +29,7 @@ function plugin_basename( $f ) { return 'striv-redesign/striv-redesign.php'; }
 function is_admin() { return $GLOBALS['STATE']['admin']; }
 function is_front_page() { return $GLOBALS['STATE']['page'] === 'home'; }
 function is_singular( $t = '' ) { return $GLOBALS['STATE']['page'] === 'channel' && $t === 'channels'; }
-function is_page( $p = '' ) { $map = array( 'dashboard' => array( 1854, 'dashboard' ), 'schools' => array( 'schools' ), 'about' => array( 'our-team' ), 'contact' => array( 'contact' ), 'privacy' => array( 'privacy-policy' ), 'terms' => array( 'terms-of-service' ) );
+function is_page( $p = '' ) { $map = array( 'dashboard' => array( 1854, 'dashboard' ), 'schools' => array( 'schools' ), 'about' => array( 'our-team' ), 'contact' => array( 'contact' ), 'privacy' => array( 'privacy-policy' ), 'terms' => array( 'terms-of-service' ), 'schedule' => array( 'upcoming-events' ), 'sponsors' => array( 'sponsors' ), 'support' => array( 'support' ) );
 	foreach ( (array) $p as $x ) { if ( in_array( $x, $map[ $GLOBALS['STATE']['page'] ] ?? array(), true ) ) return true; } return false; }
 function home_url( $p = '' ) { return 'https://striv.tv' . $p; }
 function admin_url( $p = '' ) { return 'https://striv.tv/wp-admin/' . $p; }
@@ -147,7 +147,7 @@ foreach ( $expect as list( $look, $dark, $user, $cookie, $want ) ) {
 	check( sprintf( 'look=%-8s dark=%-8s %-7s cookie=%-3s -> %s', $look, $dark ?? '(unset)', $user, $cookie ?: '-', $want ? 'dark mode' : 'none' ), srd_dark_enabled() === $want );
 }
 $_COOKIE = array();
-foreach ( array( 'home', 'channel', 'schools', 'about', 'contact', 'privacy', 'terms', 'dashboard' ) as $page ) {
+foreach ( array( 'home', 'channel', 'schools', 'about', 'contact', 'privacy', 'terms', 'dashboard', 'schedule', 'sponsors', 'support' ) as $page ) {
 	$OPT = array( 'srd_mode' => 'everyone', 'srd_dark' => 'everyone' ); $STATE['page'] = $page; $STATE['user'] = $page === 'dashboard' ? 'school' : 'visitor'; $ENQ = array();
 	run_hook( 'wp_enqueue_scripts' );
 	$keys = array_keys( $ENQ ); $last_style = '';
@@ -156,7 +156,7 @@ foreach ( array( 'home', 'channel', 'schools', 'about', 'contact', 'privacy', 't
 	check( "$page: dark styles load after all the others, plus the button script", $ok, implode( ',', $keys ) );
 }
 $OPT = array( 'srd_mode' => 'everyone', 'srd_dark' => 'everyone' ); $STATE['user'] = 'visitor';
-foreach ( array( 'other' => 'visitor', 'dashboard' => 'visitor' ) as $page => $user ) {
+foreach ( array( 'other' => 'visitor', 'dashboard' => 'visitor' ) as $page => $user ) { // other = e.g. Product, Blog
 	$STATE['page'] = $page; $STATE['user'] = $user; $ENQ = array(); run_hook( 'wp_enqueue_scripts' ); ob_start(); run_hook( 'wp_head' ); $head = ob_get_clean();
 	check( "no dark mode on $page" . ( $page === 'dashboard' ? ' login screen' : ' (Striv\'s older pages)' ), ! isset( $ENQ['srd-dark'] ) && $head === '' );
 }

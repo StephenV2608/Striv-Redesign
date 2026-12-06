@@ -864,3 +864,38 @@ html[data-srd-theme="dark"] body.page-id-1854 .dash-iconset .dashicon img { filt
 html[data-srd-theme="dark"] body.hm-redesign #education-video .hm-edu-logo {
   box-sizing: content-box; height: 46px !important; padding: 9px 14px; background: #f4f4f7; border-radius: 12px;
 }
+
+/* ---------- Schedule (striv.tv: Striv's date picker) ---------- */
+html[data-srd-theme="dark"] body #prev-dates,
+html[data-srd-theme="dark"] body #next-dates { background-color: #23242e !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-srd-theme="dark"] body #events-tabs,
+html[data-srd-theme="dark"] body #events-tabs li,
+html[data-srd-theme="dark"] body #events-tabs a { background-color: #23242e !important; color: #a1a1b3 !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-srd-theme="dark"] body #events-tabs li.active a,
+html[data-srd-theme="dark"] body #events-tabs a.active { background-color: rgba(249,131,21,.18) !important; color: #ff9a3d !important; }
+html[data-srd-theme="dark"] body #calendar-icon,
+html[data-srd-theme="dark"] body img.datepick-trigger { filter: invert(1) brightness(.85); }
+
+/* ---------- Schedule (strivrefreshed demo: the "Upcoming games" list) ---------- */
+html[data-srd-theme="dark"] .demo-sched .sub, html[data-srd-theme="dark"] .demo-game .m, html[data-srd-theme="dark"] .demo-empty { color: #a1a1b3; }
+html[data-srd-theme="dark"] .demo-day, html[data-srd-theme="dark"] .demo-game .at { color: #8a8a9c; }
+html[data-srd-theme="dark"] .demo-game { background: #1b1c24; border-color: rgba(255,255,255,.1); }
+html[data-srd-theme="dark"] .demo-game, html[data-srd-theme="dark"] .demo-game .t { color: #ececf1 !important; }
+html[data-srd-theme="dark"] .demo-game .m b { color: #ff9a3d; }
+html[data-srd-theme="dark"] .demo-game .tag.today { background: rgba(249,131,21,.18); color: #ff9a3d; }
+html[data-srd-theme="dark"] .demo-game .t img { background: #f4f4f7; border-radius: 8px; padding: 2px; box-sizing: border-box; }
+html[data-srd-theme="dark"] .demo-tools input { background: #23242e; color: #ececf1; border-color: rgba(255,255,255,.12); }
+html[data-srd-theme="dark"] .demo-sports button { background: #23242e; color: #ececf1; border-color: rgba(255,255,255,.12); }
+html[data-srd-theme="dark"] .demo-sports button[aria-pressed=true] { background: #f98315; border-color: #f98315; color: #fff; }
+html[data-srd-theme="dark"] .demo-empty { border-color: rgba(255,255,255,.14); }
+
+/* ---------- Sponsors ---------- */
+html[data-srd-theme="dark"] body #sponsors-grid.interior { background: transparent !important; }
+html[data-srd-theme="dark"] body #sponsors-grid.interior .sponsor-logo { background: #1b1c24 !important; border-color: rgba(255,255,255,.1) !important; color: #a1a1b3 !important; }
+html[data-srd-theme="dark"] body #sponsors-grid.interior .sponsor-logo * { color: #a1a1b3 !important; }
+html[data-srd-theme="dark"] body #sponsors-grid.interior .sponsor-logo img { background: #f4f4f7; border-radius: 12px; padding: 8px; box-sizing: border-box; }
+
+/* ---------- Support ---------- */
+html[data-srd-theme="dark"] body #sidebar .widgettitle { color: #ececf1 !important; }
+html[data-srd-theme="dark"] body #sidebar, html[data-srd-theme="dark"] body #sidebar p { color: #a1a1b3 !important; }
+/* The HubSpot form draws inside its own frame: striv-dark.js styles it from inside (FRAME_RULES). */

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Striv Redesign
  * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone). Includes a dark mode that follows each visitor's device, with a sun / moon button, switched on and off in the same settings.
- * Version:      1.4.0
+ * Version:      1.4.1
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.4.0';
+const SRD_VERSION        = '1.4.1';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
 const SRD_DARK_OPTION    = 'srd_dark';       // dark mode: 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
@@ -66,13 +66,15 @@ function srd_dark_mode() {
  * Only on the redesigned pages (see srd_is_redesigned_page).
  */
 /**
- * The pages the redesign fully restyles. Dark mode only runs on these: Striv's older pages
- * (Product, Support, Sponsors, Blog...) keep the old theme's own light colors.
+ * The pages dark mode runs on: the redesigned pages, plus Schedule, Sponsors and Support,
+ * which have their own dark rules. Product (built with Elementor) and the Blog keep the
+ * old theme's own light colors.
  */
 function srd_is_redesigned_page() {
 	return is_front_page()
 		|| is_singular( SRD_CHANNEL_TYPE )
 		|| is_page( array( 'schools', 'our-team', 'contact', 'privacy-policy', 'terms-of-service' ) )
+		|| is_page( array( 'upcoming-events', 'sponsors', 'support' ) )
 		|| ( is_page( SRD_DASHBOARD_PAGE ) && is_user_logged_in() );
 }
 
@@ -292,7 +294,7 @@ function srd_settings_page() {
 								</label>
 							</p>
 						<?php endforeach; ?>
-						<p class="description">Dark mode follows each visitor's device setting until they press the sun / moon button in the top bar; their choice is then remembered in their browser. It runs on the redesigned pages (home, school channels, Schools, Our Team, Contact, the policies and the school dashboard); Striv's older pages stay light.</p>
+						<p class="description">Dark mode follows each visitor's device setting until they press the sun / moon button in the top bar; their choice is then remembered in their browser. It runs on the redesigned pages (home, school channels, Schools, Our Team, Contact, the policies and the school dashboard) and on Schedule, Sponsors and Support. Product and the Blog stay light.</p>
 					</td>
 				</tr>
 				<tr>
