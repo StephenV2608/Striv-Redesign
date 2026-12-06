@@ -91,8 +91,10 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
       return w;
     },
     // style: "primary" | "tab" | "card" | "ghost". Records the hit area.
-    button(id, rect, label, { style = "card", active = false, sub = "", disabled = false } = {}) {
+    button(id, rect, label, { style = "card", active = false, sub = "", disabled = false, indent = 0 } = {}) {
       const hov = hoverId === id && !disabled;
+      ctx.save();
+      if (disabled) ctx.globalAlpha = 0.4;
       const r = style === "card" ? 22 : rect.h / 2;
       if (style === "primary") {
         const g = ctx.createLinearGradient(rect.x, 0, rect.x + rect.w, 0);
@@ -111,9 +113,11 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
       } else {
         ui.fill(rect, hov ? STYLE.cardHover : STYLE.card, r);
         if (hov) { ctx.strokeStyle = STYLE.orange; ctx.lineWidth = 5; ctx.stroke(); }
-        if (label) ui.text(label, rect.x + 28, rect.y + (sub ? rect.h * 0.38 : rect.h / 2), { size: 38, weight: 700, maxWidth: rect.w - 56 });
-        if (sub) ui.text(sub, rect.x + 28, rect.y + rect.h * 0.7, { size: 28, weight: 400, color: STYLE.muted, maxWidth: rect.w - 56 });
+        const tx = rect.x + 28 + indent, tw = rect.w - 56 - indent;
+        if (label) ui.text(label, tx, rect.y + (sub ? rect.h * 0.38 : rect.h / 2), { size: 38, weight: 700, maxWidth: tw });
+        if (sub) ui.text(sub, tx, rect.y + rect.h * 0.7, { size: 28, weight: 400, color: STYLE.muted, maxWidth: tw });
       }
+      ctx.restore();
       if (!disabled) rects.push({ id, ...rect });
     }
   };

@@ -1,3 +1,3 @@
 #!/bin/bash
-# Serves this folder at http://localhost:8643
-cd "$(dirname "$0")" && exec python3 -m http.server 8643
+# Serves this folder at http://localhost:8643 (no caching, so edits show on reload)
+cd "$(dirname "$0")" && exec python3 tools/devserver.py 8643

@@ -5,7 +5,7 @@
 cd "$(dirname "$0")/.."
 PORT=8644
 LOG=$(mktemp -t strivtest)
-python3 -m http.server $PORT >"$LOG" 2>&1 &
+python3 tools/devserver.py $PORT >"$LOG" 2>&1 &
 SERVER=$!
 for i in $(seq 20); do curl -s -o /dev/null "http://localhost:$PORT/" && break; sleep 0.2; done
 PROFILE=$(mktemp -d -t strivchrome)

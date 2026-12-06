@@ -52,3 +52,9 @@ export async function getBrand(school, { index } = {}) {
   const logo = await loadImage(idx[school.slug]);
   return { primary, secondary: lettering(primary), name: school.name || defaultBrand.name, abbr, logo };
 }
+
+// The bundled logo for a school, or null.
+export async function logoFor(slug) {
+  const idx = await logoIndex();
+  return loadImage(idx[slug]);
+}
