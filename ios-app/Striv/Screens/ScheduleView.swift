@@ -32,6 +32,7 @@ struct ScheduleView: View {
                     EventDayList(events: shown)
                 }
             }
+            .readableWidth()
             .padding(16)
         }
         .refreshable { await store.refresh(force: true) }

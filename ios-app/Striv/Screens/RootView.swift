@@ -63,7 +63,7 @@ private struct TabStack<Content: View>: View {
                     content
                 }
             }
-            .background(Palette.bg.ignoresSafeArea())
+            .siteBackground()
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .school(let slug): ChannelView(slug: slug)
@@ -71,7 +71,8 @@ private struct TabStack<Content: View>: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    AppearanceToggle()
                     Button { nav.showMore = true } label: { Image(systemName: "line.3.horizontal") }
                         .tint(Palette.text)
                         .accessibilityLabel("More")
@@ -100,5 +101,23 @@ struct OfflineBanner: View {
                 .background(Capsule().fill(Palette.chip))
                 .frame(maxWidth: .infinity)
         }
+    }
+}
+
+/// The site's moon/sun button: switches between light and dark. (System / Light / Dark is in More.)
+struct AppearanceToggle: View {
+    @Environment(FeedStore.self) private var store
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.25)) {
+                store.prefs.appearance = scheme == .dark ? .light : .dark
+            }
+        } label: {
+            Image(systemName: scheme == .dark ? "sun.max" : "moon")
+        }
+        .tint(Palette.text)
+        .accessibilityLabel(scheme == .dark ? "Switch to light mode" : "Switch to dark mode")
     }
 }

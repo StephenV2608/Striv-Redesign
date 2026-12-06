@@ -49,5 +49,5 @@ private struct FocusedPhoto: View {
 }
 
 #Preview {
-    HeroCard { Text("Watch your school live").font(.outfit(30, .heavy)).foregroundStyle(.white) }.padding()
+    HeroCard { Text("Watch your school live").font(.heading(30, .heavy)).foregroundStyle(.white) }.padding()
 }

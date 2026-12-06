@@ -39,7 +39,7 @@ struct PlayerView: View {
                             SystemPlayer(player: player).aspectRatio(16 / 9, contentMode: .fit)
                             VStack(alignment: .leading, spacing: 8) {
                                 if request.kind == "live" { LiveBadge() }
-                                Text(request.title).font(.outfit(20, .bold)).foregroundStyle(.white)
+                                Text(request.title).font(.heading(20, .bold)).foregroundStyle(.white)
                                 Label("Turn your phone sideways for full screen", systemImage: "rotate.right")
                                     .font(.inter(13)).foregroundStyle(.white.opacity(0.6))
                             }
