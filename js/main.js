@@ -1,7 +1,6 @@
 // Entry point: start page, then the VR (or ?flat=1 test) stage.
 import { createStage, placeVenue } from "./scene.js";
-import { buildArena } from "./venues/arena.js";
-import { defaultBrand } from "./venues/common.js";
+import { buildVenue, defaultBrand } from "./venues/index.js";
 import { VENUES } from "./venue-specs.js";
 
 const qp = Object.fromEntries(new URLSearchParams(location.search));
@@ -14,7 +13,7 @@ async function vrSupported() {
 function boot(flat) {
   const stage = createStage(document.getElementById("stage"), { flat });
   const id = VENUES[qp.venue] ? qp.venue : "arena";
-  placeVenue(stage, buildArena(VENUES[id], defaultBrand), VENUES[id]);
+  placeVenue(stage, buildVenue(id, defaultBrand, { yardNumbers: id === "football" }), VENUES[id]);
   return stage;
 }
 

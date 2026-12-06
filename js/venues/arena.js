@@ -62,9 +62,9 @@ export function buildArena(spec, brand) {
 
   mergeStatic(g);
 
-  g.add(new THREE.HemisphereLight("#9aa0c0", "#141418", 1.6));
-  const sun = new THREE.DirectionalLight("#ffffff", 1.2);
-  sun.position.set(4, 12, 6);
+  g.add(new THREE.HemisphereLight("#9aa0c0", "#3a3a44", 2.2));
+  const sun = new THREE.DirectionalLight("#ffffff", 1.4);
+  sun.position.set(2, 10, 14);
   g.add(sun);
 
   const anchor = screenAnchor(spec);

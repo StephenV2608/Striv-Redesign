@@ -78,19 +78,19 @@ export const VENUES = {
     id: "basketball", kind: "gym", building: GYM,
     floor: { length: r2(84 * FT), width: r2(50 * FT), color: "#c8925a" },
     lineColor: "#1c1c22", lineWidth: 0.05, lines: basketballLines(),
-    fixtures: ["hoops", "banners", "scoreboard"],
+    fixtures: ["hoops", "banners"],
     viewer: { x: 0, z: r2(25 * FT) + 1.6, facing: "-z" },
     screen: { y: 6.2, z: -(GYM.width / 2) + 0.4, widthNormal: 12 },
-    bleachers: { rows: 7, rowDepth: 0.8, rowRise: 0.42, sides: ["near", "far"], color: "#8a8f99" }
+    bleachers: { rows: 4, rowDepth: 0.7, rowRise: 0.42, sides: ["near", "far"], color: "#8a8f99" }
   },
   volleyball: {
     id: "volleyball", kind: "gym", building: GYM,
     floor: { length: 18, width: 9, color: "#c8925a" },
     lineColor: "#ffffff", lineWidth: 0.05, lines: volleyballLines(),
-    fixtures: ["net", "banners", "scoreboard"],
+    fixtures: ["net", "banners"],
     viewer: { x: 0, z: 4.5 + 3, facing: "-z" },
     screen: { y: 6.2, z: -(GYM.width / 2) + 0.4, widthNormal: 12 },
-    bleachers: { rows: 7, rowDepth: 0.8, rowRise: 0.42, sides: ["near", "far"], color: "#8a8f99" }
+    bleachers: { rows: 4, rowDepth: 0.7, rowRise: 0.42, sides: ["near", "far"], color: "#8a8f99" }
   },
   football: {
     id: "football", kind: "stadium",
@@ -98,7 +98,7 @@ export const VENUES = {
     lineColor: "#ffffff", lineWidth: 0.1, lines: footballLines(),
     fixtures: ["goalposts", "yardNumbers", "lightTowers", "endZoneNames"],
     viewer: { x: 0, z: r2(80 * FT) + 4, facing: "-z" },
-    screen: { y: 14, z: -(r2(80 * FT) + 14), widthNormal: 30 },
+    screen: { y: 16, z: -(r2(80 * FT) + 18), widthNormal: 40 },
     bleachers: { rows: 14, rowDepth: 0.8, rowRise: 0.45, sides: ["near", "far"], color: "#9aa0aa" }
   },
   arena: {
