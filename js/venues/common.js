@@ -62,8 +62,13 @@ export function floorPlane(l, w, texture) {
 // Draw a logo (or the abbreviation in the school color when there's no logo) centered at (cx, cy).
 export function drawBadge(ctx, brand, cx, cy, size) {
   if (brand.logo && brand.logo.complete && brand.logo.naturalWidth) {
-    const r = brand.logo.naturalWidth / brand.logo.naturalHeight;
-    const w = r >= 1 ? size : size * r, h = r >= 1 ? size / r : size;
+    // Logos come on white squares: show them in a white disc with a school-color ring.
+    ctx.fillStyle = brand.primary;
+    ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(cx, cy, size * 0.44, 0, Math.PI * 2); ctx.fill();
+    const r = brand.logo.naturalWidth / brand.logo.naturalHeight, inner = size * 0.66;
+    const w = r >= 1 ? inner : inner * r, h = r >= 1 ? inner / r : inner;
     ctx.drawImage(brand.logo, cx - w / 2, cy - h / 2, w, h);
     return;
   }

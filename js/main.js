@@ -2,6 +2,7 @@
 import { createStage, placeVenue } from "./scene.js";
 import { buildVenue, defaultBrand } from "./venues/index.js";
 import { VENUES } from "./venue-specs.js";
+import { getBrand } from "./branding.js";
 
 const qp = Object.fromEntries(new URLSearchParams(location.search));
 const button = document.getElementById("enter-vr");
@@ -10,10 +11,13 @@ async function vrSupported() {
   try { return !!(navigator.xr && await navigator.xr.isSessionSupported("immersive-vr")); } catch { return false; }
 }
 
-function boot(flat) {
+async function boot(flat) {
   const stage = createStage(document.getElementById("stage"), { flat });
   const id = VENUES[qp.venue] ? qp.venue : "arena";
-  placeVenue(stage, buildVenue(id, defaultBrand, { yardNumbers: id === "football" }), VENUES[id]);
+  const brand = qp.school
+    ? await getBrand({ slug: qp.school, name: qp.school.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()), logo: "" })
+    : defaultBrand;
+  placeVenue(stage, buildVenue(id, brand, { yardNumbers: id === "football" }), VENUES[id]);
   return stage;
 }
 
@@ -26,7 +30,7 @@ if (qp.flat) {
     button.disabled = false;
     let stage = null;
     button.addEventListener("click", async () => {
-      stage = stage || boot(false);
+      stage = stage || await boot(false);
       document.body.classList.add("in-vr");
       try { await stage.enterVR(); } catch (e) { console.error(e); }
     });
