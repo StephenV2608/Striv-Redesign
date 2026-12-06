@@ -8,6 +8,10 @@
                 clock and situation. Bottom left on the overlay.
      Corner     two stacked team rows with the period and clock beside them.
                 Top left on the overlay.
+     Split      team panels with a big logo and score either side of a
+                center block: down & distance on top (in the color of the
+                team with the ball), period, clock and shot clock below.
+                Bottom center on the overlay.
      Pill       a compact rounded bug: short names and scores, with the clock
                 in a second pill. Top left on the overlay.
 
@@ -21,7 +25,7 @@
    Demo only: the build copies this file to scoreboard/broadcast.js and the
    theme loads it after the app (inc/scoreboard.php). The overlay copies each
    design's element (ids in scoreboard-remote.js: broadcastbug, ribbonbug,
-   cornerbug, pillbug).
+   cornerbug, pillbug, splitbug).
    ====================================================================== */
 (function () {
   if (window.__srdBroadcast) return;
@@ -89,6 +93,19 @@
         return '<div class="bb-pill">' + team("home") + team("away") + "</div>" +
           '<div class="bb-time"><div class="bb-period"></div><div class="bb-clock">' + clockHTML(d) + "</div>" +
           '<div class="bb-sit"></div></div>';
+      }
+    }
+    ,{
+      key: "split", id: "splitbug", label: "Split",
+      html: function (d) {
+        function team(side) {
+          return '<div class="bb-team bb-' + side + '">' + LOGO +
+            '<div class="bb-score"><span class="bb-num">0</span><div class="bb-tos"></div></div></div>';
+        }
+        return team("home") +
+          '<div class="bb-mid"><div class="bb-ban"><span class="bb-sit"></span><span class="bb-mark">' + MARK + '</span></div>' +
+          '<div class="bb-row"><div class="bb-period"></div><div class="bb-clock">' + clockHTML(d) + '</div>' +
+          '<div class="bb-shot"></div></div></div>' + team("away");
       }
     }
   ];
@@ -198,8 +215,29 @@
     "#pillbug .bb-clock{font-size:21px}",
     "#pillbug .bb-sit{font-size:15px;color:rgba(255,255,255,.85);padding-left:10px;border-left:1px solid rgba(255,255,255,.2)}",
 
+    /* Split */
+    "#splitbug{display:flex;align-items:stretch;height:104px;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.5)}",
+    "#splitbug .bb-team{display:flex;align-items:center;width:270px;background:var(--bb-grad);color:var(--bb-fg);padding:0 16px}",
+    "#splitbug .bb-away{flex-direction:row-reverse}",
+    "#splitbug .bb-logo{flex:0 0 96px;height:88px}",
+    "#splitbug .bb-score{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:72px;line-height:.9}",
+    "#splitbug .bb-tos{gap:6px;margin-top:10px;height:5px;font-size:0;line-height:0;align-items:flex-start}",
+    "#splitbug .bb-to{display:block;flex:0 0 auto}",
+    "#splitbug .bb-to{width:20px;height:5px}",
+    "#splitbug .bb-mid{width:330px;display:flex;flex-direction:column;background:#0c0c10}",
+    "#splitbug .bb-ban{flex:0 0 50px;display:flex;align-items:center;justify-content:center;background:var(--bb-ban,#24242c);color:var(--bb-banfg,#fff);font-size:34px;letter-spacing:.5px;text-transform:uppercase}",
+    "#splitbug .bb-ban .bb-sit:empty{display:none}",
+    "#splitbug .bb-ban .bb-sit:not(:empty) + .bb-mark{display:none}",
+    "#splitbug .bb-mark img{height:24px}",
+    "#splitbug .bb-row{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:0 14px;font-size:34px}",
+    "#splitbug .bb-period{padding-right:18px;border-right:2px solid rgba(255,255,255,.35)}",
+    "#splitbug .bb-clock{padding-left:18px}",
+    "#splitbug .bb-shot{margin-left:16px;min-width:46px;height:36px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:2px solid #e5243b;border-radius:3px;font-size:24px;font-family:Inter,Arial,sans-serif;font-weight:600}",
+    "#splitbug .bb-shot:empty{display:none}",
+
     /* On the overlay: where each sits, scaled to the window */
     "body.s26d-viewer .srd-bug{top:auto;left:auto;transform:scale(var(--bb-scale,1))}",
+    "body.s26d-viewer #splitbug{left:50%;bottom:5vh;transform:translateX(-50%) scale(var(--bb-scale,1));transform-origin:50% 100%}",
     "body.s26d-viewer #broadcastbug{left:50%;bottom:5.5vh;transform:translateX(-50%) scale(var(--bb-scale,1));transform-origin:50% 100%}",
     "body.s26d-viewer #ribbonbug{left:3vw;bottom:5.5vh;transform-origin:0 100%}",
     "body.s26d-viewer #cornerbug,body.s26d-viewer #pillbug{left:3vw;top:4.5vh;transform-origin:0 0}"
@@ -354,6 +392,11 @@
     if (shown(document.getElementById("widebaseball"))) return txt("#widebaseball .wideperiod");
     return txt("#wideoverlay .upper-meta .wideperiod");
   }
+  // Basketball's shot clock, when the app is showing one
+  function shotClock() {
+    var w = document.getElementById("wideoverlay");
+    return w && w.classList.contains("has-shot") ? txt("#wideoverlay .shotclock").replace(/^:/, "") : "";
+  }
   // Words in place of the clock: overtime labels and volleyball set scores (written to Mark I's clock)
   function clockText() {
     if (document.querySelector("#widetime .temp")) return txt("#widetime .temp");
@@ -406,7 +449,7 @@
       };
     };
     var clk = shown(document.getElementById("widebaseball")) ? "" : (txt(".bb-mmss", el) || " ");
-    var s = { d: cur.key, home: team("home", t.home), away: team("away", t.away), period: period(), clock: clk, ctext: clockText(), sit: situation() };
+    var s = { d: cur.key, home: team("home", t.home), away: team("away", t.away), period: period(), clock: clk, ctext: clockText(), sit: situation(), shot: shotClock() };
     var sig = JSON.stringify(s);
     if (sig === last) return;
     last = sig;
@@ -422,6 +465,18 @@
     }
     var si = el.querySelector(".bb-sit");
     if (si) si.textContent = s.sit;
+    var sh = el.querySelector(".bb-shot");
+    if (sh) sh.textContent = s.shot;
+    // A banner in the color of the team with the ball
+    var ball = s.home.ball ? s.home : (s.away.ball ? s.away : null);
+    if (ball) {
+      var bc = teamColor(ball.color);
+      el.style.setProperty("--bb-ban", "#" + bc);
+      el.style.setProperty("--bb-banfg", ratio("ffffff", bc) >= ratio("111111", bc) ? "#fff" : "#111");
+    } else {
+      el.style.removeProperty("--bb-ban");
+      el.style.removeProperty("--bb-banfg");
+    }
   }
   setInterval(sync, 150);
   sync();
