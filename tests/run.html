@@ -6,7 +6,7 @@
 <pre id="result">running…</pre>
 <script type="module">
   // Add new test files here.
-  const FILES = ["data", "pick-venue"];
+  const FILES = ["data", "pick-venue", "scene"];
   import { run } from "./harness.js";
   const only = new URLSearchParams(location.search).get("only");
   const broken = [];
@@ -17,5 +17,6 @@
   const out = document.getElementById("result");
   if (broken.length) out.textContent = "RESULT FAIL could not load " + broken.join(", ");
   else await run(out);
+  if (new URLSearchParams(location.search).get("report")) fetch("/__result?" + encodeURIComponent(out.textContent)).catch(() => {});
 </script>
 </body></html>
