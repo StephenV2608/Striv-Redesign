@@ -1,0 +1,14 @@
+{
+  "name": "Striv VR",
+  "short_name": "Striv VR",
+  "description": "Watch Striv high-school games courtside in VR.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111117",
+  "theme_color": "#111117",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
