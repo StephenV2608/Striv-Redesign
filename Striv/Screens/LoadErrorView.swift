@@ -21,6 +21,6 @@ struct LoadErrorView: View {
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Palette.bg.ignoresSafeArea())
+        .siteBackground()
     }
 }

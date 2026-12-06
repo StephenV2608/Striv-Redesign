@@ -13,7 +13,11 @@ enum Formatting {
     private static let timeF = formatter("h:mm a")
     private static let dayF = formatter("EEEE, MMMM d")
     private static let shortDayF = formatter("EEE, MMM d")
+    private static let numericF = formatter("M/d")
     private static var cal: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = central; return c }
+
+    /// "12/8", like the site's game cards.
+    static func shortDate(_ d: Date) -> String { numericF.string(from: d) }
 
     /// "6:00 PM"
     static func time(_ d: Date) -> String { timeF.string(from: d) }

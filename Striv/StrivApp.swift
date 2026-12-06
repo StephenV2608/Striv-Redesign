@@ -21,8 +21,8 @@ struct StrivApp: App {
                                                dacast: Dacast(client: client), prefs: Prefs()))
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
         let bar = UINavigationBar.appearance()
-        if let big = UIFont(name: "Outfit-ExtraBold", size: 34), let small = UIFont(name: "Outfit-Bold", size: 18) {
-            bar.largeTitleTextAttributes = [.font: big]
+        if let big = UIFont(name: "Inter-Bold", size: 33), let small = UIFont(name: "Inter-Bold", size: 17) {
+            bar.largeTitleTextAttributes = [.font: big, .kern: -1.0]
             bar.titleTextAttributes = [.font: small]
         }
         #if DEBUG

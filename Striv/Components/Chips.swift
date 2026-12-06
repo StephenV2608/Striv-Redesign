@@ -30,33 +30,73 @@ struct LiveBadge: View {
     var body: some View {
         HStack(spacing: 5) {
             Circle().fill(.white).frame(width: 6, height: 6)
-            Text("LIVE").font(.inter(11, .bold)).kerning(0.6)
+            Text("LIVE").font(.inter(12, .bold)).kerning(0.5)
         }
-        .padding(.horizontal, 8).padding(.vertical, 4)
+        .padding(.horizontal, 10).padding(.vertical, 4)
         .foregroundStyle(.white)
         .background(Capsule().fill(Palette.live))
     }
 }
 
+/// Section title like the site's ("● Live now", "Coming up   Full schedule →", "Schools on Striv   27 schools").
 struct SectionHeader: View {
     let title: String
     var trailing: String? = nil
-    var dot = false
+    /// nil = no dot; false = gray dot (nothing live); true = red pulsing dot.
+    var dot: Bool? = nil
     var action: (() -> Void)? = nil
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            if dot { Circle().fill(Palette.live).frame(width: 9, height: 9).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 1 } }
-            Text(title).font(.outfit(22, .bold)).foregroundStyle(Palette.text)
+        HStack(alignment: .center, spacing: 10) {
+            if let dot { LiveDot(on: dot) }
+            Text(title).font(.heading(23)).tracking(-0.6).foregroundStyle(Palette.text)
             Spacer()
             if let trailing {
-                Button(trailing) { action?() }
-                    .font(.inter(14, .semibold)).foregroundStyle(Palette.orangeText)
-                    .disabled(action == nil)
+                if let action {
+                    Button(action: action) {
+                        HStack(spacing: 4) { Text(trailing); Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold)) }
+                    }
+                    .font(.inter(14, .bold)).foregroundStyle(Palette.orangeText)
+                } else {
+                    Text(trailing).font(.inter(14, .semibold)).foregroundStyle(Palette.muted)
+                }
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// The site's live dot: gray when nothing is live, red with a pulse when something is.
+struct LiveDot: View {
+    let on: Bool
+    @State private var pulse = false
+    var body: some View {
+        Circle().fill(on ? Palette.live : Palette.dotIdle).frame(width: 12, height: 12)
+            .background {
+                if on {
+                    Circle().stroke(Palette.live.opacity(pulse ? 0 : 0.5), lineWidth: pulse ? 10 : 0)
+                        .frame(width: 12, height: 12)
+                        .animation(.easeOut(duration: 1.6).repeatForever(autoreverses: false), value: pulse)
+                        .onAppear { pulse = true }
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+/// Chip on the dark hero: "**27** schools".
+struct HeroChip: View {
+    var bold: String? = nil
+    let text: String
+    var body: some View {
+        HStack(spacing: 4) {
+            if let bold { Text(bold).font(.inter(13, .bold)).foregroundStyle(.white) }
+            Text(text).font(.inter(13)).foregroundStyle(.white.opacity(0.85))
+        }
+        .padding(.horizontal, 12).padding(.vertical, 6)
+        .background(Capsule().fill(.white.opacity(0.08)))
+        .overlay(Capsule().strokeBorder(.white.opacity(0.14), lineWidth: 1))
     }
 }
 
@@ -74,7 +114,7 @@ struct DayHeader: View {
     VStack(spacing: 16) {
         HStack { PillChip(label: "27 schools"); PillChip(label: "Basketball", selected: true) }
         LiveBadge()
-        SectionHeader(title: "Live now", trailing: "See all", dot: true)
+        SectionHeader(title: "Live now", dot: false)
         DayHeader(text: "FRIDAY, DECEMBER 4")
     }.padding().background(Palette.bg)
 }

@@ -16,7 +16,7 @@ struct LogoRing: View {
                     image.resizable().scaledToFit().padding(size * 0.14)
                 } else {
                     Text(initials(name))
-                        .font(.outfit(size * 0.34, .heavy))
+                        .font(.heading(size * 0.34, .heavy))
                         .foregroundStyle(color)
                 }
             }

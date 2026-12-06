@@ -34,7 +34,7 @@ struct ChannelView: View {
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
         }
-        .background(Palette.bg.ignoresSafeArea())
+        .siteBackground()
         .refreshable { await store.refresh(force: true); await store.openSchool(slug) }
         .task(id: slug) { await store.openSchool(slug) }
         .navigationTitle(school.name)
@@ -63,7 +63,7 @@ struct ChannelView: View {
                         LogoRing(url: school.logo, color: color, size: 72, name: school.name)
                         VStack(alignment: .leading, spacing: 4) {
                             eyebrow
-                            Text(school.name).font(.outfit(26, .heavy)).foregroundStyle(.white)
+                            Text(school.name).font(.heading(26, .heavy)).foregroundStyle(.white)
                                 .lineLimit(2).minimumScaleFactor(0.8)
                         }
                     }
@@ -98,7 +98,7 @@ struct ChannelView: View {
                         .padding(.top, -38)
                     VStack(alignment: .leading, spacing: 2) {
                         eyebrow
-                        Text(school.name).font(.outfit(24, .heavy)).foregroundStyle(Palette.text)
+                        Text(school.name).font(.heading(24, .heavy)).foregroundStyle(Palette.text)
                             .lineLimit(2).minimumScaleFactor(0.8)
                     }
                     .padding(.top, 8)
@@ -145,7 +145,7 @@ struct ChannelView: View {
             SectionHeader(title: "Live stream", dot: anyLive)
             if school.live.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("No live streams right now").font(.outfit(17, .bold)).foregroundStyle(Palette.text)
+                    Text("No live streams right now").font(.heading(17, .bold)).foregroundStyle(Palette.text)
                     if let next = events.first(where: { ($0.start ?? .distantPast) > Date() }), let start = next.start {
                         Text("Next game: \(next.title), \(Formatting.when(start)).").font(.inter(14)).foregroundStyle(Palette.muted)
                     }
@@ -169,7 +169,7 @@ struct ChannelView: View {
                             .frame(width: 52, height: 52)
                             VStack(alignment: .leading, spacing: 4) {
                                 if isLive { LiveBadge() }
-                                Text(stream.label).font(.outfit(17, .bold)).foregroundStyle(Palette.text)
+                                Text(stream.label).font(.heading(17, .bold)).foregroundStyle(Palette.text)
                                 Text(isLive ? "Broadcasting now — tap to watch" : "Not live right now")
                                     .font(.inter(13)).foregroundStyle(Palette.muted)
                             }
@@ -281,7 +281,7 @@ struct AllVideosView: View {
             }
             .padding(16)
         }
-        .background(Palette.bg.ignoresSafeArea())
+        .siteBackground()
         .navigationTitle("On-demand")
         .navigationBarTitleDisplayMode(.inline)
     }
