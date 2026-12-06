@@ -1,5 +1,5 @@
 === Striv Redesign ===
-Version: 1.2.0
+Version: 1.3.0
 Requires PHP: 7.4
 
 The new Striv look as a plugin: switch between the old and new design in one click.
@@ -14,8 +14,12 @@ changes, so turning it off brings the old look straight back.
   Striv Education, BroadcastOps feature, partners, app band, closing banner.
 * School channel pages: hero banner with the logo ring in the school's color,
   live player, on-demand video grid, Coming up / scores / links / sponsors.
-* Dashboard (signed in): the dashboard reskin, BroadcastOps button and a
-  "Switch to classic look" link.
+* Dashboard (signed in): the demo dashboard layout over Striv's real dashboard:
+  sidebar with Main/Account groups, "Welcome back" header, live Striv Score
+  gauge with rank, 7-day Web & Mobile / Plays / OTT cards with sparklines,
+  Quick actions (Striv's own home cards), score breakdown and leaderboard.
+  Every screen, form and link is still Striv's own. Plus the BroadcastOps
+  button and a "Switch to classic look" link.
 
 == Turning it on ==
 

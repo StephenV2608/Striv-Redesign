@@ -78,7 +78,7 @@ echo "Files loaded on each page (new look on)\n";
 $OPT = array( 'srd_mode' => 'everyone' );
 $want = array(
 	'home' => array( 'srd-site', 'srd-home', 'srd-colors', 'srd-home' ), 'channel' => array( 'srd-channel', 'srd-colors' ), 'schools' => array( 'srd-schools', 'srd-colors' ),
-	'about' => array( 'srd-about' ), 'contact' => array( 'srd-contact' ), 'privacy' => array( 'srd-legal' ), 'terms' => array( 'srd-legal' ), 'dashboard' => array( 'srd-dashboard' ), 'other' => array( 'srd-site' ),
+	'about' => array( 'srd-about' ), 'contact' => array( 'srd-contact' ), 'privacy' => array( 'srd-legal' ), 'terms' => array( 'srd-legal' ), 'dashboard' => array( 'srd-dashboard', 'srd-dashboard-demo' ), 'other' => array( 'srd-site' ),
 );
 foreach ( $want as $page => $handles ) {
 	$STATE['page'] = $page; $STATE['user'] = $page === 'dashboard' ? 'school' : 'visitor'; $ENQ = array(); $LOCALIZED = array();

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Striv Redesign
  * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone).
- * Version:      1.2.0
+ * Version:      1.3.0
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.2.0';
+const SRD_VERSION        = '1.3.0';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
 const SRD_DASHBOARD_PAGE = 1854;             // the Dashboard page (body class page-id-1854)
@@ -110,6 +110,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	if ( $is_dash && $signed_in ) {
 		wp_enqueue_style( 'srd-dashboard', $assets . 'dashboard-reskin.css', array( 'srd-site' ), SRD_VERSION );
+		// The demo dashboard layout (welcome, Striv Score, analytics cards, leaderboard) over Striv's dashboard
+		wp_enqueue_style( 'srd-dashboard-demo', $assets . 'dashboard-demo.css', array( 'srd-dashboard' ), SRD_VERSION );
 	}
 
 	// Scripts (in the footer)
@@ -143,6 +145,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( $is_dash && $signed_in ) {
 		// Signed-in dashboard: BroadcastOps button + "Switch to classic look" link
 		wp_enqueue_script( 'srd-dashboard', $assets . 'dashboard-reskin.js', array(), SRD_VERSION, true );
+		wp_enqueue_script( 'srd-dashboard-demo', $assets . 'dashboard-demo.js', array(), SRD_VERSION, true );
 		wp_localize_script( 'srd-dashboard', 'SRD', array(
 			'classicUrl' => esc_url_raw( add_query_arg( 'newlook', 'off' ) ),
 		) );

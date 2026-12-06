@@ -121,7 +121,9 @@ body.page-id-1854 #dashboard-content .breadcrumbs a:hover { color: var(--sd-oran
 body.page-id-1854 #dashboard-content a:not(.action-btn):not(.home-card) { color: #c45f00 !important; }
 
 /* ---------- Home cards ---------- */
-body.page-id-1854 #page-home {
+/* :not([style*="none"]): Striv hides the home screen with style="display: none" when another
+   screen is open; a plain display:grid !important would keep it on top of every screen. */
+body.page-id-1854 #page-home:not([style*="none"]) {
   display: grid !important; gap: 16px !important;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
 }
