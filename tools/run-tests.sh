@@ -9,5 +9,5 @@ fi
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT=$("$CHROME" --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --autoplay-policy=no-user-gesture-required \
   --virtual-time-budget=30000 --dump-dom "http://localhost:$PORT/tests/run.html${1:+?only=$1}" 2>/dev/null)
-echo "$OUT" | sed -n '/<pre id="result">/,/<\/pre>/p' | sed 's/<[^>]*>//g' | sed 's/&amp;/\&/g'
+echo "$OUT" | perl -0ne 'print $1 if /<pre id="result">(.*?)<\/pre>/s' | sed 's/&amp;/\&/g; s/&lt;/</g; s/&gt;/>/g'; echo
 echo "$OUT" | grep -q "RESULT PASS" || exit 1

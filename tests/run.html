@@ -6,10 +6,16 @@
 <pre id="result">running…</pre>
 <script type="module">
   // Add new test files here.
-  const FILES = ["data"];
+  const FILES = ["data", "pick-venue"];
   import { run } from "./harness.js";
   const only = new URLSearchParams(location.search).get("only");
-  for (const f of FILES) if (!only || only === f) await import("./" + f + ".test.js");
-  await run(document.getElementById("result"));
+  const broken = [];
+  for (const f of FILES) {
+    if (only && only !== f) continue;
+    try { await import("./" + f + ".test.js"); } catch (e) { broken.push(f + " (" + e.message + ")"); }
+  }
+  const out = document.getElementById("result");
+  if (broken.length) out.textContent = "RESULT FAIL could not load " + broken.join(", ");
+  else await run(out);
 </script>
 </body></html>
