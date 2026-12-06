@@ -8,9 +8,17 @@
 ![Platform](https://img.shields.io/badge/platform-WordPress-21759B?logo=wordpress&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-17%2B-000?logo=apple&logoColor=white)
 ![tvOS](https://img.shields.io/badge/tvOS-17%2B-000?logo=apple&logoColor=white)
-![Private](https://img.shields.io/badge/repo-private-555)
+![Public](https://img.shields.io/badge/repo-public-2ea44f)
 
 </div>
+
+---
+
+> [!IMPORTANT]
+> **Installing the new look on striv.tv?** Download the plugin zip from
+> [**Releases**](https://github.com/StephenV2608/Striv-Redesign/releases/latest) and follow the
+> [**developer guide**](website/wordpress-plugin/README.md): install steps, what it changes on each
+> page, the outside services it calls, a staging checklist, and how to rebuild and test it.
 
 ---
 

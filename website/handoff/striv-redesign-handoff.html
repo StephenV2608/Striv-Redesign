@@ -74,7 +74,7 @@ td:first-child{white-space:normal}
     <p class="kicker">Striv Redesign · plugin version 1.3.1</p>
     <h1>The new striv.tv look, installed as one plugin</h1>
     <p class="ask">Upload <code>striv-redesign-1.3.1.zip</code> to striv.tv. It changes how the site looks, not how it works: schools, users, games, scores, streams and the dashboard keep running exactly as they do today. It starts hidden from visitors, and one setting turns it off.</p>
-    <div class="meta"><span><b>File:</b> striv-redesign-1.3.1.zip (962 KB)</span><span><b>Needs:</b> PHP 7.4 or newer</span><span><b>Preview:</b> strivrefreshed.wpcomstaging.com</span></div>
+    <div class="meta"><span><b>File:</b> striv-redesign-1.3.1.zip (962 KB)</span><span><b>Needs:</b> PHP 7.4 or newer</span><span><b>Preview:</b> strivrefreshed.wpcomstaging.com</span><span><b>Download &amp; source:</b> <a href="https://github.com/StephenV2608/Striv-Redesign/releases/latest">github.com/StephenV2608/Striv-Redesign</a></span></div>
 
     <div class="track" aria-label="Rollout in five steps">
       <div class="stop"><div class="dot">1</div><h3>Back up</h3><p>Database backup, as before any plugin.</p></div>
@@ -170,6 +170,19 @@ td:first-child{white-space:normal}
     <div>
       <h2>About the preview site</h2>
       <p style="margin:0">strivrefreshed.wpcomstaging.com is a separate demo built to show the redesign. It runs its own copy of the pages and its own tools, so it is not installed on striv.tv. On striv.tv the plugin uses the real schools, games and videos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap grid2">
+    <div>
+      <h2>For the striv.tv developer</h2>
+      <p style="margin:0">Everything is in the public GitHub repo <a href="https://github.com/StephenV2608/Striv-Redesign">StephenV2608/Striv-Redesign</a>. The plugin zip is on its <a href="https://github.com/StephenV2608/Striv-Redesign/releases/latest">Releases</a> page, and the source is in <code>website/wordpress-plugin/striv-redesign/</code>.</p>
+    </div>
+    <div>
+      <h2>Developer guide</h2>
+      <p style="margin:0"><a href="https://github.com/StephenV2608/Striv-Redesign/blob/main/website/wordpress-plugin/README.md"><code>website/wordpress-plugin/README.md</code></a> covers the install, which files load on which page and why, the outside services the browser calls, a staging checklist, how to rebuild the zip with <code>python3 build-wordpress.py</code>, and the automated test (<code>php tests/plugin-test.php</code>, needs only PHP).</p>
     </div>
   </div>
 </section>

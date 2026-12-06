@@ -41,5 +41,7 @@ plugin replaces it.
 
 == Updating the design ==
 
-The design files are edited in Striv Dashboard/striv.tv-redesign/redesign/.
-Run build-plugin.py (next to this folder) to copy them in and rebuild the zip.
+The design files are edited in website/striv.tv-redesign/redesign/ (and
+website/bookmarklet/dashboard-reskin.css for the dashboard). Run
+python3 build-wordpress.py in website/ to copy them in and rebuild the zip.
+Developer guide: website/wordpress-plugin/README.md in the GitHub repo.
