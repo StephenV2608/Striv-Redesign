@@ -5,8 +5,11 @@
      - "<School>" in bold in the top bar
      - MAIN / ACCOUNT labels in the sidebar
      - on the home screen: "Welcome back", the Striv Score card, three
-       analytics cards (last 7 days vs the 7 before), "Quick actions" above
-       Striv's own cards, and the score breakdown + leaderboard below them
+       analytics cards (last 7 days vs the 7 before), "Quick actions" (Striv's
+       own cards, moved into the demo's order and grid, plus BroadcastOps),
+       and the score breakdown + leaderboard below them
+     - a search box in the top bar that filters the Quick actions
+     - a menu button on phones that opens the sidebar as a panel
    New buttons forward their click to Striv's own sidebar links, the same way
    Striv's home cards do, so all navigation stays Striv's.
    New elements never use the class "item": Striv hides every .item when it
@@ -21,6 +24,11 @@
   var ANALYTICS_URL = "https://striv.tv/wp-content/themes/striv/apis/analytics/get-analytics.php";
   var LOGO_URL = "https://striv.tv/wp-content/uploads/school-logos/Logo-";
   var MAX = 8, CIRC = 364.4;
+  // Bundled images (assets/img/), found from this script's own address
+  var IMG = (function () {
+    var src = document.currentScript && document.currentScript.src;
+    return src ? src.split("?")[0].replace(/[^\/]*$/, "img/") : "";
+  })();
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -69,7 +77,7 @@
     if (settingsSpan) label("Account", settingsSpan.parentNode);
     var ICONS = {
       home: '<svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>'
+      settings: '<svg viewBox="0 0 24 24" fill="none" stroke="#f98315" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
     };
     Object.keys(ICONS).forEach(function (k) {
       var sp = side.querySelector("a > span." + k);
@@ -79,10 +87,22 @@
       }
     });
 
+    // Home starts highlighted, as in the demo (Striv moves "active" when you switch screens)
+    if (!side.querySelector("a.active")) { var homeLink = side.querySelector('a[rel="page-home"]'); if (homeLink) homeLink.classList.add("active"); }
+
+    /* ---------- Phones: menu button that opens the sidebar ---------- */
+    var title = $("#title-area");
+    if (title) {
+      var menu = el("button", "sd-menu-btn", '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>');
+      menu.type = "button"; menu.setAttribute("aria-label", "Menu"); menu.setAttribute("aria-expanded", "false");
+      title.insertBefore(menu, title.firstChild);
+      var setNav = function (open) { document.body.classList.toggle("sd-nav-open", open); menu.setAttribute("aria-expanded", open ? "true" : "false"); };
+      menu.addEventListener("click", function (e) { e.stopPropagation(); setNav(!document.body.classList.contains("sd-nav-open")); });
+      side.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a"); if (a && !a.querySelector(".down")) setNav(false); });
+    }
+
     /* ---------- Home screen ---------- */
     var firstCard = home.querySelector(".home-card");
-    var cards = home.querySelectorAll(".home-card");
-    var lastCard = cards[cards.length - 1];
 
     var hello = el("div", "sd-wide sd-hello",
       '<h2>Welcome back' + (name ? ', <span class="sd-grad">' + esc(name) + '</span>' : '') + '</h2>' +
@@ -96,17 +116,18 @@
         '<circle class="sd-track" cx="70" cy="70" r="58" fill="none" stroke-width="12"/>' +
         '<circle class="sd-meter" cx="70" cy="70" r="58" fill="none" stroke-width="12" stroke="url(#sd-gauge-grad)" transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/>' +
         '<text x="70" y="72" text-anchor="middle" class="sd-num">–</text><text x="70" y="92" text-anchor="middle" class="sd-sub">OUT OF 8</text></svg>' +
-        '<div><div class="sd-label">Striv Score <span class="sd-muted">Last 30 days</span></div><div class="sd-rank sd-rank-line">Loading…</div><div class="sd-rank sd-boost"></div></div>' +
+        '<div><div class="sd-label">Striv Score · 30 days</div><div class="sd-rank sd-rank-line">Loading…</div><div class="sd-rank sd-boost"></div></div>' +
       '</div>' +
       stat("users", "Web &amp; Mobile Users", "#f98315") +
       stat("plays", "Web &amp; Mobile Plays", "#ff3d6e") +
       stat("ott", "OTT (Roku + Fire)", "#7b4dff"));
     function stat(id, title, color) {
-      return '<div class="sd-stat" data-stat="' + id + '"><div class="sd-label">' + title + ' <span class="sd-muted">Last 7 days</span></div>' +
+      return '<div class="sd-stat" data-stat="' + id + '"><div class="sd-label">' + title + ' <span class="sd-muted">· 7 days</span></div>' +
         '<div class="sd-value"><span class="sd-count">–</span><span class="sd-delta"></span></div>' +
         '<svg class="sd-spark" viewBox="0 0 200 46" preserveAspectRatio="none" aria-hidden="true"><path stroke="' + color + '" d=""/></svg></div>';
     }
     var section = el("div", "sd-wide sd-section", "<h3>Quick actions</h3><span>Everything you need for game day</span>");
+    var cardGrid = el("div", "sd-wide sd-cards");
 
     var two = el("div", "sd-wide sd-two",
       '<div class="sd-box"><h4>Score breakdown <span>· this month</span></h4><div class="sd-breakdown"><p class="sd-note">Loading…</p></div>' +
@@ -116,7 +137,94 @@
     home.insertBefore(hello, firstCard || null);
     home.insertBefore(stats, firstCard || null);
     home.insertBefore(section, firstCard || null);
-    if (lastCard && lastCard.nextSibling) home.insertBefore(two, lastCard.nextSibling); else home.appendChild(two);
+    home.insertBefore(cardGrid, firstCard || null);
+    home.insertBefore(two, cardGrid.nextSibling);
+
+    /* ---------- Quick actions: Striv's own cards, in the demo's order and wording ----------
+       The cards are moved, not copied, so Striv's click handlers and links come with them. */
+    var ORDER = [
+      { rel: "manage-events" }, { rel: "manage-videos" }, { rel: "upload-widget" }, { rel: "dc-analytics" },
+      { rel: "post-update" }, { rel: "scoreboard-form" }, { rel: "support-form" }, { rel: "stream-elements" },
+      { rel: "customize-channel", call: "Edit stream names, social handles, and more" },
+      { title: /education community/i, call: "Access our community & curriculum" },
+      { href: /\/channel\//, title: /striv channel/i },
+      { title: /equipment/i },
+      { title: /knowledge base/i, call: "Quick how-tos and refreshers" },
+      { title: /student engagement/i, call: "Build a better broadcast crew" }
+    ];
+    var left = Array.prototype.filter.call(home.querySelectorAll(".home-card"), function (c) { return !c.classList.contains("striv-score") && c.parentNode === home; });
+    function cardTitle(c) { var t = c.querySelector(".title"); return t ? t.textContent : c.textContent; }
+    function take(rule) {
+      for (var i = 0; i < left.length; i++) {
+        var c = left[i];
+        var ok = rule.rel ? c.getAttribute("rel") === rule.rel
+          : (rule.title && rule.title.test(cardTitle(c))) || (rule.href && rule.href.test(c.getAttribute("href") || ""));
+        if (ok) { left.splice(i, 1); return c; }
+      }
+      return null;
+    }
+    function addCard(c, call) {
+      if (call) { var cl = c.querySelector(".call"); if (cl) cl.textContent = call; }
+      var ext = c.tagName === "A" && c.getAttribute("target") === "_blank";
+      if (ext) c.classList.add("sd-ext");
+      if (!c.querySelector(".sd-arrow")) c.appendChild(el("span", "sd-arrow", ext ? "↗" : "→"));
+      cardGrid.appendChild(c);
+    }
+    ORDER.forEach(function (rule) { var c = take(rule); if (c) addCard(c, rule.call); });
+    left.forEach(function (c) { addCard(c); });          // any card Striv adds later still shows up
+    var bops = el("a", "home-card sd-bops-card",
+      '<p class="icon"><img src="' + esc(IMG + "broadcastops-logo.png") + '" alt=""></p>' +
+      '<div class="footitle"><p class="title">BroadcastOps</p><p class="call">Run student-led broadcasts without the chaos</p></div>');
+    bops.href = "https://www.broadcast-ops.com/"; bops.target = "_blank"; bops.rel = "noopener";
+    addCard(bops);
+
+    // Mouse-follow glow on the cards, at most once per frame
+    var glowQueued = false, lastMove = null;
+    cardGrid.addEventListener("mousemove", function (e) {
+      lastMove = e; if (glowQueued) return; glowQueued = true;
+      requestAnimationFrame(function () {
+        glowQueued = false;
+        var c = lastMove.target.closest && lastMove.target.closest(".home-card"); if (!c) return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--x", (lastMove.clientX - r.left) + "px"); c.style.setProperty("--y", (lastMove.clientY - r.top) + "px");
+      });
+    });
+
+    /* ---------- Top bar search: filters the Quick actions ---------- */
+    var icons = title && title.querySelector(".dash-iconset");
+    if (icons) {
+      var search = el("label", "sd-search",
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input type="search" placeholder="Search the dashboard…" aria-label="Search the dashboard">');
+      icons.parentNode.insertBefore(search, icons);
+      var input = $("input", search), empty = el("p", "sd-wide sd-none", "No matches.");
+      empty.hidden = true; cardGrid.parentNode.insertBefore(empty, cardGrid.nextSibling);
+      var filter = function () {
+        var q = input.value.trim().toLowerCase(), shown = 0;
+        if (q && home.style.display === "none") go("page-home");
+        Array.prototype.forEach.call(cardGrid.children, function (c) {
+          var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+          c.classList.toggle("sd-hide", !hit); if (hit) shown++;
+        });
+        empty.hidden = shown > 0;
+      };
+      input.addEventListener("input", filter);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { input.value = ""; filter(); }
+        if (e.key === "Enter") { var first = cardGrid.querySelector(".home-card:not(.sd-hide)"); if (first) { e.preventDefault(); first.click(); } }
+      });
+    }
+
+    // Entrance animation, one after another (skipped for "reduce motion")
+    if (!reduce) [hello].concat(Array.prototype.slice.call(stats.children), [section], Array.prototype.slice.call(cardGrid.children), Array.prototype.slice.call(two.children))
+      .forEach(function (n, i) { n.classList.add("sd-rise"); n.style.animationDelay = Math.min(i * 0.04, 0.8).toFixed(2) + "s"; });
+
+    // School color on the welcome name, as in the demo; Striv orange if the school has none
+    var sc = window.StrivColors && name && StrivColors.accent(StrivColors.abbrFromName(name));
+    if (sc) {
+      var g = $(".sd-grad", hello);
+      g.classList.add("sd-school-color"); g.style.color = sc.text; g.style.textShadow = "0 0 18px rgba(" + sc.ringRgb + ", .25)";
+    }
 
     var scoreCard = $(".sd-score", stats);
     scoreCard.addEventListener("click", function () { go("dc-analytics"); });
@@ -183,7 +291,7 @@
       if (before > 0) {
         var pct = Math.round((now - before) / before * 100);
         delta.className = "sd-delta " + (pct >= 0 ? "sd-up" : "sd-down");
-        delta.textContent = (pct >= 0 ? "▲ " : "▼ ") + Math.abs(pct) + "%";
+        delta.textContent = (pct >= 0 ? "▲" : "▼") + Math.abs(pct) + "%";
       } else { delta.className = "sd-delta"; delta.textContent = ""; }
       var max = Math.max.apply(null, week.concat([1]));
       $("path", box).setAttribute("d", week.map(function (v, i) { return (i ? "L" : "M") + (i * 200 / 6).toFixed(1) + " " + (42 - v / max * 36).toFixed(1); }).join(" "));
