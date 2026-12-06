@@ -3,3 +3,6 @@
 !roku-app/striv-tv-roku.zip
 !website/wordpress-plugin/dist/*.zip
 __pycache__/
+
+# The handoff holds the preview site login: keep it out of the public repo
+website/handoff/
