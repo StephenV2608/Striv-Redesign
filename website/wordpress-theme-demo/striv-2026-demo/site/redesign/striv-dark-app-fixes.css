@@ -1,0 +1,24 @@
+/* ======================================================================
+   Dark mode fixes for the demo dashboard (dashboard/app.html).
+   make-dark.py adds these after the generated rules, so these win.
+   ====================================================================== */
+
+/* Striv's white logo in the top bar */
+html[data-srd-theme="dark"] .topbar .logo { content: url(https://striv.tv/wp-content/themes/striv/style/img/logo-reversed.png); }
+
+/* Top bar icons: the upload icon is black, so flip it to white; the bell is
+   darkened in the page itself, so show it as it is (white) */
+html[data-srd-theme="dark"] .topbar .icon-btn img { filter: invert(1) !important; }
+html[data-srd-theme="dark"] .topbar .icon-btn[title="Notifications"] img { filter: none !important; }
+
+/* Striv's dashboard icons are drawn for a white tile: keep a light tile behind them */
+html[data-srd-theme="dark"] .c-ico,
+html[data-srd-theme="dark"] .nav-ico { background: #e9e9ef !important; border-color: transparent !important; }
+
+/* School logo in the top bar: logos are made for white */
+html[data-srd-theme="dark"] .avatar { background-color: #fff; }
+
+/* The sun / moon button, styled like the bar's other icon buttons */
+.topbar .srd-theme-app { font: inherit; color: var(--text); padding: 0; -webkit-appearance: none; appearance: none; }
+.topbar .srd-theme-app svg { display: block; }
+html[data-srd-theme="dark"] .topbar .srd-theme-app { color: #ffc46b; }

@@ -52,6 +52,7 @@ _spec = importlib.util.spec_from_file_location("make_dark", root / "make-dark.py
 _make_dark = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_make_dark)
 print(f"built {_make_dark.build().relative_to(root)}")
+print(f"built {_make_dark.build_app().relative_to(root)}")
 
 missing = [str(s) for s in [*SOURCES, design / "img"] if not s.exists()]
 if missing:

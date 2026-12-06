@@ -120,6 +120,36 @@ function s26d_resolve( $dir, $rel ) {
 	return implode( '/', $out );
 }
 
+/**
+ * Dark mode, the same files the Striv Redesign plugin uses (site/redesign/striv-dark*):
+ * follows the visitor's device, with a sun / moon button in the top bar that remembers
+ * their choice. Only on the redesigned pages and the demo dashboard; Striv's older pages
+ * (Schedule, Product, Support, Sponsors, Blog) keep their own light colors.
+ */
+function s26d_dark_tags( $html, $rel, $is_wp_page = false ) {
+	$redesigned = array( 'index.html', 'schools/index.html', 'our-team/index.html', 'contact/index.html', 'privacy-policy/index.html', 'terms-of-service/index.html', 'dashboard/app.html' );
+	if ( $is_wp_page || ! ( in_array( $rel, $redesigned, true ) || 0 === strpos( $rel, 'channel/' ) ) ) {
+		return $html;
+	}
+	$dir  = s26d_site_dir() . 'redesign/';
+	$boot = is_readable( $dir . 'striv-dark-boot.js' ) ? (string) file_get_contents( $dir . 'striv-dark-boot.js' ) : '';
+	if ( '' === $boot ) {
+		return $html;
+	}
+	$v    = '?v=' . rawurlencode( s26d_build() );
+	$uri  = s26d_site_uri() . 'redesign/';
+	$css  = 'dashboard/app.html' === $rel ? 'striv-dark-app.css' : 'striv-dark.css';
+	// First step at the very top of <head>, so the page is drawn in the right colors (no white flash)
+	$html = preg_replace( '#<head\b[^>]*>#i', '$0<script>' . str_replace( '$', '\\$', $boot ) . '</script>', $html, 1 );
+	// The dark styles last in <head> so they win; the button script at the end of <body>
+	$link = '<link rel="stylesheet" href="' . esc_url( $uri . $css . $v ) . '">';
+	$pos  = stripos( $html, '</head>' );
+	$html = ( false === $pos ) ? $link . $html : substr_replace( $html, $link, $pos, 0 );
+	$js   = '<script src="' . esc_url( $uri . 'striv-dark.js' . $v ) . '"></script>';
+	$pos  = strripos( $html, '</body>' );
+	return ( false === $pos ) ? $html . $js : substr_replace( $html, $js, $pos, 0 );
+}
+
 /** Read a saved page and adjust it for WordPress. */
 function s26d_render( $rel, $path, $extra = array() ) {
 	$html     = isset( $extra['html'] ) ? $extra['html'] : (string) file_get_contents( s26d_site_dir() . $rel );
@@ -262,6 +292,9 @@ function s26d_render( $rel, $path, $extra = array() ) {
 		$html,
 		1
 	);
+
+	// Dark mode on the redesigned pages and the demo dashboard (see s26d_dark_tags)
+	$html = s26d_dark_tags( $html, $rel, ! empty( $extra['html'] ) );
 
 	// 3. A small link back to WordPress admin for signed-in admins
 	if ( is_user_logged_in() ) {

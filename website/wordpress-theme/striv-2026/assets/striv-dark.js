@@ -5,7 +5,7 @@
      "srd-theme"). Choosing the same as the device clears the saved choice, so the
      page goes back to following the device.
    - Button spots: next to "Dashboard" in the site's top bar, next to the menu button
-     on phones, and in the school dashboard's top bar. */
+     on phones, in the school dashboard's top bar, and in the demo dashboard's top bar. */
 (function () {
   var KEY = "srd-theme";
   var root = document.documentElement;
@@ -54,7 +54,13 @@
 
     // School dashboard top bar (before the upload / bell / school icons)
     var icons = document.querySelector("#title-area .dash-iconset");
-    if (icons) {
+    // The demo dashboard (strivrefreshed): its own top bar, before the upload button
+    var appIcon = !icons && (document.querySelector('.topbar > .icon-btn[data-go="upload-widget"]') || document.querySelector(".topbar > .spacer ~ .icon-btn"));
+    if (appIcon) {
+      var appBtn = makeButton("icon-btn glass srd-theme-app");
+      appBtn.classList.remove("srd-theme-btn");            // looks like the bar's other icon buttons
+      appIcon.parentNode.insertBefore(appBtn, appIcon);
+    } else if (icons) {
       var dashBtn = makeButton("srd-theme-dash");
       icons.insertBefore(dashBtn, icons.firstChild);
       // Same size as the upload / bell buttons next to it
