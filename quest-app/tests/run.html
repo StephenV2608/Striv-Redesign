@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Striv VR tests</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="../js/data.js"></script>
+</head><body>
+<pre id="result">running…</pre>
+<script type="module">
+  // Add new test files here.
+  const FILES = ["data", "pick-venue", "scene", "venues", "branding", "xr-input", "ui-panel", "lobby-model", "controls"];
+  import { run } from "./harness.js";
+  const only = new URLSearchParams(location.search).get("only");
+  const broken = [];
+  for (const f of FILES) {
+    if (only && only !== f) continue;
+    try { await import("./" + f + ".test.js"); } catch (e) { broken.push(f + " (" + e.message + ")"); }
+  }
+  const out = document.getElementById("result");
+  if (broken.length) out.textContent = "RESULT FAIL could not load " + broken.join(", ");
+  else await run(out);
+  if (new URLSearchParams(location.search).get("report")) fetch("/__result?" + encodeURIComponent(out.textContent)).catch(() => {});
+</script>
+</body></html>
