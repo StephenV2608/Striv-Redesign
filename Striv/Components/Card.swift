@@ -73,3 +73,32 @@ struct SiteButtonStyle: ButtonStyle {
         }
     }
 }
+
+// MARK: iPad
+
+/// iPad support. iPhone layouts are unchanged; on a wide (regular-width) screen the content is centered at
+/// a comfortable width and grids add columns instead of stretching two huge cards across the screen.
+enum Wide {
+    static let maxContentWidth: CGFloat = 1100
+
+    /// Two equal columns on iPhone (as before); as many columns of at least `minimum` points as fit on iPad.
+    static func grid(_ sizeClass: UserInterfaceSizeClass?, minimum: CGFloat, spacing: CGFloat = 12) -> [GridItem] {
+        sizeClass == .regular
+            ? [GridItem(.adaptive(minimum: minimum), spacing: spacing, alignment: .top)]
+            : [GridItem(.flexible(), spacing: spacing), GridItem(.flexible(), spacing: spacing)]
+    }
+
+    /// One full-width column on iPhone (a plain list); a grid of cards on iPad.
+    static func list(_ sizeClass: UserInterfaceSizeClass?, minimum: CGFloat, spacing: CGFloat = 12) -> [GridItem] {
+        sizeClass == .regular
+            ? [GridItem(.adaptive(minimum: minimum), spacing: spacing, alignment: .top)]
+            : [GridItem(.flexible(), spacing: spacing)]
+    }
+}
+
+extension View {
+    /// Caps the page's width on iPad and centers it. No effect on iPhone, which is narrower than the cap.
+    func readableWidth() -> some View {
+        frame(maxWidth: Wide.maxContentWidth, alignment: .leading).frame(maxWidth: .infinity)
+    }
+}

@@ -6,7 +6,7 @@ struct HomeView: View {
     @Environment(AppNav.self) private var nav
     @State private var query = ""
 
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         ScrollView {
@@ -18,6 +18,7 @@ struct HomeView: View {
                 comingUp
                 schoolsGrid
             }
+            .readableWidth()
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
@@ -89,6 +90,7 @@ struct HomeView: View {
                 }
                 .padding(.top, 20)
             }
+            .frame(maxWidth: 640, alignment: .leading)
         }
     }
 
@@ -109,9 +111,11 @@ struct HomeView: View {
             if liveCameras.isEmpty {
                 nextUpCard
             } else {
-                ForEach(liveCameras, id: \.1.id) { school, stream in
-                    LiveCameraCard(school: school, stream: stream) {
-                        nav.playing = PlayRequest(account: school.account, kind: "live", id: stream.id, title: "\(school.name) · \(stream.label)")
+                LazyVGrid(columns: Wide.list(sizeClass, minimum: 320), spacing: 12) {
+                    ForEach(liveCameras, id: \.1.id) { school, stream in
+                        LiveCameraCard(school: school, stream: stream) {
+                            nav.playing = PlayRequest(account: school.account, kind: "live", id: stream.id, title: "\(school.name) · \(stream.label)")
+                        }
                     }
                 }
             }
@@ -166,7 +170,7 @@ struct HomeView: View {
     private var schoolsGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "Schools on Striv", trailing: "\(store.schools.count) schools")
-            LazyVGrid(columns: columns, spacing: 12) {
+            LazyVGrid(columns: Wide.grid(sizeClass, minimum: 200), spacing: 12) {
                 ForEach(store.schools) { s in
                     NavigationLink(value: Route.school(s.slug)) {
                         SchoolCard(school: s, isLive: store.liveSchools.contains(s))

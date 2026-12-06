@@ -7,7 +7,7 @@ struct ChannelView: View {
     @Environment(AppNav.self) private var nav
 
     private enum Section: String, CaseIterable { case live = "Live stream", replays = "On-demand", schedule = "Schedule" }
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         if let school = store.school(slug) {
@@ -31,6 +31,7 @@ struct ChannelView: View {
                     if !school.videos.isEmpty { replaySection(school).id(Section.replays) }
                     scheduleSection(events).id(Section.schedule)
                 }
+                .readableWidth()
                 .padding(.horizontal, 16).padding(.bottom, 24)
             }
         }
@@ -153,6 +154,7 @@ struct ChannelView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(16).strivCard()
             } else {
+                LazyVGrid(columns: Wide.list(sizeClass, minimum: 360), spacing: 12) {
                 ForEach(school.live) { stream in
                     let isLive = store.liveIDs.contains(stream.id)
                     Button {
@@ -182,6 +184,7 @@ struct ChannelView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(isLive ? "Watch \(stream.label), live now" : "\(stream.label), not live right now")
                 }
+                }
             }
         }
     }
@@ -191,12 +194,12 @@ struct ChannelView: View {
     private func replaySection(_ school: School) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "On-demand")
-            LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
-                ForEach(school.videos.prefix(6)) { v in
+            LazyVGrid(columns: Wide.grid(sizeClass, minimum: 240), alignment: .leading, spacing: 16) {
+                ForEach(school.videos.prefix(sizeClass == .regular ? 8 : 6)) { v in
                     Button { play(v, school) } label: { VideoTile(video: v) }.buttonStyle(.plain)
                 }
             }
-            if school.videos.count > 6 {
+            if school.videos.count > (sizeClass == .regular ? 8 : 6) {
                 NavigationLink(value: Route.allVideos(school.slug)) {
                     Text("Show all \(videoCountLabel(school.videos.count))")
                         .font(.inter(15, .bold)).foregroundStyle(Palette.orangeText)
@@ -232,16 +235,21 @@ struct EventDayList: View {
     let events: [Event]
     var linkToSchool = true
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
     var body: some View {
         let groups = Dictionary(grouping: events) { Formatting.dayKey($0.start ?? .distantFuture) }
         LazyVStack(alignment: .leading, spacing: 12, pinnedViews: []) {
             ForEach(groups.keys.sorted(), id: \.self) { day in
                 DayHeader(text: Formatting.dayHeader(day)).padding(.top, 6)
-                ForEach(groups[day]!) { e in
-                    if linkToSchool {
-                        NavigationLink(value: Route.school(e.school)) { MatchupCard(event: e) }.buttonStyle(.plain)
-                    } else {
-                        MatchupCard(event: e)
+                // One column on iPhone; side-by-side game cards on iPad.
+                LazyVGrid(columns: Wide.list(sizeClass, minimum: 300), spacing: 12) {
+                    ForEach(groups[day]!) { e in
+                        if linkToSchool {
+                            NavigationLink(value: Route.school(e.school)) { MatchupCard(event: e) }.buttonStyle(.plain)
+                        } else {
+                            MatchupCard(event: e)
+                        }
                     }
                 }
             }
@@ -254,7 +262,7 @@ struct AllVideosView: View {
     @Environment(FeedStore.self) private var store
     @Environment(AppNav.self) private var nav
     @State private var sport = "All"
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let school = store.school(slug)
@@ -271,7 +279,7 @@ struct AllVideosView: View {
                         }.padding(.horizontal, 16)
                     }.padding(.horizontal, -16)
                 }
-                LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
+                LazyVGrid(columns: Wide.grid(sizeClass, minimum: 240), alignment: .leading, spacing: 16) {
                     ForEach(videos.filter { sport == "All" || $0.sport == sport }) { v in
                         Button {
                             nav.playing = PlayRequest(account: school?.account ?? "", kind: "vod", id: v.id, title: v.title)
@@ -279,6 +287,7 @@ struct AllVideosView: View {
                     }
                 }
             }
+            .readableWidth()
             .padding(16)
         }
         .siteBackground()

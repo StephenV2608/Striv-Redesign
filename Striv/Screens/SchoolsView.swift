@@ -4,7 +4,7 @@ import StrivKit
 struct SchoolsView: View {
     @Environment(FeedStore.self) private var store
     @Environment(AppNav.self) private var nav
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         @Bindable var nav = nav
@@ -27,6 +27,7 @@ struct SchoolsView: View {
                         .font(.inter(13)).foregroundStyle(Palette.muted)
                 }
             }
+            .readableWidth()
             .padding(16)
         }
         .refreshable { await store.refresh(force: true) }
@@ -37,7 +38,7 @@ struct SchoolsView: View {
     private func section(_ title: String, _ schools: [School]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: title)
-            LazyVGrid(columns: columns, spacing: 12) {
+            LazyVGrid(columns: Wide.grid(sizeClass, minimum: 200), spacing: 12) {
                 ForEach(schools) { s in
                     NavigationLink(value: Route.school(s.slug)) {
                         SchoolCard(school: s, isLive: store.liveSchools.contains(s),
