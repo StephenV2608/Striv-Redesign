@@ -33,6 +33,7 @@ Every redesign gets its own folder.
 | 🍎 | [**Apple TV app**](ios-app/StrivTV/) | Native tvOS app in the iPhone app's project: live cameras, replays, schedule and search, styled like the website | 🟡 Running in the simulator |
 | 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
 | 🖥️ | [**Vizio app**](vizio-app/) | Striv for Vizio smart TVs: a web app with live cameras, replays, schedule and search, read live from striv.tv | 🟡 Tested in Chrome; needs hosting and Vizio approval |
+| 🥽 | [**Quest VR app**](quest-app/) | Striv for Meta Quest 3S: watch live games and replays on a big screen while standing courtside in a gym or stadium that matches the sport (WebXR) | 🟡 Tested in Chrome; headset test next |
 
 ---
 
@@ -95,6 +96,19 @@ Vizio TV apps are websites the TV opens full screen, so `vizio-app/` is a small 
 - 🎨 Styled like the website, laid out for 1920×1080 and scaled to the TV
 
 Run `cd vizio-app && python3 -m http.server 8642`, open http://localhost:8642 in Chrome and use the arrow keys, Enter and Esc. See [`vizio-app/README.md`](vizio-app/README.md) for hosting and Vizio's approval steps.
+
+---
+
+## 🥽 Quest VR app at a glance
+
+A WebXR web app for the Meta Quest 3S, so `quest-app/` is also a static site with no build step (three.js + hls.js).
+
+- 🏀 **Venues by sport**: basketball and volleyball gyms, a night football stadium, or a Striv arena, with the school's logo and colors
+- 📺 The game plays on a big screen; a floating control bar has Lobby, Pause, ±10 s, Sound, Screen size, Venue, Recenter
+- 🧭 Floating lobby: Live now, My schools, Schools A–Z and a page per school, read live from striv.tv
+- 🖐️ Controllers or hand tracking (point and pinch)
+
+Run `cd quest-app && ./serve.sh` and open http://localhost:8643/?flat=1 in Chrome to try it without a headset. See [`quest-app/README.md`](quest-app/README.md) for headset testing, hosting and the Meta Horizon Store.
 
 ---
 
