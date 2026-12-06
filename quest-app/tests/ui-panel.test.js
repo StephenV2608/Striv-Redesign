@@ -12,7 +12,7 @@ function fakePointer() { return { h: null, register(m, h) { this.h = h; }, unreg
 // uv for canvas point (x, y) on a w x h canvas
 const uvAt = (x, y, w, h) => ({ x: x / w, y: 1 - y / h });
 
-test("buttons fire, hover redraws only when it changes", async () => {
+test("buttons fire; hover redraws at most once per frame, only when it changes", async () => {
   const pointer = fakePointer();
   const panel = createPanel({ width_m: 2, height_m: 1, px: [1000, 500], curved: true, pointer });
   const pressed = [];
@@ -22,16 +22,43 @@ test("buttons fire, hover redraws only when it changes", async () => {
     ui.button("two", { x: 500, y: 0, w: 400, h: 200 }, "Two");
   });
   const base = panel.drawCount;
-  pointer.h.onHover(uvAt(100, 100, 1000, 500));
-  pointer.h.onHover(uvAt(110, 100, 1000, 500));
+  pointer.h.onHover(uvAt(100, 100, 1000, 500), null, "L");
+  pointer.h.onHover(uvAt(110, 100, 1000, 500), null, "L");
+  panel.flush();
   assertEqual(panel.drawCount, base + 1, "one redraw for entering 'one'");
-  pointer.h.onHover(uvAt(600, 100, 1000, 500));
+  panel.flush();
+  assertEqual(panel.drawCount, base + 1, "nothing changed, no redraw");
+  pointer.h.onHover(uvAt(600, 100, 1000, 500), null, "L");
+  panel.flush();
   assertEqual(panel.drawCount, base + 2, "redraw for moving to 'two'");
-  pointer.h.onLeave();
+  pointer.h.onLeave("L");
+  panel.flush();
   assertEqual(panel.drawCount, base + 3, "redraw on leave");
   pointer.h.onSelect(uvAt(650, 50, 1000, 500));
   pointer.h.onSelect(uvAt(450, 50, 1000, 500));   // the gap between buttons
   assertEqual(pressed, ["two"]);
+});
+
+test("two pointers resting on different buttons don't redraw every frame", () => {
+  const pointer = fakePointer();
+  const panel = createPanel({ width_m: 2, height_m: 1, px: [1000, 500], curved: true, pointer });
+  panel.setView((ctx, ui) => {
+    ui.button("one", { x: 0, y: 0, w: 400, h: 200 }, "One");
+    ui.button("two", { x: 500, y: 0, w: 400, h: 200 }, "Two");
+  });
+  for (let f = 0; f < 3; f++) {   // frame 0 settles, frames 1-2 must be quiet
+    pointer.h.onHover(uvAt(100, 100, 1000, 500), null, "left");
+    pointer.h.onHover(uvAt(600, 100, 1000, 500), null, "right");
+    panel.flush();
+  }
+  const settled = panel.drawCount;
+  for (let f = 0; f < 10; f++) {
+    pointer.h.onHover(uvAt(100, 100, 1000, 500), null, "left");
+    pointer.h.onHover(uvAt(600, 100, 1000, 500), null, "right");
+    panel.flush();
+  }
+  assertEqual(panel.drawCount, settled);
+  assert(panel.isHovered("one") && panel.isHovered("two"), "both buttons highlighted");
 });
 
 test("an image that isn't CORS-clean never breaks the panel", async () => {

@@ -40,7 +40,7 @@ function curvedPlane(w, h, radius) {
   return geo;
 }
 
-export function createPanel({ width_m, height_m, px = [2048, 1024], curved = true, radius = 1.8, pointer }) {
+export function createPanel({ width_m, height_m, px = [2048, 1024], curved = true, radius = 1.8, pointer, stage }) {
   const [W, H] = px;
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
@@ -52,7 +52,11 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
     new THREE.MeshBasicMaterial({ map: texture, transparent: true, toneMapped: false }));
   mesh.renderOrder = 10;
 
-  let view = null, rects = [], hoverId = null;
+  // Each pointer (left/right controller or hand, mouse) has its own hover; hover changes only mark the
+  // panel dirty, and it redraws at most once per frame (flush), so two resting pointers stay cheap.
+  let view = null, rects = [], dirty = false;
+  const hovers = new Map();   // pointer key -> button id
+  const isHovered = (id) => { for (const v of hovers.values()) if (v === id) return true; return false; };
   const buttonFns = [];
 
   const ui = {
@@ -92,7 +96,7 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
     },
     // style: "primary" | "tab" | "card" | "ghost". Records the hit area.
     button(id, rect, label, { style = "card", active = false, sub = "", disabled = false, indent = 0, fontSize = 0 } = {}) {
-      const hov = hoverId === id && !disabled;
+      const hov = isHovered(id) && !disabled;
       ctx.save();
       if (disabled) ctx.globalAlpha = 0.4;
       const r = style === "card" ? 22 : rect.h / 2;
@@ -123,11 +127,11 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
   };
 
   const panel = {
-    mesh, canvas, ui, drawCount: 0,
-    get hoverId() { return hoverId; },
-    setView(draw) { view = draw; hoverId = null; panel.redraw(); },
+    mesh, canvas, ui, drawCount: 0, isHovered,
+    setView(draw) { view = draw; hovers.clear(); panel.redraw(); },
     onButton(fn) { buttonFns.push(fn); },
     redraw() {
+      dirty = false;
       rects = [];
       ctx.clearRect(0, 0, W, H);
       ui.fill({ x: 0, y: 0, w: W, h: H }, STYLE.bg, 48);
@@ -135,16 +139,20 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
       texture.needsUpdate = true;
       panel.drawCount++;
     },
+    flush() { if (dirty) panel.redraw(); },
     dispose() { if (pointer) pointer.unregister(mesh); mesh.geometry.dispose(); mesh.material.dispose(); texture.dispose(); }
   };
+  if (stage) stage.onFrame(() => panel.flush());
 
+  function setHover(key, id) {
+    if ((hovers.get(key) || null) === id) return;
+    if (id) hovers.set(key, id); else hovers.delete(key);
+    dirty = true;
+  }
   if (pointer) {
     pointer.register(mesh, {
-      onHover(uv) {
-        const p = uvToCanvas(uv, W, H), id = hitTest(rects, p.x, p.y);
-        if (id !== hoverId) { hoverId = id; panel.redraw(); }
-      },
-      onLeave() { if (hoverId !== null) { hoverId = null; panel.redraw(); } },
+      onHover(uv, hit, key = "default") { const p = uvToCanvas(uv, W, H); setHover(key, hitTest(rects, p.x, p.y)); },
+      onLeave(key = "default") { setHover(key, null); },
       onSelect(uv) {
         const p = uvToCanvas(uv, W, H), id = hitTest(rects, p.x, p.y);
         if (id) buttonFns.forEach((fn) => fn(id));

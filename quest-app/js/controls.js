@@ -12,7 +12,7 @@ const VOLUMES = [1, 0.5, 0];
 
 export function controlButtons({ kind, state }) {
   if (state === "error") return ["back", "exit"];
-  if (state === "ended") return ["back", "replay", "venue", "exit"];
+  if (state === "ended") return ["back", kind === "live" ? "tryagain" : "replay", "venue", "exit"];
   const out = ["back", state === "paused" ? "play" : "pause"];
   if (kind === "vod") out.push("rewind", "forward");
   out.push("volume", "size", "venue", "recenter", "exit");
@@ -21,7 +21,7 @@ export function controlButtons({ kind, state }) {
 
 export function createControls(stage, pointer, player, { onBack, onChangeVenue, onExit, onRecenter, venue = () => "arena" }) {
   const W = 2048, H = 400;
-  const panel = createPanel({ width_m: 1.5, height_m: 0.293, px: [W, H], curved: true, radius: 1.3, pointer });
+  const panel = createPanel({ width_m: 1.5, height_m: 0.293, px: [W, H], curved: true, radius: 1.3, pointer, stage });
   panel.mesh.position.set(0, 0.95, -1.25);
   panel.mesh.rotation.x = -0.45;   // tilted up toward the eyes
   panel.mesh.name = "controls";
@@ -32,7 +32,7 @@ export function createControls(stage, pointer, player, { onBack, onChangeVenue, 
   const sticky = () => ["paused", "ended", "error", "loading"].includes(player.state);
 
   const label = {
-    back: () => "‹ Lobby", pause: () => "❚❚  Pause", play: () => "▶  Play", replay: () => "↺  Watch again",
+    back: () => "‹ Lobby", tryagain: () => "↻  Try again", pause: () => "❚❚  Pause", play: () => "▶  Play", replay: () => "↺  Watch again",
     rewind: () => "«  10s", forward: () => "10s  »",
     volume: () => "Sound " + Math.round(player.volume * 100) + "%",
     size: () => "Screen: " + SIZE_NAMES[player.size],
@@ -41,7 +41,7 @@ export function createControls(stage, pointer, player, { onBack, onChangeVenue, 
   };
 
   // Two rows: playback on top, settings below.
-  const TOP = ["back", "pause", "play", "replay", "rewind", "forward", "volume"];
+  const TOP = ["back", "pause", "play", "replay", "tryagain", "rewind", "forward", "volume"];
   panel.setView((ctx, ui) => {
     if (!player.req) return;
     const ids = controlButtons({ kind: player.req.kind, state: player.state });
@@ -65,6 +65,7 @@ export function createControls(stage, pointer, player, { onBack, onChangeVenue, 
     if (id === "back") return onBack();
     if (id === "pause") player.pause();
     else if (id === "play" || id === "replay") player.resume();
+    else if (id === "tryagain") player.play(player.req);
     else if (id === "rewind") player.seek(-10);
     else if (id === "forward") player.seek(10);
     else if (id === "volume") player.setVolume(VOLUMES[(VOLUMES.indexOf(player.volume) + 1) % VOLUMES.length] ?? 1);
