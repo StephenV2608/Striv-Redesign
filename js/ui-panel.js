@@ -91,7 +91,7 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
       return w;
     },
     // style: "primary" | "tab" | "card" | "ghost". Records the hit area.
-    button(id, rect, label, { style = "card", active = false, sub = "", disabled = false, indent = 0 } = {}) {
+    button(id, rect, label, { style = "card", active = false, sub = "", disabled = false, indent = 0, fontSize = 0 } = {}) {
       const hov = hoverId === id && !disabled;
       ctx.save();
       if (disabled) ctx.globalAlpha = 0.4;
@@ -101,7 +101,7 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
         g.addColorStop(0, STYLE.orange); g.addColorStop(1, STYLE.orange2);
         ui.fill(rect, g, r);
         if (hov) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.stroke(); }
-        ui.text(label, rect.x + rect.w / 2, rect.y + rect.h / 2, { size: Math.round(rect.h * 0.4), weight: 700, align: "center" });
+        ui.text(label, rect.x + rect.w / 2, rect.y + rect.h / 2, { size: fontSize || Math.round(rect.h * 0.4), weight: 700, align: "center", maxWidth: rect.w - 24 });
       } else if (style === "tab") {
         ui.fill(rect, active ? "#ffffff" : hov ? STYLE.cardHover : "rgba(255,255,255,0.06)", r);
         ui.text(label, rect.x + rect.w / 2, rect.y + rect.h / 2,
@@ -109,7 +109,7 @@ export function createPanel({ width_m, height_m, px = [2048, 1024], curved = tru
       } else if (style === "ghost") {
         ui.fill(rect, hov ? STYLE.cardHover : "rgba(255,255,255,0.06)", r);
         ctx.strokeStyle = hov ? STYLE.orange : STYLE.line; ctx.lineWidth = 3; ctx.stroke();
-        ui.text(label, rect.x + rect.w / 2, rect.y + rect.h / 2, { size: Math.round(rect.h * 0.42), weight: 600, align: "center" });
+        ui.text(label, rect.x + rect.w / 2, rect.y + rect.h / 2, { size: fontSize || Math.round(rect.h * 0.42), weight: 600, align: "center", maxWidth: rect.w - 24 });
       } else {
         ui.fill(rect, hov ? STYLE.cardHover : STYLE.card, r);
         if (hov) { ctx.strokeStyle = STYLE.orange; ctx.lineWidth = 5; ctx.stroke(); }
