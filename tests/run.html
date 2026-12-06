@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Striv VR tests</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="../js/data.js"></script>
+</head><body>
+<pre id="result">running…</pre>
+<script type="module">
+  // Add new test files here.
+  const FILES = ["data"];
+  import { run } from "./harness.js";
+  const only = new URLSearchParams(location.search).get("only");
+  for (const f of FILES) if (!only || only === f) await import("./" + f + ".test.js");
+  await run(document.getElementById("result"));
+</script>
+</body></html>

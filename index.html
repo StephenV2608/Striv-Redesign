@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Striv VR</title>
+<meta name="theme-color" content="#111117">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="css/start.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="js/data.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<main id="start">
+  <img class="logo" src="img/logo-white.png" alt="Striv">
+  <p class="line">Watch Striv games courtside in VR</p>
+  <button id="enter-vr" type="button" disabled>Enter VR</button>
+  <p id="no-vr" hidden>VR isn’t available in this browser. Open this page in the Meta Quest browser, or watch on
+    <a href="https://striv.tv">striv.tv</a>.</p>
+</main>
+<div id="stage"></div>
+</body>
+</html>
