@@ -6,7 +6,7 @@ database apart from one setting, and turning it off brings the old look straight
 
 | | |
 |---|---|
-| **Download** | `striv-redesign-<version>.zip` from the repo's [Releases](https://github.com/StephenV2608/Striv-Redesign/releases) page |
+| **Download** | [`dist/striv-redesign-1.3.1.zip`](dist/striv-redesign-1.3.1.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.3.1.zip)) |
 | **Current version** | 1.3.1 |
 | **Needs** | WordPress with Striv's own `striv` theme active, PHP 7.4 or newer |
 | **Source** | [`striv-redesign/`](striv-redesign/) in this folder |
@@ -123,6 +123,7 @@ python3 build-wordpress.py        # copies the design files in and builds wordpr
 ```
 
 Bump the version in **both** the plugin header and `SRD_VERSION`, because browsers cache the files by that number.
+Then copy the zip to `dist/striv-redesign-<version>.zip` so the download stays in the repo.
 
 ### Tests
 
