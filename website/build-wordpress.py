@@ -109,6 +109,7 @@ for f in sb_src.rglob("*"):
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(f, dest)
 shutil.copy2(demo / "demo" / "scoreboard-remote.js", sb / "remote.js")
+shutil.copy2(demo / "demo" / "scoreboard-broadcast.js", sb / "broadcast.js")   # the demo's "Broadcast" scorebug
 
 import time
 (demo / "demo" / "build.txt").write_text(time.strftime("%Y%m%d%H%M%S"))   # new script addresses each build (beats caches)

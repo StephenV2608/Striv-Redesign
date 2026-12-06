@@ -173,7 +173,9 @@ function s26d_sb_render( $key, $viewer ) {
 		. 'function swap(u){var m=String(u).match(/Logo-([^\/]+)\.png$/);return m&&L[m[1]]?L[m[1]]:u;}'
 		. 'if(window.logoAddition){var b=logoAddition.build;logoAddition.build=function(a,c){return b.call(this,swap(a),swap(c));};}'
 		. ( $viewer ? 'window.getIsViewer=function(){return true;};document.body.classList.add("s26d-viewer");' : '' )
-		. '})();</script>';
+		. '})();</script>'
+		// The demo's extra "Broadcast" scorebug design (demo/scoreboard-broadcast.js)
+		. '<script src="broadcast.js?v=' . esc_attr( s26d_build() ) . '"></script>';
 	$style = '<style>#get_remote_qr{display:none!important}'
 		. ( $viewer ? 'body.s26d-viewer #lbholder,body.s26d-viewer #controlpane,body.s26d-viewer #editpane,body.s26d-viewer #pageholder,body.s26d-viewer .presenter-selector-parent,body.s26d-viewer #tutorialboxoverlay,body.s26d-viewer .dialog-overlay,body.s26d-viewer #tweetprompt{display:none!important}' : '' )
 		. '</style>';
