@@ -78,3 +78,16 @@ test("lobby: picking a live camera plays it", async () => {
   assertEqual(played[1].sport, "Volleyball");
   stage.renderer.setAnimationLoop(null);
 });
+
+test("the hidden lobby doesn't redraw during a game, and catches up when shown", () => {
+  const stage = createStage(testContainer(), { flat: true });
+  const store = fakeStore({ status: "ready", feed: FEED, liveIds: {} });
+  const lobby = createLobby(stage, null, { onPlay() {}, store, now: () => NOW });
+  lobby.show(false);
+  const n = lobby.panel.drawCount;
+  store.emit("live"); store.emit("feed");
+  assertEqual(lobby.panel.drawCount, n);
+  lobby.show(true);
+  assertEqual(lobby.panel.drawCount, n + 1);
+  stage.renderer.setAnimationLoop(null);
+});

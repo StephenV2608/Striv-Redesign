@@ -6,20 +6,22 @@ import { logoFor, loadImage } from "./branding.js";
 const W = 2048, H = 1152, PER_PAGE = 6;
 
 export function createLobby(stage, pointer, { onPlay, onExit = () => {}, store = window.Striv.store, now = () => Date.now() }) {
-  const panel = createPanel({ width_m: 2.4, height_m: 1.35, px: [W, H], curved: true, radius: 1.8, pointer });
+  const panel = createPanel({ width_m: 2.4, height_m: 1.35, px: [W, H], curved: true, radius: 1.8, pointer, stage });
   panel.mesh.position.set(0, 1.3, -1.8);
   panel.mesh.name = "lobby";
   stage.ui.add(panel.mesh);
 
   const state = { tab: "live", letter: null, slug: null, page: 0 };
+  // While a game is on, the lobby is hidden: don't redraw it (a 2048x1152 upload is a visible hitch).
+  const refresh = () => { if (panel.mesh.visible) panel.redraw(); };
   const images = new Map();   // key -> img | null (null = loading or none)
   const strivLogo = { img: null };
-  loadImage("img/logo-white.png").then((img) => { strivLogo.img = img; panel.redraw(); });
+  loadImage("img/logo-white.png").then((img) => { strivLogo.img = img; refresh(); });
 
   function img(key, load) {
     if (!images.has(key)) {
       images.set(key, null);
-      load().then((i) => { if (i) { images.set(key, i); panel.redraw(); } });
+      load().then((i) => { if (i) { images.set(key, i); refresh(); } });
     }
     return images.get(key);
   }
@@ -180,7 +182,7 @@ export function createLobby(stage, pointer, { onPlay, onExit = () => {}, store =
   }
   panel.onButton(press);
 
-  store.onChange(() => panel.redraw());
+  store.onChange(refresh);
   panel.setView(draw);
 
   return {

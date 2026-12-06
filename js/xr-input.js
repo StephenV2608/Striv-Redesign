@@ -34,13 +34,12 @@ export function createPointer(stage) {
     const prev = hovered.get(key) || null, now = hit ? hit.object : null;
     if (prev && prev !== now) {
       hovered.delete(key);
-      const still = [...hovered.values()].includes(prev);
-      if (!still && targets.has(prev)) targets.get(prev).onLeave && targets.get(prev).onLeave();
+      if (targets.has(prev)) targets.get(prev).onLeave && targets.get(prev).onLeave(key);
     }
     if (now) {
       hovered.set(key, now);
       const h = targets.get(now);
-      h.onHover && h.onHover(hit.uv, hit);
+      h.onHover && h.onHover(hit.uv, hit, key);
       activity();
     }
   }
