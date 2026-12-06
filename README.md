@@ -32,6 +32,7 @@ Every redesign gets its own folder.
 | 📱 | [**iPhone app**](ios-app/) | Native SwiftUI app (v4.0.0): live streams, replays, schedule, game reminders and dark mode, read live from striv.tv | 🟡 Running on device |
 | 🍎 | [**Apple TV app**](ios-app/StrivTV/) | Native tvOS app in the iPhone app's project: live cameras, replays, schedule and search, styled like the website | 🟡 Running in the simulator |
 | 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
+| 🖥️ | [**Vizio app**](vizio-app/) | Striv for Vizio smart TVs: a web app with live cameras, replays, schedule and search, read live from striv.tv | 🟡 Tested in Chrome; needs hosting and Vizio approval |
 
 ---
 
@@ -81,6 +82,19 @@ Lives next to the iPhone app (`ios-app/StrivTV/`, scheme **Striv TV**) and share
 - 🎨 Styled like the website, with a Striv logo-on-gradient Top Shelf banner
 
 Open `ios-app/Striv.xcodeproj`, pick **Striv TV** and an Apple TV simulator, and press ⌘R.
+
+---
+
+## 🖥️ Vizio app at a glance
+
+Vizio TV apps are websites the TV opens full screen, so `vizio-app/` is a small static site with no build step.
+
+- 🏠 **Home**: the website's hero photo, Live now, My schools, Coming up and every school
+- 🏫 **School pages**, 📅 **Schedule** by day and 🔎 **Search** with an on-screen keyboard
+- ▶️ Full-screen player (hls.js) for live cameras and replays, driven by the TV remote
+- 🎨 Styled like the website, laid out for 1920×1080 and scaled to the TV
+
+Run `cd vizio-app && python3 -m http.server 8642`, open http://localhost:8642 in Chrome and use the arrow keys, Enter and Esc. See [`vizio-app/README.md`](vizio-app/README.md) for hosting and Vizio's approval steps.
 
 ---
 

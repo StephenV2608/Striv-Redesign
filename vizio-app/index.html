@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Striv</title>
+  <link rel="icon" href="img/icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="loading" class="center-screen">
+      <img class="logo" src="img/logo.png" alt="Striv">
+      <div class="spinner"></div>
+    </div>
+
+    <div id="screen" style="display:none">
+      <div id="main"><div id="scroller"></div></div>
+      <div id="nav">
+        <img class="brand" src="img/logo.png" alt="Striv">
+        <div id="nav-tabs" style="display:flex"></div>
+        <div class="spacer"></div>
+        <div class="status">Offline &mdash; showing saved info</div>
+        <div class="clock"></div>
+      </div>
+    </div>
+
+    <div id="player">
+      <video playsinline></video>
+      <div class="overlay">
+        <div class="p-top"><img src="img/logo-white.png" alt=""><div class="p-title"></div><span class="badge-live">LIVE</span></div>
+        <div class="p-bottom">
+          <div class="bar"><div class="fill"></div></div>
+          <div class="p-row"><span class="pp"></span><span class="times"></span><span class="hint"></span></div>
+        </div>
+      </div>
+      <div class="msg"></div>
+    </div>
+
+    <div id="dialog"><div class="box"><h1>Exit Striv?</h1><div class="buttons" style="justify-content:center"></div></div></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
