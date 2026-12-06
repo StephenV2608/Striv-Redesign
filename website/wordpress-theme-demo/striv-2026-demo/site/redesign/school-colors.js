@@ -162,7 +162,8 @@ window.STRIV_SCHOOL_NAMES = {"adams central patriots":"AC","adm tigers":"ADI","a
 window.StrivColors = {
   /* Returns the school's accent colors, or null (use Striv orange) if it has no real colors:
        ring / ringRgb: the school color as-is (for logo rings and glows)
-       text:           the same color, darkened only if needed to read on a white page */
+       text:           the same color, darkened only if needed to read on a white page
+       textDark:       the same color, lightened only if needed to read on dark mode's dark page */
   /* Abbreviation for a school name: exact match first, then a list name that ends with it
      (e.g. "Lakeview Vikings" -> "Columbus Lakeview Vikings"). Handles "Mustangs/Fillies". */
   abbrFromName: function (name) {
@@ -192,6 +193,9 @@ window.StrivColors = {
     // Text version: darken bright colors (yellow, gold, light blue) so they read on white
     var text = ring.slice(), L = lum(text);
     if (L > 0.55) { var k = 0.55 / L; text = text.map(function (v) { return Math.round(v * k); }); }
-    return { ring: hex(ring), ringRgb: ring.join(","), text: hex(text) };
+    // Dark mode version: lighten dark colors (navy, maroon, black) so they read on the dark page
+    var textDark = ring.slice(), D = lum(textDark);
+    if (D < 0.6) { var f = (0.6 - D) / (1 - D); textDark = textDark.map(function (v) { return Math.round(v + (255 - v) * f); }); }
+    return { ring: hex(ring), ringRgb: ring.join(","), text: hex(text), textDark: hex(textDark) };
   }
 };

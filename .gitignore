@@ -2,3 +2,4 @@
 *.zip
 !roku-app/striv-tv-roku.zip
 !website/wordpress-plugin/dist/*.zip
+__pycache__/

@@ -8,8 +8,8 @@ database apart from one setting, and turning it off brings the old look straight
 
 | | |
 |---|---|
-| **Download** | [`dist/striv-redesign-1.3.1.zip`](dist/striv-redesign-1.3.1.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.3.1.zip)) |
-| **Current version** | 1.3.1 |
+| **Download** | [`dist/striv-redesign-1.4.0.zip`](dist/striv-redesign-1.4.0.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.0.zip)) |
+| **Current version** | 1.4.0 |
 | **Needs** | WordPress with Striv's own `striv` theme active, PHP 7.4 or newer |
 | **Source** | [`striv-redesign/`](striv-redesign/) in this folder |
 | **Preview of the design** | strivrefreshed.wpcomstaging.com (runs a standalone demo theme, not this plugin) |
@@ -23,7 +23,7 @@ database apart from one setting, and turning it off brings the old look straight
    On a multisite network, activate it on the main striv.tv site, not network-wide.
 3. If the older **Striv Dashboard Reskin** plugin is active, deactivate it. This plugin replaces it,
    and WordPress shows a warning while both are on.
-4. **Settings → Striv Redesign** has three choices:
+4. **Settings → Striv Redesign** has two settings. **Who sees the new look:**
 
    | Setting | Who sees the new look |
    |---|---|
@@ -31,13 +31,28 @@ database apart from one setting, and turning it off brings the old look straight
    | Staff preview *(default after install)* | Signed-in staff (editors and admins: `edit_others_posts`), plus anyone who opens a page with `?newlook=on` |
    | Everyone | All visitors (anyone can opt out with `?newlook=off`) |
 
+   **Dark mode** (new in 1.4.0):
+
+   | Setting | Who gets dark mode and the sun / moon button |
+   |---|---|
+   | Off | Nobody: everyone sees light, the button is hidden |
+   | Staff preview *(default after install)* | Signed-in staff (`edit_others_posts`) |
+   | Everyone | Every visitor who sees the new look |
+
+   Dark mode follows the visitor's device (`prefers-color-scheme`) until they press the
+   button; their choice is then kept in their browser (`localStorage` key `srd-theme`).
+   Pressing it back to what the device says clears the choice, so it follows the device again.
+   It only runs on the redesigned pages (`srd_is_redesigned_page()`): Striv's older pages
+   (Product, Support, Sponsors, Blog...) use the old theme's own colors and stay light.
+   Sites can override it with the `srd_dark_enabled` filter.
+
 5. `?newlook=on` / `?newlook=off` on any URL is remembered in a `srd_newlook` cookie for 30 days.
    Staff also get a switch in the admin bar, and signed-in schools get a "Switch to classic look"
    link on their dashboard. Sites can override the decision with the `srd_is_enabled` filter.
 
 **To update:** upload the new zip and choose **Replace current with uploaded**.
 **To roll back:** set it to Off, or deactivate it. Nothing needs cleaning up.
-**To uninstall:** deactivate and delete. Remove the one `srd_mode` row in `wp_options` if you want.
+**To uninstall:** deactivate and delete. Remove the `srd_mode` and `srd_dark` rows in `wp_options` if you want.
 
 ---
 
@@ -55,6 +70,10 @@ It decides which files to load with ordinary WordPress checks in `wp_enqueue_scr
 | Contact | `is_page( 'contact' )` | `striv-contact.css/.js` |
 | Privacy / Terms | `is_page( array( 'privacy-policy', 'terms-of-service' ) )` | `striv-legal.css/.js` |
 | School dashboard, signed in | `is_page( 1854 )` and logged in | `dashboard-reskin.css/.js`, `dashboard-demo.css/.js`, `school-colors.js` |
+
+With dark mode on, every redesigned page also gets an inline script at the top of `<head>`
+(`striv-dark-boot.js`, so the page is drawn dark from the start with no white flash),
+`striv-dark.css` (loaded after every other style) and `striv-dark.js` (the button, in the footer).
 
 If striv.tv's page IDs or slugs ever change, update the constants and checks at the top of
 `striv-redesign.php` (`SRD_DASHBOARD_PAGE = 1854`, `SRD_CHANNEL_TYPE = 'channels'`).
@@ -91,7 +110,7 @@ All of these are read-only and already used by striv.tv or the demo:
 
 - No theme files are edited, and no template is replaced.
 - No database tables are created, and no school (Channel), user, event or video is written to.
-  The only thing it saves is the `srd_mode` option.
+  The only things it saves are the `srd_mode` and `srd_dark` options.
 - It doesn't hook `template_redirect` or Channel save hooks, so it can't block a page or a dashboard form.
 
 ---
@@ -104,6 +123,9 @@ All of these are read-only and already used by striv.tv or the demo:
 - [ ] Click every Quick actions card and sidebar link: each opens the right screen.
 - [ ] Save something real on a dashboard form (an event, a score), and upload a video.
 - [ ] Check a phone: on the dashboard the menu button opens the sidebar.
+- [ ] Dark mode: set your device (or browser) to dark, or press the sun / moon button next to
+      Dashboard. Check the same pages and the school dashboard, then switch Dark mode to Everyone
+      or Off in Settings when you're happy.
 - [ ] `?newlook=off` brings back the old look. Setting it to Off in Settings does the same for everyone.
 
 ---
@@ -117,15 +139,25 @@ The source is plain CSS and JavaScript, with no build tools or npm.
 | Site-wide, home, channel, schools, about, contact, legal | `website/striv.tv-redesign/redesign/` | run the build |
 | Dashboard base styles | `website/bookmarklet/dashboard-reskin.css` | run the build |
 | Dashboard demo layout, BroadcastOps button | `striv-redesign/assets/dashboard-demo.*`, `dashboard-reskin.js` (edited in place) | run the build |
+| Dark mode colors | Nothing for most changes: the build regenerates `striv-dark.css` from the design files. For things it can't guess, add a rule after `/* @fixes */` in `website/striv.tv-redesign/redesign/striv-dark-base.css` | run the build |
 | Which files load where, settings | `striv-redesign/striv-redesign.php` | bump `Version` and `SRD_VERSION` |
 
 ```bash
 cd website
-python3 build-wordpress.py        # copies the design files in and builds wordpress-plugin/striv-redesign.zip
+python3 build-wordpress.py        # rebuilds dark mode, copies the design files in and builds wordpress-plugin/striv-redesign.zip
 ```
 
 Bump the version in **both** the plugin header and `SRD_VERSION`, because browsers cache the files by that number.
 Then copy the zip to `dist/striv-redesign-<version>.zip` so the download stays in the repo.
+
+### How dark mode is built
+
+`website/make-dark.py` reads every design stylesheet and writes a dark override for each rule
+that sets a light background, dark text, a light border or a shadow, all scoped to
+`html[data-srd-theme="dark"]`. The top of `striv-dark-base.css` (dark color tokens, the button)
+goes first, the generated rules next, and the hand-written fixes after `/* @fixes */` last so they
+win (logos that need white tiles, Striv's white logo in the top bar, and so on). So a color changed
+in a design file gets its dark version automatically on the next build.
 
 ### Tests
 
@@ -136,8 +168,8 @@ php tests/plugin-test.php /tmp/plug/striv-redesign
 ```
 
 This runs the plugin's PHP against a stubbed WordPress: the Off / Staff preview / Everyone switch,
-the files each page loads (and that every file is in the zip), the settings screen, and that nothing
-writes to schools. It needs only PHP. See [`../tests/README.md`](../tests/README.md).
+the files each page loads (and that every file is in the zip), the settings screen, dark mode
+(who gets it, which pages, and that its styles load last), and that nothing writes to schools. It needs only PHP. See [`../tests/README.md`](../tests/README.md).
 
 ---
 

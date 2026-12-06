@@ -223,7 +223,7 @@
     var sc = window.StrivColors && name && StrivColors.accent(StrivColors.abbrFromName(name));
     if (sc) {
       var g = $(".sd-grad", hello);
-      g.classList.add("sd-school-color"); g.style.color = sc.text; g.style.textShadow = "0 0 18px rgba(" + sc.ringRgb + ", .25)";
+      g.classList.add("sd-school-color"); g.style.color = sc.text; g.style.setProperty("--school-text-dark", sc.textDark); g.style.textShadow = "0 0 18px rgba(" + sc.ringRgb + ", .25)";
     }
 
     var scoreCard = $(".sd-score", stats);

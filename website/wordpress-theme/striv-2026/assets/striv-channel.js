@@ -68,6 +68,7 @@
       hero.style.setProperty('--school', color.ring);
       hero.style.setProperty('--school-rgb', color.ringRgb);
       hero.style.setProperty('--school-text', color.text);
+      hero.style.setProperty('--school-text-dark', color.textDark);
       hero.classList.add('has-school-color');
     }
 

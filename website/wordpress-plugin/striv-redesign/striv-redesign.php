@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:  Striv Redesign
- * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone).
- * Version:      1.3.1
+ * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone). Includes a dark mode that follows each visitor's device, with a sun / moon button, switched on and off in the same settings.
+ * Version:      1.4.0
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,8 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.3.1';
+const SRD_VERSION        = '1.4.0';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
+const SRD_DARK_OPTION    = 'srd_dark';       // dark mode: 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
 const SRD_DASHBOARD_PAGE = 1854;             // the Dashboard page (body class page-id-1854)
 const SRD_CHANNEL_TYPE   = 'channels';       // school channel pages (body class single-channels)
@@ -48,6 +49,71 @@ function srd_is_enabled() {
 	}
 	return (bool) apply_filters( 'srd_is_enabled', $on, $mode, $pref );
 }
+
+/* ======================================================================
+   Dark mode (only on pages that have the new look)
+   ====================================================================== */
+
+function srd_dark_mode() {
+	$mode = get_option( SRD_DARK_OPTION, 'staff' );
+	return in_array( $mode, array( 'off', 'staff', 'everyone' ), true ) ? $mode : 'staff';
+}
+
+/**
+ * Off:           no dark mode and no sun / moon button.
+ * Staff preview: signed-in Striv staff get dark mode (following their device) and the button.
+ * Everyone:      every visitor who sees the new look.
+ * Only on the redesigned pages (see srd_is_redesigned_page).
+ */
+/**
+ * The pages the redesign fully restyles. Dark mode only runs on these: Striv's older pages
+ * (Product, Support, Sponsors, Blog...) keep the old theme's own light colors.
+ */
+function srd_is_redesigned_page() {
+	return is_front_page()
+		|| is_singular( SRD_CHANNEL_TYPE )
+		|| is_page( array( 'schools', 'our-team', 'contact', 'privacy-policy', 'terms-of-service' ) )
+		|| ( is_page( SRD_DASHBOARD_PAGE ) && is_user_logged_in() );
+}
+
+function srd_dark_enabled() {
+	if ( ! srd_is_enabled() || ! srd_is_redesigned_page() ) {
+		return false;
+	}
+	$mode = srd_dark_mode();
+	$on   = 'everyone' === $mode || ( 'staff' === $mode && srd_is_staff() );
+	return (bool) apply_filters( 'srd_dark_enabled', $on, $mode );
+}
+
+/* Sets light / dark before the page is drawn, so dark devices never flash white */
+add_action( 'wp_head', function () {
+	if ( is_admin() || ! srd_dark_enabled() ) {
+		return;
+	}
+	$boot = file_get_contents( __DIR__ . '/assets/striv-dark-boot.js' );
+	if ( ! $boot ) {
+		return;
+	}
+	if ( function_exists( 'wp_print_inline_script_tag' ) ) {
+		wp_print_inline_script_tag( $boot, array( 'id' => 'srd-dark-boot' ) );
+	} else {
+		echo '<script id="srd-dark-boot">' . $boot . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- our own file
+	}
+}, 1 );
+
+/* The dark styles load after every other style so they win; the button script goes in the footer */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! srd_dark_enabled() ) {
+		return;
+	}
+	$assets = plugins_url( 'assets/', __FILE__ );
+	$after  = array_values( array_filter(
+		array( 'srd-site', 'srd-home', 'srd-channel', 'srd-contact', 'srd-legal', 'srd-about', 'srd-schools', 'srd-dashboard', 'srd-dashboard-demo' ),
+		function ( $handle ) { return wp_style_is( $handle, 'enqueued' ); }
+	) );
+	wp_enqueue_style( 'srd-dark', $assets . 'striv-dark.css', $after, SRD_VERSION );
+	wp_enqueue_script( 'srd-dark-button', $assets . 'striv-dark.js', array(), SRD_VERSION, true );
+}, 110 );
 
 /* ?newlook=on / ?newlook=off remembers the visitor's choice for 30 days. */
 add_action( 'init', function () {
@@ -169,6 +235,13 @@ add_action( 'admin_init', function () {
 			return in_array( $value, array( 'off', 'staff', 'everyone' ), true ) ? $value : 'staff';
 		},
 	) );
+	register_setting( 'srd_settings', SRD_DARK_OPTION, array(
+		'type'              => 'string',
+		'default'           => 'staff',
+		'sanitize_callback' => function ( $value ) {
+			return in_array( $value, array( 'off', 'staff', 'everyone' ), true ) ? $value : 'staff';
+		},
+	) );
 } );
 
 add_action( 'admin_menu', function () {
@@ -177,6 +250,12 @@ add_action( 'admin_menu', function () {
 
 function srd_settings_page() {
 	$mode    = srd_mode();
+	$dark    = srd_dark_mode();
+	$dark_choices = array(
+		'off'      => array( 'Off', 'Everyone sees the light design. The sun / moon button is hidden.' ),
+		'staff'    => array( 'Staff preview', 'Signed-in Striv staff get dark mode when their device is set to dark, plus the sun / moon button to switch. Everyone else sees light.' ),
+		'everyone' => array( 'Everyone', 'Every visitor who sees the new look: dark when their device is set to dark, and the sun / moon button to switch.' ),
+	);
 	$choices = array(
 		'off'      => array( 'Off', 'Everyone sees the old look. Staff can still preview the new look with the link below.' ),
 		'staff'    => array( 'Staff preview', 'Signed-in Striv staff see the new look. Everyone else sees the old look, unless they open the preview link.' ),
@@ -200,6 +279,20 @@ function srd_settings_page() {
 								</label>
 							</p>
 						<?php endforeach; ?>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">Dark mode</th>
+					<td>
+						<?php foreach ( $dark_choices as $value => $choice ) : ?>
+							<p>
+								<label>
+									<input type="radio" name="<?php echo esc_attr( SRD_DARK_OPTION ); ?>" value="<?php echo esc_attr( $value ); ?>" <?php checked( $dark, $value ); ?>>
+									<strong><?php echo esc_html( $choice[0] ); ?></strong>: <?php echo esc_html( $choice[1] ); ?>
+								</label>
+							</p>
+						<?php endforeach; ?>
+						<p class="description">Dark mode follows each visitor's device setting until they press the sun / moon button in the top bar; their choice is then remembered in their browser. It runs on the redesigned pages (home, school channels, Schools, Our Team, Contact, the policies and the school dashboard); Striv's older pages stay light.</p>
 					</td>
 				</tr>
 				<tr>

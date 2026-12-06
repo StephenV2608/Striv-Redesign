@@ -16,7 +16,7 @@
 
 > [!IMPORTANT]
 > **Installing the new look on striv.tv?** Download the plugin,
-> [**striv-redesign-1.3.1.zip**](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.3.1.zip), and follow the
+> [**striv-redesign-1.4.0.zip**](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.0.zip), and follow the
 > [**developer guide**](website/wordpress-plugin/README.md): install steps, what it changes on each
 > page, the outside services it calls, a staging checklist, and how to rebuild and test it.
 

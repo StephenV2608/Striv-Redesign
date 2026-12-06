@@ -1,5 +1,5 @@
 === Striv Redesign ===
-Version: 1.3.1
+Version: 1.4.0
 Requires PHP: 7.4
 
 The new Striv look as a plugin: switch between the old and new design in one click.
@@ -23,6 +23,10 @@ changes, so turning it off brings the old look straight back.
   Quick actions, and on phones the sidebar opens from a menu button.
   Every screen, form and link is still Striv's own. Plus the BroadcastOps
   button and a "Switch to classic look" link.
+* Dark mode (new in 1.4.0) on the redesigned pages above: follows each
+  visitor's device setting, with a sun / moon button in the top bar to switch.
+  The visitor's choice is remembered in their browser. Striv's older pages
+  (Product, Support, Sponsors, Blog...) stay light.
 
 == Turning it on ==
 
@@ -33,7 +37,11 @@ changes, so turning it off brings the old look straight back.
    * Off: old look for everyone.
    * Staff preview (default): signed-in staff see the new look.
    * Everyone: all visitors see the new look.
-4. Anyone can preview with ?newlook=on or go back with ?newlook=off
+4. Dark mode, on the same settings page:
+   * Off: no dark mode, no sun / moon button.
+   * Staff preview (default): signed-in staff get dark mode and the button.
+   * Everyone: every visitor who sees the new look.
+5. Anyone can preview with ?newlook=on or go back with ?newlook=off
    (remembered for 30 days). Staff also get a quick switch in the admin bar.
 
 If the older "Striv Dashboard Reskin" plugin is active, deactivate it: this
@@ -44,4 +52,6 @@ plugin replaces it.
 The design files are edited in website/striv.tv-redesign/redesign/ (and
 website/bookmarklet/dashboard-reskin.css for the dashboard). Run
 python3 build-wordpress.py in website/ to copy them in and rebuild the zip.
+The build also rebuilds the dark mode styles (make-dark.py); hand-written dark
+fixes go in website/striv.tv-redesign/redesign/striv-dark-base.css.
 Developer guide: website/wordpress-plugin/README.md in the GitHub repo.

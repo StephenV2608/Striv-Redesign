@@ -34,6 +34,10 @@ SOURCES = {
     design / "striv-legal.css": "striv-legal.css",
     design / "striv-legal.js": "striv-legal.js",
     root / "bookmarklet" / "dashboard-reskin.css": "dashboard-reskin.css",
+    # Dark mode (striv-dark.css is generated just below by make-dark.py)
+    design / "striv-dark.css": "striv-dark.css",
+    design / "striv-dark.js": "striv-dark.js",
+    design / "striv-dark-boot.js": "striv-dark-boot.js",
 }
 # assets/dashboard-reskin.js is package-only (BroadcastOps button + classic link); it isn't overwritten.
 
@@ -41,6 +45,13 @@ PACKAGES = [
     (root / "wordpress-theme", "striv-2026"),
     (root / "wordpress-plugin", "striv-redesign"),
 ]
+
+# Dark mode: rebuild striv-dark.css from the design files first, so it matches them
+import importlib.util
+_spec = importlib.util.spec_from_file_location("make_dark", root / "make-dark.py")
+_make_dark = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_make_dark)
+print(f"built {_make_dark.build().relative_to(root)}")
 
 missing = [str(s) for s in [*SOURCES, design / "img"] if not s.exists()]
 if missing:

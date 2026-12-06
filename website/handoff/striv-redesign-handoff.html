@@ -71,10 +71,10 @@ td:first-child{white-space:normal}
 
 <header class="band top">
   <div class="wrap">
-    <p class="kicker">Striv Redesign · plugin version 1.3.1</p>
+    <p class="kicker">Striv Redesign · plugin version 1.4.0</p>
     <h1>The new striv.tv look, installed as one plugin</h1>
-    <p class="ask">Upload <code>striv-redesign-1.3.1.zip</code> to striv.tv. It changes how the site looks, not how it works: schools, users, games, scores, streams and the dashboard keep running exactly as they do today. It starts hidden from visitors, and one setting turns it off.</p>
-    <div class="meta"><span><b>For:</b> Taylor Siebert, CEO &amp; Founder · Nathan Ladehoff, President of Striv Education · Christian Schleif, Striv Developer</span><span><b>File:</b> striv-redesign-1.3.1.zip (962 KB)</span><span><b>Needs:</b> PHP 7.4 or newer</span><span><b>Preview:</b> strivrefreshed.wpcomstaging.com</span><span><b>Download &amp; source:</b> <a href="https://github.com/StephenV2608/Striv-Redesign">github.com/StephenV2608/Striv-Redesign</a></span></div>
+    <p class="ask">Upload <code>striv-redesign-1.4.0.zip</code> to striv.tv. It changes how the site looks, not how it works: schools, users, games, scores, streams and the dashboard keep running exactly as they do today. It starts hidden from visitors, and one setting turns it off.</p>
+    <div class="meta"><span><b>For:</b> Taylor Siebert, CEO &amp; Founder · Nathan Ladehoff, President of Striv Education · Christian Schleif, Striv Developer</span><span><b>File:</b> striv-redesign-1.4.0.zip (971 KB)</span><span><b>Needs:</b> PHP 7.4 or newer</span><span><b>Preview:</b> strivrefreshed.wpcomstaging.com</span><span><b>Download &amp; source:</b> <a href="https://github.com/StephenV2608/Striv-Redesign">github.com/StephenV2608/Striv-Redesign</a></span></div>
 
     <div class="track" aria-label="Rollout in five steps">
       <div class="stop"><div class="dot">1</div><h3>Back up</h3><p>Database backup, as before any plugin.</p></div>
@@ -93,7 +93,7 @@ td:first-child{white-space:normal}
       <h2>Installing it</h2>
       <ol class="steps">
         <li><span>Take a <b>database backup</b> of striv.tv.</span></li>
-        <li><span>In WordPress admin: <b>Plugins → Add New → Upload Plugin</b>, choose <code>striv-redesign-1.3.1.zip</code>, then <b>Activate</b>. On a multisite network, activate it on the main striv.tv site, not network-wide.</span></li>
+        <li><span>In WordPress admin: <b>Plugins → Add New → Upload Plugin</b>, choose <code>striv-redesign-1.4.0.zip</code>, then <b>Activate</b>. On a multisite network, activate it on the main striv.tv site, not network-wide.</span></li>
         <li><span>If the older <b>Striv Dashboard Reskin</b> plugin is installed, deactivate it. This plugin replaces it.</span></li>
         <li><span>It starts in <b>Staff preview</b>: signed-in staff see the new look, everyone else sees the site as it is now.</span></li>
         <li><span>Click through the site while signed in. Anyone can preview with <code>?newlook=on</code> at the end of an address, and go back with <code>?newlook=off</code>.</span></li>
@@ -111,6 +111,17 @@ td:first-child{white-space:normal}
         </tbody>
       </table></div>
       <p class="note">A preview link choice is remembered in that browser for 30 days. Staff also get a one-click switch in the top admin bar.</p>
+      <h2 style="margin-top:28px">Dark mode</h2>
+      <p style="margin:0 0 12px">New in 1.4.0. The redesigned pages and the school dashboard have a dark version. It follows each person's phone or computer setting, and a sun / moon button next to <b>Dashboard</b> in the top bar lets them switch; their choice is remembered in that browser. It has its own setting on the same page:</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Dark mode</th><th>Who gets it</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Dark mode">Off</td><td>Nobody. Everyone sees light and the sun / moon button is hidden.</td></tr>
+          <tr><td data-l="Dark mode">Staff preview</td><td>The starting setting. Signed-in staff get dark mode and the button.</td></tr>
+          <tr><td data-l="Dark mode">Everyone</td><td>Every visitor who sees the new look.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Schedule, Product, Support, Sponsors and Blog still use the old theme's own colours, so they stay light.</p>
     </div>
   </div>
 </section>
@@ -143,7 +154,7 @@ td:first-child{white-space:normal}
         <li>Striv's theme and its files. Nothing in the theme is edited.</li>
         <li>Schools (Channels), users and logins, games, scores, videos and live streams, all managed the same way as today.</li>
         <li>Every dashboard form, save and upload.</li>
-        <li>The database: no new tables, and no existing data is changed. The only thing the plugin saves is its Off / Staff preview / Everyone setting, as one row in WordPress's settings (<code>srd_mode</code>).</li>
+        <li>The database: no new tables, and no existing data is changed. The only things the plugin saves are its two Off / Staff preview / Everyone settings, as rows in WordPress's settings (<code>srd_mode</code> and <code>srd_dark</code>).</li>
       </ul>
       <p class="note">The new look is applied on top of the pages striv.tv already builds, so new schools, games and videos appear in it automatically. Logos still load from striv.tv, and Live now checks Dacast, the service the player already uses.</p>
     </div>
@@ -152,8 +163,9 @@ td:first-child{white-space:normal}
       <ul class="check">
         <li>Every style, script and image the plugin loads is inside the zip.</li>
         <li>Its page checks match the real striv.tv: Dashboard page 1854, schools as Channels, and the schools, our-team, contact, privacy-policy and terms-of-service pages.</li>
-        <li>An automated test of the plugin's code: the Off / Staff preview / Everyone switch, the files each page loads, the site icon and the settings screen. 47 checks pass with no PHP warnings.</li>
+        <li>An automated test of the plugin's code: the Off / Staff preview / Everyone switches for the new look and dark mode, the files each page loads, the site icon and the settings screen. 70 checks pass with no PHP warnings.</li>
         <li>The dashboard layout was tested on saved copies of three real dashboards (York, Milford, Striv Sports) at desktop and phone size: real scores, ranks and analytics load, and every sidebar link and button opens the right screen.</li>
+        <li>Dark mode was checked on every redesigned page and the dashboard at desktop and phone size; the light look is unchanged pixel for pixel apart from the new button, and the button's choice survives a reload.</li>
         <li>It never touches schools (Channels) or dashboard saving.</li>
       </ul>
       <p class="note">It has not yet run on a site with Striv's own theme, which is why it starts in Staff preview: check the pages there before switching it to Everyone.</p>
@@ -165,7 +177,7 @@ td:first-child{white-space:normal}
   <div class="wrap grid2">
     <div>
       <h2>Turning it off</h2>
-      <p style="margin:0">Set <b>Settings → Striv Redesign → Off</b>, or deactivate the plugin. The current look returns immediately for everyone and nothing else needs undoing. Deleting the plugin leaves its one setting behind, which nothing else reads.</p>
+      <p style="margin:0">Set <b>Settings → Striv Redesign → Off</b>, or deactivate the plugin. The current look returns immediately for everyone and nothing else needs undoing. Deleting the plugin leaves its two settings behind, which nothing else reads.</p>
     </div>
     <div>
       <h2>About the preview site</h2>
@@ -178,7 +190,7 @@ td:first-child{white-space:normal}
   <div class="wrap grid2">
     <div>
       <h2>For Christian (Striv Developer)</h2>
-      <p style="margin:0">Everything is in the public GitHub repo <a href="https://github.com/StephenV2608/Striv-Redesign">StephenV2608/Striv-Redesign</a>. The plugin zip is <a href="https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.3.1.zip"><code>website/wordpress-plugin/dist/striv-redesign-1.3.1.zip</code></a>, and the source is in <code>website/wordpress-plugin/striv-redesign/</code>.</p>
+      <p style="margin:0">Everything is in the public GitHub repo <a href="https://github.com/StephenV2608/Striv-Redesign">StephenV2608/Striv-Redesign</a>. The plugin zip is <a href="https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.0.zip"><code>website/wordpress-plugin/dist/striv-redesign-1.4.0.zip</code></a>, and the source is in <code>website/wordpress-plugin/striv-redesign/</code>.</p>
     </div>
     <div>
       <h2>Developer guide</h2>
@@ -188,5 +200,5 @@ td:first-child{white-space:normal}
 </section>
 
 <footer class="band rule">
-  <div class="wrap foot">Prepared by Stephen Vance · Striv Redesign plugin 1.3.1 · December 2026</div>
+  <div class="wrap foot">Prepared by Stephen Vance · Striv Redesign plugin 1.4.0 · December 2026</div>
 </footer>
