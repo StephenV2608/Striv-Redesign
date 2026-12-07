@@ -13,7 +13,7 @@
 (function () {
   var C = window.STRIV_SB || {};
   // The scoreboard graphics the overlay shows (every design, plus extras)
-  var OVERLAYS = ["basicboard", "wideoverlay", "newscorewindow", "oldscorewindow", "stackscorewindow", "baseballdataholder", "gamescroller", "broadcastbug", "ribbonbug", "cornerbug", "pillbug", "splitbug"];
+  var OVERLAYS = ["basicboard", "wideoverlay", "newscorewindow", "oldscorewindow", "stackscorewindow", "baseballdataholder", "gamescroller", "broadcastbug", "ribbonbug", "cornerbug", "pillbug", "splitbug", "stadiumbug", "tabbug", "towerbug", "slantbug"];
 
   function post(fields) {
     var fd = new FormData();
