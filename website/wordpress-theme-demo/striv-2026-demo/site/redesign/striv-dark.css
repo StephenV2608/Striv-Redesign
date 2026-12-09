@@ -827,6 +827,49 @@ html[data-srd-theme="dark"] body.sd-demo #sidebar-options {
   box-shadow: 0 18px 30px rgba(0,0,0,0.35) !important;
 }
 }
+html[data-srd-theme="dark"] #srd-equip {
+  background: #1b1c24;
+  color: #ececf1;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+}
+html[data-srd-theme="dark"] #srd-equip p {
+  color: #a1a1b3;
+}
+html[data-srd-theme="dark"] #srd-equip .eq-x {
+  color: #a1a1b3;
+}
+html[data-srd-theme="dark"] #srd-equip .eq-x:hover {
+  background: rgba(255,255,255,0.084);
+}
+html[data-srd-theme="dark"] #srd-equip .eq-person {
+  border: 1px solid rgba(255,255,255,0.1);
+}
+html[data-srd-theme="dark"] #srd-equip .eq-av {
+  color: #ffa85c;
+}
+html[data-srd-theme="dark"] #srd-equip .eq-who span {
+  color: #a1a1b3;
+}
+html[data-srd-theme="dark"] #srd-equip .eq-copy {
+  color: #a1a1b3;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+html[data-srd-theme="dark"] #srd-equip .eq-copy:hover {
+  background: rgba(255,255,255,0.056);
+  color: #ececf1;
+}
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip p,
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-who span {
+  color: #a1a1b3;
+}
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-person,
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-copy {
+  border-color: rgba(255,255,255,0.1);
+}
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-x,
+html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-copy {
+  color: #a1a1b3;
+}
 
 /* ---------- hand-written fixes (from striv-dark-base.css) ---------- */
 

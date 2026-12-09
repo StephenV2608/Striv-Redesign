@@ -268,3 +268,33 @@ body.sd-demo #dashboard-content .sd-btns a.sd-btn.sd-ghost.sd-ghost { background
   .sd-gauge .sd-meter, .sd-bar i, body.sd-demo #page-home .sd-cards > .home-card, .sd-arrow { transition: none !important; }
   .sd-rise, body.sd-demo #page-home .sd-cards > .home-card.sd-rise { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- Get equipment box (dashboard-demo.js: srdEquipment) ---------- */
+#srd-equip { margin: auto; border: 0; padding: 0; border-radius: 20px; width: min(460px, calc(100vw - 32px)); background: #fff; color: #16161f;
+  box-shadow: 0 24px 60px rgba(20,20,40,.28); font: 15px/1.45 "Inter", system-ui, sans-serif; }
+#srd-equip::backdrop { background: rgba(14,15,20,.45); backdrop-filter: blur(3px); }
+#srd-equip .eq-in { padding: 26px 24px 22px; }
+#srd-equip h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; outline: none; }
+#srd-equip p { margin: 0 0 18px; color: #5a5a6b; }
+#srd-equip .eq-x { position: absolute; padding: 0; margin: 0; box-shadow: none; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent;
+  color: #6b6b7d; font-size: 22px; line-height: 1; cursor: pointer; }
+#srd-equip .eq-x:hover { background: rgba(0,0,0,.06); }
+#srd-equip .eq-list { display: grid; gap: 10px; }
+#srd-equip .eq-person { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px; border: 1px solid #e3e4ea; border-radius: 14px; }
+#srd-equip .eq-av { flex: 0 0 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(249,131,21,.14); color: #c25a00; font-weight: 800; }
+#srd-equip .eq-who { flex: 1 1 0; min-width: 0; }
+#srd-equip .eq-who strong { display: block; }
+#srd-equip .eq-who span { display: block; font-size: 13px; color: #6b6b7d; overflow-wrap: anywhere; }
+#srd-equip .eq-btns { display: flex; gap: 8px; flex: 1 1 100%; min-width: 0; }
+#srd-equip .eq-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; width: auto; min-width: 0; height: 38px; margin: 0;
+  padding: 0 14px; border-radius: 10px; border: 0; font: 600 14px/1 "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; background: #f98315; color: #fff; box-shadow: none; }
+#srd-equip .eq-btn:hover { background: #e57300; color: #fff; }
+#srd-equip .eq-copy { flex: 0 0 auto; background: transparent; color: #6b6b7d; border: 1px solid #e3e4ea; padding: 0 14px; }
+#srd-equip .eq-copy:hover { background: rgba(0,0,0,.04); color: #16161f; }
+html[data-srd-theme="dark"] #srd-equip { background: #1b1c24; color: #ececf1; }
+html[data-srd-theme="dark"] #srd-equip p, html[data-srd-theme="dark"] #srd-equip .eq-who span { color: #a1a1b3; }
+html[data-srd-theme="dark"] #srd-equip .eq-person, html[data-srd-theme="dark"] #srd-equip .eq-copy { border-color: rgba(255,255,255,.1); }
+html[data-srd-theme="dark"] #srd-equip .eq-av { color: #ff9a3d; }
+html[data-srd-theme="dark"] #srd-equip .eq-x, html[data-srd-theme="dark"] #srd-equip .eq-copy { color: #a1a1b3; }
+html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] #srd-equip .eq-copy:hover { background: rgba(255,255,255,.07); color: #ececf1; }

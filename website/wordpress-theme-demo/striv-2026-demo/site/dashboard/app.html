@@ -1496,7 +1496,8 @@ var CARDS = [
   { t: "Customize Channel", c: "Edit stream names, social handles, and more", i: ICON + "icon-channel.png", go: "customize-channel" },
   { t: "Striv Education Community", c: "Access our community & curriculum", i: ICON + "fre-logo.png", href: "https://www.futurereadyeducators.com/" },
   { t: "Striv Channel",     c: "Go to your Striv channel page",           i: SCHOOL.colors && SCHOOL.avatar ? SCHOOL.avatar : "/wp-content/uploads/school-logos/Logo-" + SCHOOL.abbr + ".png", href: SCHOOL.channelUrl || ("https://striv.tv/channel/" + SCHOOL.slug + "/") },
-  { t: "Equipment",         c: "View our list of suggested equipment",    i: "/wp-content/themes/striv/style/img/strivavthumb.png", href: "https://strivav.com/strivschools/" },
+  // For now: a message to Taylor or Nathan instead of the strivav.com equipment list
+  { t: "Get Equipment",     c: "Message Taylor or Nathan about equipment", i: "/wp-content/themes/striv/style/img/strivavthumb.png", ask: "equipment" },
   { t: "Knowledge Base",    c: "Quick how-tos and refreshers",            i: ICON + "knowledge-base.png",  href: "https://knowledge.striv.education/knowledge" },
   { t: "Student Engagement Plan", c: "Build a better broadcast crew",     i: ICON + "sep.png",             href: "https://certifications.striv.education/courses/striv-tv-student-engagement-plan-course/" },
   { t: "BroadcastOps",      c: "Run student-led broadcasts without the chaos", i: "https://broadcast-ops.com/favicon.ico", href: "https://www.broadcast-ops.com/" }
@@ -1508,6 +1509,11 @@ CARDS.forEach(function (c, n) {
   el.className = "card glass rise" + (c.href ? " ext" : "");
   el.style.animationDelay = (0.4 + n * 0.04) + "s";
   if (c.href) { el.href = c.href; el.target = "_blank"; el.rel = "noopener"; }
+  else if (c.ask === "equipment") {
+    el.setAttribute("role", "button"); el.tabIndex = 0;
+    el.addEventListener("click", function () { window.srdEquipment(); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); window.srdEquipment(); } });
+  }
   else el.setAttribute("data-go", c.go);
   el.innerHTML =
     '<div class="c-ico"><img src="' + c.i + '" alt=""></div>' +
@@ -2451,6 +2457,81 @@ if (location.hash.length > 1) go(location.hash.slice(1));
     ev.preventDefault(); ev.stopPropagation();
     send(op, fields, btn).then(function (ok) { if (ok) reloadTo(section); });
   }, true);
+})();
+</script>
+<!-- ====================================================================== -->
+<!-- GET EQUIPMENT: a box to email Taylor or Nathan (for now, in place of     -->
+<!-- the strivav.com equipment list). window.srdEquipment() opens it.        -->
+<!-- ====================================================================== -->
+<style>
+#srd-equip { margin: auto; border: 0; padding: 0; border-radius: 20px; width: min(460px, calc(100vw - 32px)); background: #fff; color: #16161f;
+  box-shadow: 0 24px 60px rgba(20,20,40,.28); font: 15px/1.45 "Inter", system-ui, sans-serif; }
+#srd-equip::backdrop { background: rgba(14,15,20,.45); backdrop-filter: blur(3px); }
+#srd-equip .eq-in { padding: 26px 24px 22px; }
+#srd-equip h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; outline: none; }
+#srd-equip p { margin: 0 0 18px; color: #5a5a6b; }
+#srd-equip .eq-x { position: absolute; padding: 0; margin: 0; box-shadow: none; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent;
+  color: #6b6b7d; font-size: 22px; line-height: 1; cursor: pointer; }
+#srd-equip .eq-x:hover { background: rgba(0,0,0,.06); }
+#srd-equip .eq-list { display: grid; gap: 10px; }
+#srd-equip .eq-person { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px; border: 1px solid #e3e4ea; border-radius: 14px; }
+#srd-equip .eq-av { flex: 0 0 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(249,131,21,.14); color: #c25a00; font-weight: 800; }
+#srd-equip .eq-who { flex: 1 1 0; min-width: 0; }
+#srd-equip .eq-who strong { display: block; }
+#srd-equip .eq-who span { display: block; font-size: 13px; color: #6b6b7d; overflow-wrap: anywhere; }
+#srd-equip .eq-btns { display: flex; gap: 8px; flex: 1 1 100%; min-width: 0; }
+#srd-equip .eq-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: 1 1 auto; width: auto; min-width: 0; height: 38px; margin: 0;
+  padding: 0 14px; border-radius: 10px; border: 0; font: 600 14px/1 "Inter", system-ui, sans-serif; text-decoration: none; cursor: pointer; background: #f98315; color: #fff; box-shadow: none; }
+#srd-equip .eq-btn:hover { background: #e57300; color: #fff; }
+#srd-equip .eq-copy { flex: 0 0 auto; background: transparent; color: #6b6b7d; border: 1px solid #e3e4ea; padding: 0 14px; }
+#srd-equip .eq-copy:hover { background: rgba(0,0,0,.04); color: #16161f; }
+html[data-srd-theme="dark"] #srd-equip { background: #1b1c24; color: #ececf1; }
+html[data-srd-theme="dark"] #srd-equip p, html[data-srd-theme="dark"] #srd-equip .eq-who span { color: #a1a1b3; }
+html[data-srd-theme="dark"] #srd-equip .eq-person, html[data-srd-theme="dark"] #srd-equip .eq-copy { border-color: rgba(255,255,255,.1); }
+html[data-srd-theme="dark"] #srd-equip .eq-av { color: #ff9a3d; }
+html[data-srd-theme="dark"] #srd-equip .eq-x, html[data-srd-theme="dark"] #srd-equip .eq-copy { color: #a1a1b3; }
+html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] #srd-equip .eq-copy:hover { background: rgba(255,255,255,.07); color: #ececf1; }
+</style>
+<script>
+(function () {
+  var PEOPLE = [
+    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education" },
+    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education" }
+  ];
+  var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var box = null;
+  window.srdEquipment = function () {
+    var school = (window.SCHOOL && SCHOOL.name) || "our school";
+    if (!box) {
+      box = document.createElement("dialog");
+      box.id = "srd-equip";
+      box.setAttribute("aria-labelledby", "srd-equip-title");
+      document.body.appendChild(box);
+      box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });   // click outside
+    }
+    box.innerHTML = '<div class="eq-in"><button type="button" class="eq-x" aria-label="Close">&times;</button>' +
+      '<h2 id="srd-equip-title" tabindex="-1" autofocus>Get equipment</h2>' +
+      '<p>Send Taylor or Nathan a message and they\'ll help ' + e(school) + ' get the right gear for your broadcasts.</p>' +
+      '<div class="eq-list">' + PEOPLE.map(function (p) {
+        var subject = "Equipment for " + school;
+        var body = "Hi " + p.first + ",\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
+        var href = "mailto:" + p.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + e(p.first[0]) + '</div>' +
+          '<div class="eq-who"><strong>' + e(p.name) + '</strong><span>' + e(p.role) + ' · ' + e(p.email) + '</span></div>' +
+          '<div class="eq-btns"><a class="eq-btn" href="' + e(href) + '">Message ' + e(p.first) + '</a>' +
+          '<button type="button" class="eq-btn eq-copy" data-email="' + e(p.email) + '" aria-label="Copy ' + e(p.first) + '\'s email">Copy</button></div></div>';
+      }).join("") + '</div></div>';
+    box.querySelector(".eq-x").onclick = function () { box.close(); };
+    Array.prototype.forEach.call(box.querySelectorAll(".eq-copy"), function (b) {
+      b.onclick = function () {
+        var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.email).then(done, function () { prompt("Email:", b.dataset.email); });
+        else prompt("Email:", b.dataset.email);
+      };
+    });
+    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+  };
 })();
 </script>
 <!-- ====================================================================== -->

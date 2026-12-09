@@ -9,6 +9,8 @@
        own cards, moved into the demo's order and grid, plus BroadcastOps),
        and the score breakdown + leaderboard below them
      - a search box in the top bar that filters the Quick actions
+     - "Get Equipment": for now opens a box to email Taylor or Nathan
+       (in place of the strivav.com equipment list)
      - a menu button on phones that opens the sidebar as a panel
    New buttons forward their click to Striv's own sidebar links, the same way
    Striv's home cards do, so all navigation stays Striv's.
@@ -49,6 +51,45 @@
       if (p < 1) requestAnimationFrame(step);
     })(start);
   }
+
+  /* ---------- Get equipment: email Taylor or Nathan ---------- */
+  var PEOPLE = [
+    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education" },
+    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education" }
+  ];
+  var equipBox = null;
+  function srdEquipment(schoolName) {
+    var school = schoolName || "our school";
+    if (!equipBox) {
+      equipBox = document.createElement("dialog");
+      equipBox.id = "srd-equip";
+      equipBox.setAttribute("aria-labelledby", "srd-equip-title");
+      document.body.appendChild(equipBox);
+      equipBox.addEventListener("click", function (ev) { if (ev.target === equipBox) equipBox.close(); });   // click outside
+    }
+    equipBox.innerHTML = '<div class="eq-in"><button type="button" class="eq-x" aria-label="Close">&times;</button>' +
+      '<h2 id="srd-equip-title" tabindex="-1" autofocus>Get equipment</h2>' +
+      '<p>Send Taylor or Nathan a message and they\'ll help ' + esc(school) + ' get the right gear for your broadcasts.</p>' +
+      '<div class="eq-list">' + PEOPLE.map(function (p) {
+        var subject = "Equipment for " + school;
+        var body = "Hi " + p.first + ",\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
+        var href = "mailto:" + p.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + esc(p.first[0]) + '</div>' +
+          '<div class="eq-who"><strong>' + esc(p.name) + '</strong><span>' + esc(p.role) + ' · ' + esc(p.email) + '</span></div>' +
+          '<div class="eq-btns"><a class="eq-btn" href="' + esc(href) + '">Message ' + esc(p.first) + '</a>' +
+          '<button type="button" class="eq-btn eq-copy" data-email="' + esc(p.email) + '" aria-label="Copy ' + esc(p.first) + '\'s email">Copy</button></div></div>';
+      }).join("") + '</div></div>';
+    equipBox.querySelector(".eq-x").onclick = function () { equipBox.close(); };
+    Array.prototype.forEach.call(equipBox.querySelectorAll(".eq-copy"), function (b) {
+      b.onclick = function () {
+        var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.email).then(done, function () { prompt("Email:", b.dataset.email); });
+        else prompt("Email:", b.dataset.email);
+      };
+    });
+    if (equipBox.showModal) equipBox.showModal(); else equipBox.setAttribute("open", "");
+  }
+  window.srdEquipment = srdEquipment;
 
   function init() {
     var home = $("#page-home"), side = $("#sidebar-options");
@@ -148,7 +189,7 @@
       { rel: "customize-channel", call: "Edit stream names, social handles, and more" },
       { title: /education community/i, call: "Access our community & curriculum" },
       { href: /\/channel\//, title: /striv channel/i },
-      { title: /equipment/i },
+      { title: /equipment/i, equip: true },
       { title: /knowledge base/i, call: "Quick how-tos and refreshers" },
       { title: /student engagement/i, call: "Build a better broadcast crew" }
     ];
@@ -170,13 +211,43 @@
       if (!c.querySelector(".sd-arrow")) c.appendChild(el("span", "sd-arrow", ext ? "↗" : "→"));
       cardGrid.appendChild(c);
     }
-    ORDER.forEach(function (rule) { var c = take(rule); if (c) addCard(c, rule.call); });
+    /* "Get Equipment": for now a message to Taylor or Nathan (srdEquipment below) instead of the
+       strivav.com list. Striv's own card is reused when it has one; otherwise one is added. */
+    function equipCard(c) {
+      var t = c.querySelector(".title"); if (t) t.textContent = "Get Equipment";
+      var cl = c.querySelector(".call"); if (cl) cl.textContent = "Message Taylor or Nathan about equipment";
+      if (c.tagName === "A") { c.removeAttribute("href"); c.removeAttribute("target"); }
+      c.classList.add("sd-equip-card"); c.setAttribute("role", "button"); c.tabIndex = 0;
+      return c;
+    }
+    var hadEquip = false;
+    ORDER.forEach(function (rule) {
+      var c = take(rule);
+      if (c && rule.equip) { hadEquip = true; addCard(equipCard(c)); }
+      else if (c) addCard(c, rule.call);
+      else if (rule.equip) {
+        hadEquip = true;
+        addCard(equipCard(el("div", "home-card",
+          '<p class="icon"><img src="https://striv.tv/wp-content/themes/striv/style/img/strivavthumb.png" alt=""></p>' +
+          '<div class="footitle"><p class="title"></p><p class="call"></p></div>')));
+      }
+    });
     left.forEach(function (c) { addCard(c); });          // any card Striv adds later still shows up
     var bops = el("a", "home-card sd-bops-card",
       '<p class="icon"><img src="' + esc(IMG + "broadcastops-logo.png") + '" alt=""></p>' +
       '<div class="footitle"><p class="title">BroadcastOps</p><p class="call">Run student-led broadcasts without the chaos</p></div>');
     bops.href = "https://www.broadcast-ops.com/"; bops.target = "_blank"; bops.rel = "noopener";
     addCard(bops);
+
+    document.addEventListener("click", function (e) {
+      var c = e.target.closest && e.target.closest('.sd-equip-card, a[href*="strivav.com"]');
+      if (!c) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      srdEquipment(name);
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("sd-equip-card")) { e.preventDefault(); srdEquipment(name); }
+    }, true);
 
     // Mouse-follow glow on the cards, at most once per frame
     var glowQueued = false, lastMove = null;
