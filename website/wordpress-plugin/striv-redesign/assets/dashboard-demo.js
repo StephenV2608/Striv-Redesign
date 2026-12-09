@@ -52,7 +52,9 @@
     })(start);
   }
 
-  /* ---------- Get equipment: email Taylor or Nathan ---------- */
+  /* ---------- Get equipment: email Taylor or Nathan ----------
+     EQUIP_BOX = false puts it back: the Equipment card links to strivav.com again. */
+  var EQUIP_BOX = true;
   var PEOPLE = [
     { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Taylor-1-300x300.png" },
     { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Hoosier-1-300x300.png" }
@@ -223,9 +225,9 @@
     var hadEquip = false;
     ORDER.forEach(function (rule) {
       var c = take(rule);
-      if (c && rule.equip) { hadEquip = true; addCard(equipCard(c)); }
+      if (c && rule.equip && EQUIP_BOX) { hadEquip = true; addCard(equipCard(c)); }
       else if (c) addCard(c, rule.call);
-      else if (rule.equip) {
+      else if (rule.equip && EQUIP_BOX) {
         hadEquip = true;
         addCard(equipCard(el("div", "home-card",
           '<p class="icon"><img src="https://striv.tv/wp-content/themes/striv/style/img/strivavthumb.png" alt=""></p>' +
@@ -239,13 +241,13 @@
     bops.href = "https://www.broadcast-ops.com/"; bops.target = "_blank"; bops.rel = "noopener";
     addCard(bops);
 
-    document.addEventListener("click", function (e) {
+    if (EQUIP_BOX) document.addEventListener("click", function (e) {
       var c = e.target.closest && e.target.closest('.sd-equip-card, a[href*="strivav.com"]');
       if (!c) return;
       e.preventDefault(); e.stopImmediatePropagation();
       srdEquipment(name);
     }, true);
-    document.addEventListener("keydown", function (e) {
+    if (EQUIP_BOX) document.addEventListener("keydown", function (e) {
       if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("sd-equip-card")) { e.preventDefault(); srdEquipment(name); }
     }, true);
 
