@@ -850,6 +850,10 @@ html[data-srd-theme="dark"] #srd-equip .eq-av {
 html[data-srd-theme="dark"] #srd-equip .eq-av img {
   background: #1b1c24;
 }
+html[data-srd-theme="dark"] #srd-equip .eq-av.eq-logo {
+  background: #1b1c24;
+  border: 1px solid rgba(255,255,255,0.1);
+}
 html[data-srd-theme="dark"] #srd-equip .eq-who span {
   color: #a1a1b3;
 }
@@ -868,6 +872,10 @@ html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-who span {
 html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-person,
 html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-copy {
   border-color: rgba(255,255,255,0.1);
+}
+html[data-srd-theme="dark"][data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo,
+html[data-srd-theme="dark"][data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo img {
+  background: #1b1c24;
 }
 html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-x,
 html[data-srd-theme="dark"][data-srd-theme="dark"] #srd-equip .eq-copy {

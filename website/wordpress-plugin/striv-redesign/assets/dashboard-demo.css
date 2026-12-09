@@ -284,6 +284,8 @@ body.sd-demo #dashboard-content .sd-btns a.sd-btn.sd-ghost.sd-ghost { background
 #srd-equip .eq-av { position: relative; overflow: hidden; flex: 0 0 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: rgba(249,131,21,.14); color: #c25a00; font-weight: 800; }
 #srd-equip .eq-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
+#srd-equip .eq-av.eq-logo { flex-basis: 92px; border-radius: 10px; background: #fff; border: 1px solid #e3e4ea; }
+#srd-equip .eq-av.eq-logo img { object-fit: contain; border-radius: 0; padding: 6px 8px; box-sizing: border-box; }
 #srd-equip .eq-who { flex: 1 1 0; min-width: 0; }
 #srd-equip .eq-who strong { display: block; }
 #srd-equip .eq-who span { display: block; font-size: 13px; color: #6b6b7d; overflow-wrap: anywhere; }
@@ -296,6 +298,7 @@ body.sd-demo #dashboard-content .sd-btns a.sd-btn.sd-ghost.sd-ghost { background
 html[data-srd-theme="dark"] #srd-equip { background: #1b1c24; color: #ececf1; }
 html[data-srd-theme="dark"] #srd-equip p, html[data-srd-theme="dark"] #srd-equip .eq-who span { color: #a1a1b3; }
 html[data-srd-theme="dark"] #srd-equip .eq-person, html[data-srd-theme="dark"] #srd-equip .eq-copy { border-color: rgba(255,255,255,.1); }
+html[data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo, html[data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo img { background: #fff; }   /* the logo is black text: keep it on white */
 html[data-srd-theme="dark"] #srd-equip .eq-av { color: #ff9a3d; }
 html[data-srd-theme="dark"] #srd-equip .eq-x, html[data-srd-theme="dark"] #srd-equip .eq-copy { color: #a1a1b3; }
 html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] #srd-equip .eq-copy:hover { background: rgba(255,255,255,.07); color: #ececf1; }

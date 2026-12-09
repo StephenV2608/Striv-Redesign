@@ -1496,8 +1496,8 @@ var CARDS = [
   { t: "Customize Channel", c: "Edit stream names, social handles, and more", i: ICON + "icon-channel.png", go: "customize-channel" },
   { t: "Striv Education Community", c: "Access our community & curriculum", i: ICON + "fre-logo.png", href: "https://www.futurereadyeducators.com/" },
   { t: "Striv Channel",     c: "Go to your Striv channel page",           i: SCHOOL.colors && SCHOOL.avatar ? SCHOOL.avatar : "/wp-content/uploads/school-logos/Logo-" + SCHOOL.abbr + ".png", href: SCHOOL.channelUrl || ("https://striv.tv/channel/" + SCHOOL.slug + "/") },
-  // For now: a message to Taylor or Nathan instead of the strivav.com equipment list
-  { t: "Get Equipment",     c: "Message Taylor or Nathan about equipment", i: "/wp-content/themes/striv/style/img/strivavthumb.png", ask: "equipment" },
+  // For now: a message to Striv AV (order@strivav.com) instead of the strivav.com equipment list
+  { t: "Get Equipment",     c: "Message Striv AV about equipment", i: "/wp-content/themes/striv/style/img/strivavthumb.png", ask: "equipment" },
   { t: "Knowledge Base",    c: "Quick how-tos and refreshers",            i: ICON + "knowledge-base.png",  href: "https://knowledge.striv.education/knowledge" },
   { t: "Student Engagement Plan", c: "Build a better broadcast crew",     i: ICON + "sep.png",             href: "https://certifications.striv.education/courses/striv-tv-student-engagement-plan-course/" },
   { t: "BroadcastOps",      c: "Run student-led broadcasts without the chaos", i: "https://broadcast-ops.com/favicon.ico", href: "https://www.broadcast-ops.com/" }
@@ -2460,7 +2460,7 @@ if (location.hash.length > 1) go(location.hash.slice(1));
 })();
 </script>
 <!-- ====================================================================== -->
-<!-- GET EQUIPMENT: a box to email Taylor or Nathan (for now, in place of     -->
+<!-- GET EQUIPMENT: a box to email Striv AV, order@strivav.com (for now, in -->
 <!-- the strivav.com equipment list). window.srdEquipment() opens it.        -->
 <!-- ====================================================================== -->
 <style>
@@ -2478,6 +2478,8 @@ if (location.hash.length > 1) go(location.hash.slice(1));
 #srd-equip .eq-av { position: relative; overflow: hidden; flex: 0 0 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: rgba(249,131,21,.14); color: #c25a00; font-weight: 800; }
 #srd-equip .eq-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
+#srd-equip .eq-av.eq-logo { flex-basis: 92px; border-radius: 10px; background: #fff; border: 1px solid #e3e4ea; }
+#srd-equip .eq-av.eq-logo img { object-fit: contain; border-radius: 0; padding: 6px 8px; box-sizing: border-box; }
 #srd-equip .eq-who { flex: 1 1 0; min-width: 0; }
 #srd-equip .eq-who strong { display: block; }
 #srd-equip .eq-who span { display: block; font-size: 13px; color: #6b6b7d; overflow-wrap: anywhere; }
@@ -2490,6 +2492,7 @@ if (location.hash.length > 1) go(location.hash.slice(1));
 html[data-srd-theme="dark"] #srd-equip { background: #1b1c24; color: #ececf1; }
 html[data-srd-theme="dark"] #srd-equip p, html[data-srd-theme="dark"] #srd-equip .eq-who span { color: #a1a1b3; }
 html[data-srd-theme="dark"] #srd-equip .eq-person, html[data-srd-theme="dark"] #srd-equip .eq-copy { border-color: rgba(255,255,255,.1); }
+html[data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo, html[data-srd-theme="dark"] body #srd-equip .eq-av.eq-logo img { background: #fff; }   /* the logo is black text: keep it on white */
 html[data-srd-theme="dark"] #srd-equip .eq-av { color: #ff9a3d; }
 html[data-srd-theme="dark"] #srd-equip .eq-x, html[data-srd-theme="dark"] #srd-equip .eq-copy { color: #a1a1b3; }
 html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] #srd-equip .eq-copy:hover { background: rgba(255,255,255,.07); color: #ececf1; }
@@ -2497,8 +2500,7 @@ html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] 
 <script>
 (function () {
   var PEOPLE = [
-    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Taylor-1-300x300.png" },
-    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Hoosier-1-300x300.png" }
+    { first: "Striv AV", name: "Striv Audio Visual", role: "Equipment orders", email: "order@strivav.com", photo: "https://striv.tv/wp-content/themes/striv/style/img/strivavthumb.png", logo: true }
   ];
   var e = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var box = null;
@@ -2513,12 +2515,12 @@ html[data-srd-theme="dark"] #srd-equip .eq-x:hover, html[data-srd-theme="dark"] 
     }
     box.innerHTML = '<div class="eq-in"><button type="button" class="eq-x" aria-label="Close">&times;</button>' +
       '<h2 id="srd-equip-title" tabindex="-1" autofocus>Get equipment</h2>' +
-      '<p>Send Taylor or Nathan a message and they\'ll help ' + e(school) + ' get the right gear for your broadcasts.</p>' +
+      '<p>Send Striv AV a message and they\'ll help ' + e(school) + ' get the right gear for your broadcasts.</p>' +
       '<div class="eq-list">' + PEOPLE.map(function (p) {
         var subject = "Equipment for " + school;
-        var body = "Hi " + p.first + ",\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
+        var body = "Hi " + p.first + " team,\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
         var href = "mailto:" + p.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + e(p.first[0]) + (p.photo ? '<img src="' + e(p.photo) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
+        return '<div class="eq-person"><div class="eq-av' + (p.logo ? ' eq-logo' : '') + '" aria-hidden="true">' + e(p.first[0]) + (p.photo ? '<img src="' + e(p.photo) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
           '<div class="eq-who"><strong>' + e(p.name) + '</strong><span>' + e(p.role) + ' · ' + e(p.email) + '</span></div>' +
           '<div class="eq-btns"><a class="eq-btn" href="' + e(href) + '">Message ' + e(p.first) + '</a>' +
           '<button type="button" class="eq-btn eq-copy" data-email="' + e(p.email) + '" aria-label="Copy ' + e(p.first) + '\'s email">Copy</button></div></div>';

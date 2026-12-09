@@ -1,5 +1,5 @@
 === Striv Redesign ===
-Version: 1.4.2
+Version: 1.4.3
 Requires PHP: 7.4
 
 The new Striv look as a plugin: switch between the old and new design in one click.
@@ -23,8 +23,8 @@ changes, so turning it off brings the old look straight back.
   Quick actions, and on phones the sidebar opens from a menu button.
   Every screen, form and link is still Striv's own. Plus the BroadcastOps
   button and a "Switch to classic look" link.
-  For now (1.4.2) the Equipment card is "Get Equipment": it opens a box to
-  email Taylor or Nathan instead of the strivav.com equipment list.
+  For now (1.4.3) the Equipment card is "Get Equipment": it opens a box to
+  email Striv AV (order@strivav.com) instead of the strivav.com equipment list.
 * Dark mode (new in 1.4.0) on the redesigned pages above, plus Schedule,
   Sponsors and Support (1.4.1): follows each visitor's device setting, with a
   sun / moon button in the top bar to switch. The visitor's choice is

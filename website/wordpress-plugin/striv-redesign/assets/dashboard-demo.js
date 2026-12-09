@@ -9,7 +9,7 @@
        own cards, moved into the demo's order and grid, plus BroadcastOps),
        and the score breakdown + leaderboard below them
      - a search box in the top bar that filters the Quick actions
-     - "Get Equipment": for now opens a box to email Taylor or Nathan
+     - "Get Equipment": for now opens a box to email Striv AV (order@strivav.com)
        (in place of the strivav.com equipment list)
      - a menu button on phones that opens the sidebar as a panel
    New buttons forward their click to Striv's own sidebar links, the same way
@@ -52,12 +52,11 @@
     })(start);
   }
 
-  /* ---------- Get equipment: email Taylor or Nathan ----------
+  /* ---------- Get equipment: email Striv AV (order@strivav.com) ----------
      EQUIP_BOX = false puts it back: the Equipment card links to strivav.com again. */
   var EQUIP_BOX = true;
   var PEOPLE = [
-    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Taylor-1-300x300.png" },
-    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Hoosier-1-300x300.png" }
+    { first: "Striv AV", name: "Striv Audio Visual", role: "Equipment orders", email: "order@strivav.com", photo: "https://striv.tv/wp-content/themes/striv/style/img/strivavthumb.png", logo: true }
   ];
   var equipBox = null;
   function srdEquipment(schoolName) {
@@ -71,12 +70,12 @@
     }
     equipBox.innerHTML = '<div class="eq-in"><button type="button" class="eq-x" aria-label="Close">&times;</button>' +
       '<h2 id="srd-equip-title" tabindex="-1" autofocus>Get equipment</h2>' +
-      '<p>Send Taylor or Nathan a message and they\'ll help ' + esc(school) + ' get the right gear for your broadcasts.</p>' +
+      '<p>Send Striv AV a message and they\'ll help ' + esc(school) + ' get the right gear for your broadcasts.</p>' +
       '<div class="eq-list">' + PEOPLE.map(function (p) {
         var subject = "Equipment for " + school;
-        var body = "Hi " + p.first + ",\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
+        var body = "Hi " + p.first + " team,\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
         var href = "mailto:" + p.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + esc(p.first[0]) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
+        return '<div class="eq-person"><div class="eq-av' + (p.logo ? ' eq-logo' : '') + '" aria-hidden="true">' + esc(p.first[0]) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
           '<div class="eq-who"><strong>' + esc(p.name) + '</strong><span>' + esc(p.role) + ' · ' + esc(p.email) + '</span></div>' +
           '<div class="eq-btns"><a class="eq-btn" href="' + esc(href) + '">Message ' + esc(p.first) + '</a>' +
           '<button type="button" class="eq-btn eq-copy" data-email="' + esc(p.email) + '" aria-label="Copy ' + esc(p.first) + '\'s email">Copy</button></div></div>';
@@ -213,11 +212,11 @@
       if (!c.querySelector(".sd-arrow")) c.appendChild(el("span", "sd-arrow", ext ? "↗" : "→"));
       cardGrid.appendChild(c);
     }
-    /* "Get Equipment": for now a message to Taylor or Nathan (srdEquipment below) instead of the
+    /* "Get Equipment": for now a message to Striv AV (order@strivav.com) (srdEquipment below) instead of the
        strivav.com list. Striv's own card is reused when it has one; otherwise one is added. */
     function equipCard(c) {
       var t = c.querySelector(".title"); if (t) t.textContent = "Get Equipment";
-      var cl = c.querySelector(".call"); if (cl) cl.textContent = "Message Taylor or Nathan about equipment";
+      var cl = c.querySelector(".call"); if (cl) cl.textContent = "Message Striv AV about equipment";
       if (c.tagName === "A") { c.removeAttribute("href"); c.removeAttribute("target"); }
       c.classList.add("sd-equip-card"); c.setAttribute("role", "button"); c.tabIndex = 0;
       return c;
