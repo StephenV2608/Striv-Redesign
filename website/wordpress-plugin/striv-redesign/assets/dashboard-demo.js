@@ -54,8 +54,8 @@
 
   /* ---------- Get equipment: email Taylor or Nathan ---------- */
   var PEOPLE = [
-    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education" },
-    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education" }
+    { first: "Taylor", name: "Taylor Siebert", role: "CEO", email: "taylor@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Taylor-1-300x300.png" },
+    { first: "Nathan", name: "Nathan Ladehoff", role: "President, Striv Education", email: "nathan@striv.education", photo: "https://striv.tv/wp-content/uploads/2023/01/Hoosier-1-300x300.png" }
   ];
   var equipBox = null;
   function srdEquipment(schoolName) {
@@ -74,7 +74,7 @@
         var subject = "Equipment for " + school;
         var body = "Hi " + p.first + ",\n\nWe'd like help getting equipment for " + school + "'s broadcasts.\n\nWhat we're looking for:\n\n\nThanks!";
         var href = "mailto:" + p.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + esc(p.first[0]) + '</div>' +
+        return '<div class="eq-person"><div class="eq-av" aria-hidden="true">' + esc(p.first[0]) + (p.photo ? '<img src="' + esc(p.photo) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
           '<div class="eq-who"><strong>' + esc(p.name) + '</strong><span>' + esc(p.role) + ' · ' + esc(p.email) + '</span></div>' +
           '<div class="eq-btns"><a class="eq-btn" href="' + esc(href) + '">Message ' + esc(p.first) + '</a>' +
           '<button type="button" class="eq-btn eq-copy" data-email="' + esc(p.email) + '" aria-label="Copy ' + esc(p.first) + '\'s email">Copy</button></div></div>';

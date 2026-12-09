@@ -267,6 +267,9 @@ html[data-srd-theme="dark"] #srd-equip .eq-person {
 html[data-srd-theme="dark"] #srd-equip .eq-av {
   color: #ffa85c;
 }
+html[data-srd-theme="dark"] #srd-equip .eq-av img {
+  background: #1b1c24;
+}
 html[data-srd-theme="dark"] #srd-equip .eq-who span {
   color: #a1a1b3;
 }

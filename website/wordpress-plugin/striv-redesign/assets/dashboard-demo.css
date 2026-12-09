@@ -281,8 +281,9 @@ body.sd-demo #dashboard-content .sd-btns a.sd-btn.sd-ghost.sd-ghost { background
 #srd-equip .eq-x:hover { background: rgba(0,0,0,.06); }
 #srd-equip .eq-list { display: grid; gap: 10px; }
 #srd-equip .eq-person { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px; border: 1px solid #e3e4ea; border-radius: 14px; }
-#srd-equip .eq-av { flex: 0 0 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+#srd-equip .eq-av { position: relative; overflow: hidden; flex: 0 0 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   background: rgba(249,131,21,.14); color: #c25a00; font-weight: 800; }
+#srd-equip .eq-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #fff; }
 #srd-equip .eq-who { flex: 1 1 0; min-width: 0; }
 #srd-equip .eq-who strong { display: block; }
 #srd-equip .eq-who span { display: block; font-size: 13px; color: #6b6b7d; overflow-wrap: anywhere; }
