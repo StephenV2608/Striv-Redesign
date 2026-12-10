@@ -6,3 +6,4 @@ __pycache__/
 
 # The handoff holds the preview site login: keep it out of the public repo
 website/handoff/
+*.wgt

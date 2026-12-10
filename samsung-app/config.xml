@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Striv for Samsung TVs (Tizen). The package id (StrivTVapp) must be exactly 10 letters/digits and is
+     yours once the app is registered in Samsung's Seller Office; keep it the same for every update. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://striv.tv/samsung" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="StrivTVapp.Striv" package="StrivTVapp" required_version="3.0"/>
+    <content src="index.html"/>
+    <name>Striv</name>
+    <icon src="icon.png"/>
+    <description>Watch Nebraska high school games, concerts and events live and on replay, free.</description>
+    <author href="https://striv.tv">Striv</author>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                   encryption="disable" install-location="auto" hwkey-event="enable"/>
+    <!-- Reads striv.tv and Dacast, and plays video from Dacast's CDNs. -->
+    <access origin="*" subdomains="true"/>
+</widget>

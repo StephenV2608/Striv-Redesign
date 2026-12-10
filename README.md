@@ -33,6 +33,7 @@ Every redesign gets its own folder.
 | 🍎 | [**Apple TV app**](ios-app/StrivTV/) | Native tvOS app in the iPhone app's project: live cameras, replays, schedule and search, styled like the website | 🟡 Running in the simulator |
 | 📺 | [**Roku app**](roku-app/) | The new Striv TV channel (v2.1): live streams, replays and the schedule, read live from striv.tv | 🟡 Ready to sideload |
 | 🖥️ | [**Vizio app**](vizio-app/) | Striv for Vizio smart TVs: a web app with live cameras, replays, schedule and search, read live from striv.tv | 🟡 Tested in Chrome; needs hosting and Vizio approval |
+| 📡 | [**Samsung TV app**](samsung-app/) | Striv for Samsung smart TVs (Tizen): the Vizio app packaged for Samsung, with Samsung remote buttons and video player | 🟡 Tested in Chrome; TV test and Samsung approval next |
 | 🥽 | [**Quest VR app**](quest-app/) | Striv for Meta Quest 3S: watch live games and replays on a big screen while standing courtside in a gym or stadium that matches the sport (WebXR) | 🟡 Tested in Chrome; headset test next |
 
 ---
@@ -96,6 +97,19 @@ Vizio TV apps are websites the TV opens full screen, so `vizio-app/` is a small 
 - 🎨 Styled like the website, laid out for 1920×1080 and scaled to the TV
 
 Run `cd vizio-app && python3 -m http.server 8642`, open http://localhost:8642 in Chrome and use the arrow keys, Enter and Esc. See [`vizio-app/README.md`](vizio-app/README.md) for hosting and Vizio's approval steps.
+
+---
+
+## 📡 Samsung TV app at a glance
+
+Samsung TVs (2017 and later) run Tizen web apps, so `samsung-app/` is the Vizio app plus a Samsung layer, packaged as a signed `.wgt`.
+
+- 📺 Same screens as the Vizio app: Home, Schools, Schedule, Search, school pages and the player
+- 🎛️ Samsung remote: Back steps back and then asks "Exit Striv?"; play/pause, stop, ⏪ ⏩ work
+- ▶️ Uses the TV's own HLS player; pauses when you switch apps and carries on when you return
+- 📦 `config.xml` (package `StrivTVapp`), a 512×423 icon and `build.sh` to sign, install and run on a TV
+
+Needs Tizen Studio and a free Samsung certificate. See [`samsung-app/README.md`](samsung-app/README.md) for Developer Mode on the TV, building, and Samsung's Seller Office.
 
 ---
 
