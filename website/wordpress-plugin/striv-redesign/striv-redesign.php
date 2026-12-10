@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  Striv Redesign
  * Description:  The new Striv look: shared site styles, the new home page, the new school channel pages and the dashboard reskin. It only adds styles and scripts on top of the existing Striv theme, so nothing in the theme changes. Switch it in Settings → Striv Redesign (Off / Staff preview / Everyone). Includes a dark mode that follows each visitor's device, with a sun / moon button, switched on and off in the same settings.
- * Version:      1.4.3
+ * Version:      1.4.4
  * Requires PHP: 7.4
  * Author:       Striv
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const SRD_VERSION        = '1.4.3';
+const SRD_VERSION        = '1.4.4';
 const SRD_OPTION         = 'srd_mode';       // 'off' | 'staff' | 'everyone'
 const SRD_DARK_OPTION    = 'srd_dark';       // dark mode: 'off' | 'staff' | 'everyone'
 const SRD_COOKIE         = 'srd_newlook';    // a visitor's own choice: 'on' | 'off'
@@ -133,7 +133,7 @@ add_filter( 'get_site_icon_url', function ( $url, $size ) {
 		return $url;
 	}
 	$file = $size <= 32 ? 32 : ( $size <= 180 ? 180 : ( $size <= 192 ? 192 : ( $size <= 270 ? 270 : 512 ) ) );
-	return plugins_url( 'assets/img/icon/striv-icon-' . $file . '.png', __FILE__ );
+	return add_query_arg( 'v', SRD_VERSION, plugins_url( 'assets/img/icon/striv-icon-' . $file . '.png', __FILE__ ) );   // ?v= so browsers fetch a new icon
 }, 10, 2 );
 
 /* ======================================================================

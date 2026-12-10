@@ -103,7 +103,7 @@ echo "Site icon\n";
 $OPT = array( 'srd_mode' => 'everyone' ); $STATE['admin'] = false;
 foreach ( array( 16 => 32, 32 => 32, 180 => 180, 192 => 192, 270 => 270, 512 => 512 ) as $size => $file ) {
 	$url = run_hook( 'get_site_icon_url', 'old.png', $size );
-	check( "size $size -> striv-icon-$file.png exists", $url === plugins_url( "assets/img/icon/striv-icon-$file.png", '' ) && is_file( "$PLUG/assets/img/icon/striv-icon-$file.png" ), $url );
+	check( "size $size -> striv-icon-$file.png exists", strtok( $url, '?' ) === plugins_url( "assets/img/icon/striv-icon-$file.png", '' ) && false !== strpos( $url, '?v=' . SRD_VERSION ) && is_file( "$PLUG/assets/img/icon/striv-icon-$file.png" ), $url );
 }
 $OPT = array( 'srd_mode' => 'off' ); check( 'old icon kept when the new look is off', run_hook( 'get_site_icon_url', 'old.png', 32 ) === 'old.png' );
 

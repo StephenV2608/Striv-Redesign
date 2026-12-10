@@ -8,8 +8,8 @@ database apart from one setting, and turning it off brings the old look straight
 
 | | |
 |---|---|
-| **Download** | [`dist/striv-redesign-1.4.3.zip`](dist/striv-redesign-1.4.3.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.3.zip)) |
-| **Current version** | 1.4.3 |
+| **Download** | [`dist/striv-redesign-1.4.4.zip`](dist/striv-redesign-1.4.4.zip) in this folder ([direct download](https://github.com/StephenV2608/Striv-Redesign/raw/main/website/wordpress-plugin/dist/striv-redesign-1.4.4.zip)) |
+| **Current version** | 1.4.4 |
 | **Needs** | WordPress with Striv's own `striv` theme active, PHP 7.4 or newer |
 | **Source** | [`striv-redesign/`](striv-redesign/) in this folder |
 | **Preview of the design** | strivrefreshed.wpcomstaging.com (runs a standalone demo theme, not this plugin) |
